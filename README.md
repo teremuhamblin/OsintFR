@@ -1,12 +1,12 @@
 <div align="center">
 
 <picture>
-  <img src="picture/OSINT-HUB-FR.jpg" alt="Bannière OSINT-HUB-FR" width="754">
+  <img src="pictures/OsintFR.jpg" alt="Bannière" width="754">
 </picture>
 
-# 🕵️‍♂️ O
+# 🕵️‍♂️ OsintFR
 
-**Apprendre l'OSINT : outils, méthodes et guides.**
+**Apprendre l'Osint : outils, méthodes et guides.**
 
 [![License](https://img.shields.io/badge/licence-Apache--2.0-blue?style=for-the-badge)](LICENCE)
 [![Langue](https://img.shields.io/badge/langue-FR%20%7C%20EN-informational?style=for-the-badge)](#-présentation)
