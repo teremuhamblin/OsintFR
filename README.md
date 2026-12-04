@@ -1,189 +1,186 @@
+<a id="top"></a>
 <div align="center">
-
 <picture>
-  <img src="pictures/OsintFR.jpg" alt="Bannière" width="754">
+  <img src="picture/OSINT-HUB-FR.jpg" alt="Bannière OSINT-HUB-FR" width="754">
 </picture>
+🕵️‍♂️ OSINT-HUB-FR
+Le hub francophone pour apprendre l'OSINT : outils, méthodes et guides, de façon éthique, progressive et pédagogique.
 
-# 🕵️‍♂️ OsintFR
 
-**Apprendre l'Osint : outils, méthodes et guides.**
 
-[![License](https://img.shields.io/badge/licence-Apache--2.0-blue?style=for-the-badge)](LICENCE)
-[![Langue](https://img.shields.io/badge/langue-FR%20%7C%20EN-informational?style=for-the-badge)](#-présentation)
-[![Contributions](https://img.shields.io/badge/PR-bienvenues-brightgreen?style=for-the-badge)](#-contribuer)
-[![Dernière MAJ](https://img.shields.io/github/last-commit/Anadema/OSINT-HUB-FR?style=for-the-badge)](https://github.com/Anadema/OSINT-HUB-FR/commits/main)
-[![Stars](https://img.shields.io/github/stars/Anadema/OSINT-HUB-FR?style=for-the-badge)](https://github.com/Anadema/OSINT-HUB-FR/stargazers)
-[![Awesome](https://img.shields.io/badge/awesome-list-fc60a8?style=for-the-badge)](https://github.com/sindresorhus/awesome)
 
-[🚀 Démarrer](#-parcours-débutant) · [🧠 Ressources](#-ressources) · [👥 Communautés](#-communautés) · [🎓 Formations](#-formations) · [💼 Métiers](#-métiers--emploi) · [⚖️ Cadre légal](#️-éthique-légalité-et-rgpd)
 
+
+🚀 Démarrer · 🧠 Ressources · 👥 Communautés · 🎓 Formations · 💼 Métiers · ⚖️ Légal
 </div>
-
----
-
-## 📌 Présentation
-
-🇫🇷 **OsintFR** est une ressource pensée pour les **étudiants** et les **débutants**.
-Elle rassemble *outils, méthodes et guides pas à pas, en français et parfois en anglais, pour apprendre à collecter, analyser et vérifier des informations publiques de manière* **éthique, progressive et pédagogique**.
-
-🇬🇧 **OsintFR** is a curated resource for **students** and **beginners**: tools, methods and step-by-step guides (mostly French, some English) *to collect, analyze and verify publicly available information* **ethically and progressively**.
-
-> [!IMPORTANT]
-- Ce dépôt est **éducatif**. Respectez la loi (*RGPD, droit pénal, CGU des plateformes*).
-- Voir [Éthique & légalité](#-éthique-légalité-et-rgpd).
-
----
-
-## 🧭 Sommaire
-
+<a id="presentation"></a>
+📌 Présentation
+🇫🇷 OSINT-HUB-FR est une ressource pensée pour les étudiants et les débutants : outils, méthodes et guides pas à pas, en français et parfois en anglais, pour apprendre à collecter, analyser et vérifier des informations accessibles publiquement, de manière éthique, progressive et pédagogique.
+🇬🇧 OSINT-HUB-FR is a curated resource for students and beginners: tools, methods and step-by-step guides (mostly French, some English) to learn how to collect, analyze and verify publicly available information ethically and progressively.
+[!CAUTION]
+Usage éducatif et légal uniquement.
+Une information « publique » n'est pas « libre de tout usage » : les données personnelles restent soumises au RGPD même lorsqu'elles sont accessibles en ligne. Les outils listés (fuites de données, énumération DNS, recherche de comptes) sont à double usage : ne ciblez que vos propres actifs, un périmètre autorisé par écrit, ou des sources ouvertes pour une finalité légitime. Voir Éthique, légalité et RGPD.
+🔑 Légende
+🟢 actif · 🟠 peu actif · 🔴 à vérifier · 🆓 gratuit · 💶 payant · 🇫🇷 français · 🇬🇧 anglais · 🌍 international · ⚠️ usage encadré
+[!NOTE]
+Les statuts et chiffres (membres, activité) sont indicatifs et peuvent évoluer. Signalez tout lien mort ou obsolète via une issue.
+🧭 Sommaire
 <details open>
-<summary><strong>Afficher / masquer</strong></summary>
-
-1. [🚀 Parcours débutant](#-parcours-débutant)
-2. [🧠 Ressources](#-ressources)
-   - [✍️ Articles](#-articles) · [🧭 Méthodes](#-méthodes) · [📚 Livres](#-livres-en) · [🖼️ Slides FR/EN](#-slides-pdf)
-   - [🎥 Vidéos](#-vidéos--podcasts) · [🙏 Cheat-sheets](#-cheat-sheets) · [🔧 Outils](#-outils) · [🗄️ Bases publiques](#-bases-de-données-publiques)
-   - [🛰️ GEOINT](#-geoint) · [🧰 Boards](#-boards) · [🧩 Plateformes](#-plateformes) · [🔐 Privacy & OPSEC](#-privacy--opsec)
-3. [👥 Communautés](#-communautés)
-4. [🎓 Formations](#-formations)
-5. [🕹️ Challenges](#-challenges--ctf)
-6. [💼 Métiers & emploi](#-métiers--emploi)
-7. [⚖️ Éthique, légalité et RGPD](#-éthique-légalité-et-rgpd)
-8. [🤝 Contribuer](#-contribuer) · [📜 Licence](#-licence) · [👤 Auteurs](#-auteurs)
-
+<summary><strong>Afficher / masquer le sommaire</strong></summary>
+🚀 Parcours débutant
+🧠 Ressources
+✍️ Articles · 🧭 Méthodes · 📚 Livres · 🖼️ Slides FR · 📄 Slides EN · 🎥 Vidéos · 🙏 Cheat-sheets · 🔧 Outils · 🗄️ Bases publiques · 🛰️ GEOINT · 🧰 Boards · 🧩 Plateformes · 🔍 Autres sources · 🔐 Privacy & OPSEC
+👥 Communautés
+🎓 Formations · 🕹️ Challenges
+💼 Métiers & emploi
+🎖️ Bonus : carte mentale
+⚖️ Éthique, légalité et RGPD
+🤝 Contribuer · 📜 Licence · 👤 Auteurs
 </details>
-
----
-
-## 🚀 Parcours débutant
-
-```mermaid
+<a id="parcours"></a>
+🚀 Parcours débutant
 flowchart LR
     A[📖 Comprendre<br/>cadre légal + bases] --> B[🧭 Méthode<br/>cycle du renseignement]
     B --> C[🔧 Outils<br/>moteurs, réseaux, géo]
-    C --> D[🕹️ Pratique<br/>challenges & CTF]
+    C --> D[🕹️ Pratique<br/>challenges et CTF]
     D --> E[🎓 Certifier<br/>formations]
     E --> F[💼 Métier<br/>analyste OSINT]
     style A fill:#1f6feb,color:#fff
     style F fill:#238636,color:#fff
-```
-
-### Cycle d'une investigation
-
-```mermaid
+Cycle d'une investigation
 flowchart TD
     P[1. Planifier<br/>objectif + périmètre légal] --> C[2. Collecter<br/>sources ouvertes]
-    C --> V[3. Vérifier<br/>recoupement ≥ 2 sources]
-    V --> A[4. Analyser<br/>chronologie, liens, géoloc]
+    C --> V[3. Vérifier<br/>recoupement de 2 sources ou plus]
+    V --> A[4. Analyser<br/>chronologie, liens, géolocalisation]
     A --> R[5. Rapporter<br/>faits vs hypothèses]
     R -->|nouveaux besoins| P
-```
-
-### Répartition des ressources
-
-```mermaid
-pie showData title Ressources du dépôt (à ajuster)
-    "Outils" : 60
+Contenu du dépôt (193 entrées)
+pie showData title Répartition des ressources
     "Articles & méthodes" : 28
+    "Livres & documents" : 20
+    "Outils" : 42
+    "Bases & GEOINT" : 27
     "Communautés" : 16
-    "Formations & challenges" : 26
+    "Formations & challenges" : 30
     "Entreprises & emploi" : 30
-```
-
----
-
-## 🧠 Ressources
-
-**Légende :** 🟢 actif · 🟠 peu actif · 🔴 à vérifier · 🆓 gratuit · 💶 payant · 🇫🇷 français · 🇬🇧 anglais
-
-### ✍️ Articles
-
-| Ressource | Description | Langue |
-|---|---|:---:|
-| [Fiche métier OSINT Analyst](https://guardia.school/metiers/osint-analyst.html) | Missions, compétences, débouchés en France | 🇫🇷 |
-| [OSINT Investigator Career](https://www.wgu.edu/career-guide/information-technology/osint-career.html) | Guide carrière anglophone | 🇬🇧 |
-| [Nothing2hide – Wiki OSINT](https://wiki.nothing2hide.org/doku.php?id=start&do=index) | Wiki encyclopédique | 🇫🇷 |
-| [Bellingcat](https://www.bellingcat.com/) | Études de cas GEOINT, analyse satellite | 🇬🇧 |
-| [GIJN (FR)](https://gijn.org/fr/) | Journalisme d'investigation | 🇫🇷 |
-| [Manufacture OSINT – Blog](https://manufacture-osint.fr/posts/) | Tutoriels, géolocalisation | 🇫🇷 |
-
+<div align="right"><a href="#top">⬆️ Retour en haut</a></div>
+<a id="ressources"></a>
+🧠 Ressources
+<a id="articles"></a>
+✍️ Articles
+<a id="methodes"></a>
+🧭 Méthodes
+<a id="livres"></a>
+📚 Livres (EN)
+<a id="slides-fr"></a>
+🖼️ Slides / PDF (FR)
+<a id="slides-en"></a>
+📄 Slides / PDF (EN)
+<a id="videos"></a>
+🎥 Vidéos & podcasts
+<a id="bible"></a>
+🙏 Bible : cheat-sheets
+<a id="tools"></a>
+🔧 Outils
+[!WARNING]
+Plusieurs outils sont à double usage (fuites de données, énumération, recherche de comptes). Utilisez-les uniquement dans un cadre légal et autorisé.
 <details>
-<summary>📂 Voir les autres articles</summary>
-
-(Reprenez ici vos liens restants : The Six Pillars of OSINT, Dutchosintguy, Verisources x3, Maltego tuto, OSINT Curious, WebBreacher, etc.)
-
+<summary><strong>📂 Répertoire d'outils et services (34)</strong></summary>
 </details>
-
-### 🧭 Méthodes
-
-| Ressource | Sujet |
-|---|---|
-| [Cadre légal de l'OSINT](https://www.village-justice.com/articles/quel-est-cadre-legal-osint,49186.html) | Droit français |
-| [Cadre normatif et résistance au changement (2025)](https://www.lexing.law/wp-content/uploads/2025/09/OSINT-cadre-normatif-resistance-changement-Raphael-Liotier-2025.pdf) | Normes et pratiques |
-| [Méthodologie OZINT](https://ozint.eu/fiche-pedagogique/methodologie/) | Étapes d'une enquête |
-| [Maltego – 12 étapes](https://static.maltego.com/cdn/Infographics/12-OSINT-Steps-to-Gather-Online-Evidence.pdf) | Collecte de preuves numériques |
-
-### 🔧 Outils
-
-> [!WARNING]
-> Certains outils (fuites de données, énumération DNS, recherche d'identifiants) sont à **double usage**. Utilisez-les uniquement dans un cadre légal et autorisé.
-
-| Outil | Catégorie | Licence / accès |
-|---|---|:---:|
-| [Sherlock](https://github.com/sherlock-project/sherlock) | Recherche de pseudos | 🆓 OSS |
-| [SpiderFoot](https://github.com/smicallef/spiderfoot) | Reconnaissance automatisée | 🆓 OSS |
-| [theHarvester](https://github.com/laramies/theHarvester) | Emails, sous-domaines, IP | 🆓 OSS |
-| [Recon-ng](https://github.com/lanmaster53/recon-ng) | Framework de reconnaissance | 🆓 OSS |
-| [Holehe](https://github.com/megadose/holehe) | Email → comptes associés | 🆓 OSS |
-| [Subfinder](https://github.com/projectdiscovery/subfinder) | Sous-domaines | 🆓 OSS |
-| [Maltego](https://www.maltego.com/) | Graphes de relations | 💶 / CE |
-| [OSINT Framework](https://osintframework.com/) | Annuaire interactif | 🆓 |
-
-(Dédoublonnez ensuite le reste de votre liste « Tools ».)
-
-*Les sections Bases publiques, GEOINT, Boards, Plateformes, Privacy & OPSEC, Communautés, Formations, Challenges et Jobs suivent le même modèle de tableau. Pour les communautés et les challenges, ajoutez une colonne « Statut » avec 🟢, 🟠 ou 🔴, et une colonne « Vérifié le ».*
-
----
-
-## ⚖️ Éthique, légalité et RGPD
-
-```mermaid
+🔓 Outils open source performants et peu connus
+<a id="bases-donnees"></a>
+🗄️ Bases de données publiques
+[!NOTE]
+Les données personnelles contenues dans ces bases restent soumises au RGPD. Voir la section légale.
+🇫🇷 France
+🌍 International
+<a id="geoint"></a>
+🛰️ Intelligence géospatiale (GEOINT)
+Imagerie satellite & cartographie
+Ressources géographiques
+<a id="boards"></a>
+🧰 Boards
+<a id="plateformes"></a>
+🧩 Plateformes
+<a id="autres-sources"></a>
+🔍 Autres sources
+<a id="privacy-opsec"></a>
+🔐 Privacy & OPSEC
+<div align="right"><a href="#top">⬆️ Retour en haut</a></div>
+<a id="communautes"></a>
+👥 Communautés
+[!TIP]
+Avant de rejoindre un serveur Discord, vérifiez ses règles, évitez de partager des données personnelles et méfiez-vous des canaux d'échange de fuites.
+🇫🇷 Communautés FR
+🌍 Communautés EN
+<a id="formations"></a>
+🎓 Formations
+🎓 Formations gratuites 🆓
+💼 Formations et certifications payantes 💶
+<a id="challenges"></a>
+🕹️ Challenges FR
+🕹️ Challenges EN
+<div align="right"><a href="#top">⬆️ Retour en haut</a></div>
+<a id="jobs"></a>
+💼 Métiers & emploi
+🇫🇷 Entreprises françaises spécialisées en OSINT
+🌍 Entreprises internationales
+🏢 Recherche d'emploi
+[!NOTE]
+Les salaires varient fortement selon les sources. Consultez plusieurs fiches métier et vérifiez la date de mise à jour avant de vous y fier.
+<a id="bonus"></a>
+🎖️ Bonus : carte mentale
+<p align="center">
+  <img src="picture/osint_picture.jpg" alt="Carte mentale OSINT (Email MindMap)" width="800">
+</p>
+<p align="center"><sub>Source : <a href="https://github.com/SocialLinks-IO/assets/blob/main/Email%20MindMap.jpg">SocialLinks-IO/assets</a></sub></p>
+<a id="ethique"></a>
+⚖️ Éthique, légalité et RGPD
+[!NOTE]
+Cette section est une information pédagogique, pas un conseil juridique. En cas de doute (enquête professionnelle, journalisme, due diligence), consultez un juriste ou le DPO de votre structure.
+1. Principes de conduite
+2. Arbre de décision
 flowchart TD
-    Q{Donnée publique ?} -->|Non| X[⛔ Stop]
-    Q -->|Oui| F{Finalité légitime<br/>et proportionnée ?}
+    S[Début d'une recherche] --> A{Accès libre, sans<br/>authentification ni contournement ?}
+    A -->|Non| X[⛔ Stop : risque pénal]
+    A -->|Oui| F{Finalité légitime<br/>et proportionnée ?}
     F -->|Non| X
-    F -->|Oui| P{Données personnelles ?}
-    P -->|Oui| R[RGPD : minimisation,<br/>base légale, durée limitée]
-    P -->|Non| OK[✅ Poursuivre]
-    R --> OK
-```
-
-- Ne jamais contourner une authentification ni accéder à un système sans autorisation.
-- Documenter ses sources, ses dates de collecte et ses méthodes.
-- Protéger sa propre exposition : compte dédié, VM isolée, séparation des identités.
-
----
-
-## 🤝 Contribuer
-```text
-1. Forkez le dépôt et créez une branche `feat/nom-ressource`.
-2. Ajoutez le lien dans la bonne section, sans doublon, avec description, langue et statut.
-3. Vérifiez que le lien répond et que la source est officielle ou reconnue.
-4. Ouvrez une Pull Request. Un `CONTRIBUTING.md` et un `SECURITY.md` sont recommandés.
-```
-
-## 📜 Licence
-
-Publié sous [Apache-2.0](https://github.com/teremuhamblin/OsintFR/blob/main/LICENCE).
-
-## ⚠️ Avertissement / Disclaimer
-
-🇫🇷 *Support informatif à visée éducative uniquement. Les auteurs déclinent toute responsabilité en cas d'usage détourné ou malveillant. Chaque utilisateur est seul responsable de ses actes*.
-
-🇬🇧 *Informational resource for educational purposes only. The authors are not liable for any misuse*.
-
-## 👤 Auteurs
-
-**TheMadDoG.tmdg**
-
-<div align="center"><sub>⭐ Si ce dépôt vous aide, laissez une étoile.</sub></div>
+    F -->|Oui| P{Données personnelles<br/>concernées ?}
+    P -->|Non| OK[✅ Poursuivre et documenter]
+    P -->|Oui| B[Définir une base légale<br/>et minimiser]
+    B --> D{Données sensibles<br/>ou infractions ?}
+    D -->|Oui| X2[⚠️ Régime renforcé :<br/>avis juridique requis]
+    D -->|Non| OK
+3. Cadre juridique (France / UE)
+À retenir
+Les données personnelles accessibles en ligne ne peuvent être réutilisées que dans le respect du RGPD.
+La base légale (intérêt légitime, mission d'intérêt public, consentement, obligation légale) se choisit avant le traitement.
+Sans consentement, la CNIL attend, selon les cas, une anonymisation des données.
+Le caractère « publiquement accessible » d'une donnée n'autorise pas sa réutilisation générale.
+4. Bonnes pratiques opérationnelles
+Utiliser une VM ou un navigateur dédié, avec des comptes de recherche séparés de vos identités personnelles.
+Respecter les CGU des plateformes et les limites techniques (robots.txt, API officielles).
+Ne pas conserver de données personnelles « au cas où » : fixer une durée et supprimer.
+Rester en OSINT passif : ne pas contacter la cible sans cadre explicite.
+Signaler failles et fuites de façon responsable (divulgation coordonnée).
+5. Avertissement / Disclaimer
+🇫🇷 OSINT-HUB-FR est un support informatif à visée exclusivement éducative. Les méthodes, outils et ressources référencés doivent être utilisés dans le strict respect des lois en vigueur, notamment le RGPD et le Code pénal. Les contributeurs ne sauraient être tenus responsables d'un usage détourné, abusif ou malveillant. Chaque utilisateur est seul responsable de ses actes et de leurs conséquences juridiques.
+🇬🇧 OSINT-HUB-FR is an informational resource for educational purposes only. Methods, tools and resources listed must be used in strict compliance with applicable laws, including the GDPR and national criminal law. Contributors are not liable for any misuse. Each user is solely responsible for their own actions and legal consequences.
+<a id="contribuer"></a>
+🤝 Contribuer
+Forkez le dépôt et créez une branche feat/nom-ressource.
+Ajoutez le lien dans la bonne section, sans doublon, avec description, langue et statut.
+Vérifiez que le lien répond et que la source est officielle ou reconnue.
+Ouvrez une Pull Request avec un titre clair (ex. feat(tools): ajout de X).
+Critères d'acceptation : pertinence OSINT, source fiable, absence de contenu illégal, outil maintenu, description factuelle.
+<a id="licence"></a>
+📜 Licence
+Publié sous Apache-2.0. Utilisation à des fins de recherche et de formation.
+<a id="auteurs"></a>
+👤 Auteurs
+Anadema · Alexandre D · thomasblc · DNSai-app · botdoctor · twtdata · aroblase · sophymarine · kycl-ai-team
+<div align="center">
+Contributions bienvenues via Pull Request.
+⭐ Si ce dépôt vous aide, laissez une étoile.
+⬆️ Retour en haut
+</div>
