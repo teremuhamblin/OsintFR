@@ -1,656 +1,1182 @@
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSINT-HUB-FR</title>
-    <style>
-        body {
-            background: linear-gradient(to bottom, #000000, #1a1a1a); /* Fond noir gradient */
-            color: #ffffff;
-            margin: 0;
-            padding: 0; /* Changé : on enlève le padding du body pour le déplacer dans le container */
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 900px; /* Largeur max pour centrer et éviter l'étalement sur grands écrans */
-            margin: 0 auto; /* Centre horizontalement */
-            padding: 20px; /* Récupère les marges internes que vous aviez */
-        }
-        h1, h2, h3 {
-            color: #ffffff;
-        }
-        a {
-            color: #60a5fa; /* Liens bleus visibles sur noir */
-            text-decoration: none;
-            target="_blank"; /* Correction : c'était mal placé dans votre code original */
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-        }
-        ul {
-            color: #e0e0e0; /* Listes en gris clair */
-            list-style-type: disc;
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 5px;
-        }
-        strong {
-            color: #ffffff;
-        }
-        blockquote {
-            border-left: 4px solid #9400D3; /* Bordure violette pour citations */
-            padding-left: 10px;
-            margin: 10px 0;
-            color: #d1d5db;
-            font-style: italic;
-        }
-        hr {
-            border: none;
-            border-top: 1px solid #444;
-            margin: 20px 0;
-        }
-        .center-img {
-            text-align: center;
-            margin: 20px 0;
-        }
-        .emoji {
-            font-size: 1.2em;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="OsintFR — Hub OSINT éducatif : outils, méthodes, ressources et formations en français.">
+<meta name="theme-color" content="#05070a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>OsintFR // OSINT Hacker Edition</title>
+<style>
+/* ================================================================
+   OSINTFR — Hacker Edition v4
+   CSS optimisé : tokens unifiés, layers, containment, device modes
+   ================================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+/* ---- THÈMES ---- */
+:root, [data-theme="dark"]{
+  --bg:#05070a; --bg2:#0a0e14; --panel:#0d131c; --panel2:#111827;
+  --line:#1b2534; --line2:#24334a;
+  --txt:#c9d6e8; --txt-dim:#7d8ca3; --txt-bright:#eaf2ff;
+  --acc:#00ff9c; --acc2:#00c8ff; --warn:#ffb020; --danger:#ff3b5c;
+  --glow:0 0 12px rgba(0,255,156,.35);
+  --matrix-opacity:.10; --scan-opacity:.12;
+  --card-shadow:0 8px 30px rgba(0,0,0,.5);
+  --header-bg:linear-gradient(180deg,rgba(5,7,10,.95),rgba(5,7,10,.75));
+  --tap-min:44px; --font-scale:1;
+}
+[data-theme="light"]{
+  --bg:#f2f5f9; --bg2:#e8edf4; --panel:#ffffff; --panel2:#eef2f8;
+  --line:#d4dce8; --line2:#b9c6d8;
+  --txt:#2b3a4e; --txt-dim:#5c6b80; --txt-bright:#0d1622;
+  --acc:#00a868; --acc2:#0077cc; --warn:#c07a00; --danger:#d61f45;
+  --glow:0 0 10px rgba(0,168,104,.25);
+  --matrix-opacity:.05; --scan-opacity:.03;
+  --card-shadow:0 8px 24px rgba(20,40,70,.12);
+  --header-bg:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.8));
+}
+
+/* ---- MODES APPAREILS (définis par JS selon l'environnement détecté) ---- */
+
+/* PC portable / écrans étroits horizontaux : densité réduite */
+[data-device="laptop"]{ --font-scale:.96 }
+/* Tablette : cibles tactiles généreuses */
+[data-device="tablet"]{ --tap-min:52px; --font-scale:1.02 }
+/* Android mobile */
+[data-device="android"]{ --tap-min:52px; --font-scale:1.04; --matrix-opacity:.06 }
+/* iPhone / iOS : safe-area notch + pas de hover fantôme */
+[data-device="ios"]{ --tap-min:52px; --font-scale:1.04; --matrix-opacity:.06 }
+[data-device="ios"] .card:hover,[data-device="ios"] .dork-preset:hover{transform:none}
+/* PC public / kiosque : verrouillage visuel renforcé */
+[data-device="kiosk"]{ --matrix-opacity:.04; --scan-opacity:.02 }
+[data-device="kiosk"] .hero .tag::after{content:" — MODE PUBLIC";color:var(--warn)}
+/* Serveur / terminal headless (navigateur texte, TTY) : rendu épuré */
+[data-device="server"]{ --matrix-opacity:0; --scan-opacity:0 }
+[data-device="server"] #matrix,[data-device="server"] body::after{display:none}
+[data-device="server"] body{background:var(--bg)!important;font-family:monospace}
+/* macOS : scrollbar fine native conservée */
+[data-device="mac"]{ --font-scale:.98 }
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+  font-size:calc(1rem * var(--font-scale));
+  line-height:1.65; overflow-x:hidden; min-height:100vh;
+  transition:background .35s ease,color .35s ease;
+  /* iOS safe areas */
+  padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right);
+}
+::selection{background:rgba(0,255,156,.25); color:#fff}
+[data-theme="light"] ::selection{background:rgba(0,168,104,.2); color:#0d1622}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+
+/* Accessibilité : focus visible */
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* Respect des préférences système */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+@media (prefers-contrast: more){
+  :root{--txt-dim:var(--txt);--line2:var(--txt-dim)}
+}
+
+/* ============ MATRIX / SCANLINES ============ */
+#matrix{position:fixed;inset:0;z-index:0;opacity:var(--matrix-opacity);pointer-events:none;transition:opacity .35s;contain:strict}
+body::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,var(--scan-opacity)) 2px 4px);
+  mix-blend-mode:overlay;
+}
+
+/* ============ LAYOUT ============ */
+.wrap{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ============ HEADER ============ */
+header{
+  position:sticky;top:0;z-index:3;
+  border-bottom:1px solid var(--line);
+  background:var(--header-bg);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  padding-top:env(safe-area-inset-top);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-weight:700;font-size:1.15rem;color:var(--txt-bright);text-decoration:none;letter-spacing:.5px}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:var(--glow);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.logo span em{color:var(--acc);font-style:normal}
+nav.links{display:flex;gap:4px;flex-wrap:wrap}
+nav.links a{
+  font-family:'JetBrains Mono',Consolas,monospace;font-size:.78rem;color:var(--txt-dim);text-decoration:none;
+  padding:7px 12px;min-height:var(--tap-min);display:inline-flex;align-items:center;
+  border:1px solid transparent;border-radius:6px;transition:.2s;
+  text-transform:uppercase;letter-spacing:1px;
+}
+nav.links a:hover{color:var(--acc);border-color:var(--line2);background:rgba(0,255,156,.05)}
+.header-tools{display:flex;gap:10px;align-items:center}
+#clock{font-family:monospace;font-size:.75rem;color:var(--acc);border:1px solid var(--line2);padding:6px 12px;border-radius:6px;background:var(--panel)}
+
+/* Badge appareil détecté */
+#deviceBadge{
+  font-family:monospace;font-size:.62rem;color:var(--acc2);border:1px solid var(--line2);
+  padding:5px 10px;border-radius:6px;background:var(--panel);text-transform:uppercase;letter-spacing:1px;
+  cursor:help;white-space:nowrap;
+}
+
+#themeToggle{
+  width:var(--tap-min);height:var(--tap-min);border-radius:8px;border:1px solid var(--line2);
+  background:var(--panel);color:var(--acc);font-size:1.05rem;cursor:pointer;transition:.25s;
+  display:flex;align-items:center;justify-content:center;
+}
+#themeToggle:hover{border-color:var(--acc);box-shadow:var(--glow)}
+
+/* ============ HERO ============ */
+.hero{padding:90px 0 60px;text-align:center;position:relative;contain:layout style}
+.hero .tag{
+  display:inline-block;font-family:monospace;font-size:.75rem;letter-spacing:3px;
+  color:var(--acc);border:1px solid var(--acc);padding:6px 18px;border-radius:999px;
+  background:rgba(0,255,156,.06);margin-bottom:24px;text-transform:uppercase;
+}
+[data-theme="light"] .hero .tag{background:rgba(0,168,104,.07)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;color:var(--txt-bright);letter-spacing:-1px;line-height:1.1}
+.hero h1 .glitch{color:var(--acc);text-shadow:var(--glow)}
+.hero p.sub{max-width:640px;margin:20px auto 0;color:var(--txt-dim);font-size:1.05rem}
+.hero .cta{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{
+  font-family:monospace;font-size:.85rem;text-decoration:none;padding:13px 28px;min-height:var(--tap-min);
+  border-radius:8px;transition:.25s;letter-spacing:1px;text-transform:uppercase;display:inline-flex;align-items:center;
+}
+.btn-primary{background:var(--acc);color:#03130b;font-weight:700;box-shadow:var(--glow)}
+[data-theme="light"] .btn-primary{color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(0,255,156,.55)}
+.btn-ghost{border:1px solid var(--line2);color:var(--txt)}
+.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}
+
+/* ============ STATS ============ */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:50px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;text-align:center;transition:.25s;position:relative;overflow:hidden;contain:content}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));opacity:0;transition:.3s}
+.stat:hover{transform:translateY(-4px);border-color:var(--line2)}
+.stat:hover::before{opacity:1}
+.stat b{display:block;font-family:monospace;font-size:2rem;color:var(--acc);text-shadow:var(--glow)}
+.stat span{font-size:.75rem;color:var(--txt-dim);text-transform:uppercase;letter-spacing:1.5px}
+
+/* ============ SECTIONS ============ */
+section{padding:70px 0;border-bottom:1px solid var(--line);contain:layout style}
+.sec-head{margin-bottom:36px}
+.sec-head .kicker{font-family:monospace;font-size:.72rem;color:var(--acc);letter-spacing:3px;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.6rem,3.5vw,2.3rem);color:var(--txt-bright);margin-top:8px}
+.sec-head p{color:var(--txt-dim);margin-top:8px;max-width:700px}
+
+/* ============ SEARCH ============ */
+.searchbox{position:relative;max-width:640px;margin:0 auto 24px}
+.searchbox input{
+  width:100%;padding:16px 20px 16px 48px;min-height:var(--tap-min);
+  background:var(--panel);border:1px solid var(--line2);border-radius:10px;
+  color:var(--txt-bright);font-family:monospace;font-size:16px;outline:none;transition:.25s;
+}
+.searchbox input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(0,255,156,.12)}
+.searchbox .icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--acc);font-size:1rem;pointer-events:none}
+#searchInfo{font-family:monospace;font-size:.75rem;color:var(--txt-dim);text-align:center;margin-top:10px;min-height:1.2em}
+
+/* ============ FILTERS ============ */
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:32px}
+.filter-btn{
+  font-family:monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;
+  padding:8px 16px;min-height:var(--tap-min);border-radius:999px;border:1px solid var(--line2);
+  background:var(--panel);color:var(--txt-dim);cursor:pointer;transition:.2s;
+}
+.filter-btn:hover{border-color:var(--acc);color:var(--acc)}
+.filter-btn.active{background:var(--acc);color:#03130b;border-color:var(--acc);font-weight:700;box-shadow:var(--glow)}
+[data-theme="light"] .filter-btn.active{color:#fff}
+.filter-btn .n{opacity:.6;margin-left:4px}
+
+/* ============ CARDS ============ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;transition:.25s;position:relative;overflow:hidden;contain:content}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(0,255,156,.06),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:var(--card-shadow)}
+.card:hover::after{opacity:1}
+.card h3{font-size:1rem;color:var(--txt-bright);margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 a{color:var(--txt-bright);text-decoration:none;transition:.2s}
+.card h3 a:hover{color:var(--acc)}
+.card p{font-size:.85rem;color:var(--txt-dim)}
+.card .meta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.badge{font-family:monospace;font-size:.65rem;padding:3px 9px;border-radius:4px;letter-spacing:.5px;border:1px solid var(--line2);color:var(--txt-dim);text-transform:uppercase}
+.badge.acc{color:var(--acc);border-color:var(--acc);background:rgba(0,255,156,.06)}
+.badge.warn{color:var(--warn);border-color:var(--warn);background:rgba(255,176,32,.06)}
+.badge.danger{color:var(--danger);border-color:var(--danger);background:rgba(255,59,92,.06)}
+.badge.blue{color:var(--acc2);border-color:var(--acc2);background:rgba(0,200,255,.06)}
+
+/* ============ TIMELINE ============ */
+.timeline{position:relative;padding-left:36px}
+.timeline::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.step{position:relative;margin-bottom:28px}
+.step::before{content:"";position:absolute;left:-33px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);box-shadow:var(--glow)}
+.step h4{font-family:monospace;color:var(--acc);font-size:.95rem;margin-bottom:4px}
+.step p{color:var(--txt-dim);font-size:.9rem}
+
+/* ============ CALLOUTS ============ */
+.callout{border:1px solid var(--line2);border-left:3px solid var(--danger);border-radius:10px;background:rgba(255,59,92,.05);padding:20px 24px;margin:30px 0}
+.callout.tip{border-left-color:var(--acc);background:rgba(0,255,156,.04)}
+[data-theme="light"] .callout.tip{background:rgba(0,168,104,.05)}
+.callout b{color:var(--txt-bright)}
+.callout p{font-size:.9rem;color:var(--txt)}
+
+/* ============ TABLE ============ */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.87rem;min-width:560px}
+th{text-align:left;font-family:monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--acc);padding:14px 18px;background:var(--panel2);border-bottom:1px solid var(--line2)}
+td{padding:13px 18px;border-bottom:1px solid var(--line);color:var(--txt)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(0,255,156,.03)}
+td a{color:var(--acc2);text-decoration:none}
+td a:hover{text-decoration:underline}
+
+/* ============ DORKS ============ */
+.dork-lab{display:grid;grid-template-columns:1fr;gap:20px;max-width:900px;margin:0 auto}
+.dork-builder{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
+.dork-builder label{display:block;font-family:monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--acc);margin:16px 0 6px}
+.dork-builder label:first-child{margin-top:0}
+.dork-builder input,.dork-builder select{
+  width:100%;padding:11px 14px;min-height:var(--tap-min);background:var(--bg2);
+  border:1px solid var(--line2);border-radius:8px;color:var(--txt-bright);
+  font-family:monospace;font-size:16px;outline:none;transition:.2s;
+}
+.dork-builder input:focus,.dork-builder select:focus{border-color:var(--acc)}
+.dork-output{margin-top:20px;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:16px;font-family:monospace;font-size:.88rem;color:var(--acc);word-break:break-all;min-height:56px}
+.dork-output .prompt{color:var(--txt-dim);margin-right:8px}
+.dork-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.dork-actions .btn{padding:10px 20px;font-size:.75rem;cursor:pointer;border:none}
+.btn-copy{background:var(--panel2);color:var(--acc);border:1px solid var(--line2)!important}
+.btn-copy:hover{border-color:var(--acc)!important}
+.btn-search{background:var(--acc);color:#03130b;font-weight:700}
+[data-theme="light"] .btn-search{color:#fff}
+
+/* ============ ENGINES ============ */
+.engines{margin-top:22px}
+.engines h5{font-family:monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--acc2);margin-bottom:10px}
+.engine-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.engine-btn{
+  font-family:monospace;font-size:.72rem;padding:9px 10px;min-height:var(--tap-min);border-radius:8px;
+  border:1px solid var(--line2);background:var(--bg2);color:var(--txt);cursor:pointer;
+  transition:.2s;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.engine-btn:hover{border-color:var(--acc);color:var(--acc)}
+.engine-btn.active{border-color:var(--acc);color:var(--acc);background:rgba(0,255,156,.07);box-shadow:var(--glow)}
+[data-theme="light"] .engine-btn.active{background:rgba(0,168,104,.08)}
+.engine-btn .dot{width:6px;height:6px;border-radius:50%;background:var(--txt-dim)}
+.engine-btn.active .dot{background:var(--acc);box-shadow:var(--glow)}
+
+/* ============ HISTORY ============ */
+.history{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
+.history-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.history-head h3{font-family:monospace;font-size:.85rem;color:var(--txt-bright);text-transform:uppercase;letter-spacing:1.5px}
+.history-head .count{font-family:monospace;font-size:.7rem;color:var(--txt-dim)}
+#historyClear{font-family:monospace;font-size:.7rem;padding:6px 14px;border-radius:6px;cursor:pointer;border:1px solid rgba(255,59,92,.4);background:rgba(255,59,92,.06);color:var(--danger);transition:.2s}
+#historyClear:hover{background:rgba(255,59,92,.15)}
+#historyList{list-style:none;max-height:320px;overflow-y:auto;contain:content}
+#historyList li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:var(--bg2);transition:.2s}
+#historyList li:hover{border-color:var(--acc)}
+#historyList .h-q{flex:1;font-family:monospace;font-size:.78rem;cursor:pointer;background:none;border:none;text-align:left;padding:0;color:var(--acc);word-break:break-all;min-height:var(--tap-min)}
+#historyList .h-q:hover{text-decoration:underline}
+#historyList .h-eng{font-family:monospace;font-size:.62rem;color:var(--txt-dim);border:1px solid var(--line2);padding:2px 8px;border-radius:4px;text-transform:uppercase;white-space:nowrap}
+#historyList .h-time{font-family:monospace;font-size:.65rem;color:var(--txt-dim);white-space:nowrap}
+#historyList .h-del{background:none;border:none;color:var(--txt-dim);cursor:pointer;font-size:.85rem;padding:6px;border-radius:4px;transition:.2s}
+#historyList .h-del:hover{color:var(--danger);background:rgba(255,59,92,.08)}
+.history-empty{font-family:monospace;font-size:.78rem;color:var(--txt-dim);text-align:center;padding:20px 0}
+
+/* ============ PRESETS ============ */
+.dork-presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.dork-preset{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;cursor:pointer;transition:.2s;position:relative;contain:content}
+.dork-preset:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:var(--card-shadow)}
+.dork-preset h4{font-family:monospace;font-size:.85rem;color:var(--txt-bright);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.dork-preset .code{font-family:monospace;font-size:.75rem;color:var(--acc);word-break:break-all;margin-bottom:8px}
+.dork-preset p{font-size:.78rem;color:var(--txt-dim)}
+.dork-preset .lvl{position:absolute;top:12px;right:12px}
+.lvl-basic{color:var(--acc)} .lvl-mid{color:var(--warn)} .lvl-adv{color:var(--danger)}
+.preset-cat{font-family:monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:1px;color:var(--acc2);margin-bottom:6px;display:block}
+
+/* ============ ARCHIVES ============ */
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.archive-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;transition:.2s;contain:content}
+.archive-card:hover{border-color:var(--acc2);transform:translateY(-2px);box-shadow:var(--card-shadow)}
+.archive-card h4{font-size:.95rem;color:var(--txt-bright);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.archive-card h4 a{color:var(--txt-bright);text-decoration:none}
+.archive-card h4 a:hover{color:var(--acc2)}
+.archive-card p{font-size:.8rem;color:var(--txt-dim);margin-bottom:12px}
+.archive-card .a-input{display:flex;gap:8px}
+.archive-card input{flex:1;min-width:0;padding:9px 12px;min-height:var(--tap-min);background:var(--bg2);border:1px solid var(--line2);border-radius:7px;color:var(--txt-bright);font-family:monospace;font-size:16px;outline:none;transition:.2s}
+.archive-card input:focus{border-color:var(--acc2)}
+.archive-card button{padding:9px 14px;background:var(--acc2);color:#fff;border:none;border-radius:7px;font-family:monospace;font-size:.72rem;cursor:pointer;transition:.2s;white-space:nowrap}
+.archive-card button:hover{filter:brightness(1.15)}
+
+/* ============ FOOTER / MISC ============ */
+footer{padding:50px 0;text-align:center;color:var(--txt-dim);font-size:.82rem;position:relative;z-index:2;padding-bottom:calc(50px + env(safe-area-inset-bottom))}
+footer .mono{font-family:monospace;color:var(--acc);font-size:.75rem;margin-top:10px}
+footer a{color:var(--acc2);text-decoration:none}
+footer a:hover{text-decoration:underline}
+#toTop{
+  position:fixed;bottom:calc(26px + env(safe-area-inset-bottom));right:calc(26px + env(safe-area-inset-right));
+  z-index:10;width:var(--tap-min);height:var(--tap-min);border-radius:50%;
+  background:var(--panel);border:1px solid var(--line2);color:var(--acc);font-size:1.1rem;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.3s;font-family:monospace;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{border-color:var(--acc);box-shadow:var(--glow)}
+#toast{
+  position:fixed;bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,80px);z-index:20;
+  background:var(--panel);border:1px solid var(--acc);color:var(--acc);
+  font-family:monospace;font-size:.8rem;padding:12px 22px;border-radius:8px;
+  opacity:0;transition:.35s;pointer-events:none;box-shadow:var(--glow);max-width:90vw;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ============ RESPONSIVE BREAKPOINTS ============ */
+/* Grands écrans / PC fixe */
+@media(min-width:1600px){ .wrap{max-width:1360px} }
+/* PC portable 13-15" */
+@media(min-width:1024px) and (max-width:1599px){ .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))} }
+/* Tablette */
+@media(max-width:1023px){
+  .hero{padding:70px 0 50px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+}
+/* Mobile */
+@media(max-width:720px){
+  .nav{justify-content:center}
+  #clock,#deviceBadge{display:none}
+  .hero{padding:50px 0 36px}
+  section{padding:50px 0}
+  .dork-builder{padding:18px}
+  .engine-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+}
+/* Très petit mobile */
+@media(max-width:380px){
+  .grid{grid-template-columns:1fr}
+  .btn{padding:11px 18px;font-size:.75rem}
+}
+/* Paysage mobile (hauteur faible) */
+@media(max-height:480px) and (orientation:landscape){
+  .hero{padding:24px 0}
+  .stats{margin-top:20px}
+  header{position:static}
+}
+/* Impression */
+@media print{
+  #matrix,body::after,#toTop,#toast,header,.hero .cta{display:none!important}
+  body{background:#fff;color:#000}
+  section{page-break-inside:avoid}
+}
+</style>
 </head>
 <body>
-    <div class="container"> <!-- Nouveau : conteneur centré avec marges -->
+<canvas id="matrix" aria-hidden="true"></canvas>
 
-        <p class="center-img">
-            <img src="picture/OSINT-HUB-FR.jpg" width="754" style="background-color:black; padding:2px;">
-        </p>
-        <br><br>
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><span class="dot"></span>OSINT<em>FR</em><span style="color:var(--txt-dim);font-size:.7rem">//HACKER.EDITION</span></a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#parcours">Parcours</a>
+      <a href="#ressources">Ressources</a>
+      <a href="#outils">Outils</a>
+      <a href="#dorks">Dorks</a>
+      <a href="#archives">Archives</a>
+      <a href="#communautes">Communautés</a>
+      <a href="#formations">Formations</a>
+      <a href="#jobs">Métiers</a>
+      <a href="#ethique">Légal</a>
+    </nav>
+    <div class="header-tools">
+      <div id="deviceBadge" title="Environnement détecté — optimisations appliquées">—</div>
+      <div id="clock" title="Heure locale (UTC)">--:--:-- UTC</div>
+      <button id="themeToggle" aria-label="Basculer thème clair/sombre" title="Basculer thème clair/sombre">🌙</button>
+    </div>
+  </div>
+</header>
 
-        <p>
-            🇫🇷 Le projet <strong>OSINT-HUB-FR</strong> est une <strong>ressource</strong> pensée pour les <strong>étudiants</strong> et les <strong>débutants</strong> : il rassemble des <strong>outils</strong>, des <strong>méthodes</strong> et des <strong>guides pas à pas</strong> en français et parfois en anglais pour apprendre à collecter, analyser et vérifier des informations accessibles publiquement, le tout de manière <strong>éthique, progressive et pédagogique</strong>.<br><br>
-            
-            🇬🇧 The OSINT-HUB-FR project is a resource designed for students and beginners: it brings together tools, methods, and step-by-step guides in French (and sometimes in English) to learn how to collect, analyze, and verify publicly accessible information, all in an ethical, progressive, and educational manner.<br><br>
-        </p>
-        <br><br>
+<main class="wrap" id="top">
 
-        <h2 class="emoji">📑 Table des matières</h2>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="tag">⚠ Usage éducatif &amp; légal uniquement</div>
+    <h1>OSINT<span class="glitch">FR</span><br><span style="font-size:.55em;color:var(--txt-dim)">Hacker Edition</span></h1>
+    <p class="sub">Pour apprendre l'OSINT : outils, méthodes et guides pas à pas, en français et en anglais, pour collecter, analyser et vérifier des informations publiques — de manière <strong style="color:var(--acc)">éthique, progressive et pédagogique</strong>.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#parcours">🚀 Démarrer</a>
+      <a class="btn btn-ghost" href="#ressources">🧠 Ressources</a>
+      <a class="btn btn-ghost" href="#dorks">🎯 Dorks Lab</a>
+      <a class="btn btn-ghost" href="#archives">🗄️ Archives</a>
+      <a class="btn btn-ghost" href="#ethique">⚖️ Cadre légal</a>
+    </div>
 
-        <ul>
-            <li><a href="#osint-ressources"><span class="emoji">🕵️‍♂️</span> OSINT Ressources</a>
-                <ul>
-                    <li><a href="#articles">✍️ Articles</a></li>
-                    <li><a href="#methodes">🧭 Méthodes</a></li>
-                    <li><a href="#livres-en">📚 Livres (EN)</a></li>
-                    <li><a href="#slides-pdf-fr">🖼️ Slides / PDF (FR)</a></li>
-                    <li><a href="#slides-pdf-en">📄 Slides / PDF (EN)</a></li>
-                    <li><a href="#videos">🎥 Vidéos</a></li>
-                    <li><a href="#bible" >🙏 Bible </a></li>
-                    <li><a href="#tools">🔧 Tools</a></li>
-                    <li><a href="#boards">🧰 Boards</a></li>
-                    <li><a href="#plateformes">🧩 Plateformes</a></li>
-                    <li><a href="#autre-sources">🔍 Autre Sources</a></li>
-                    <li><a href="#bases-donnees">🗄️ Bases de Données</a></li>
-                    <li><a href="#geoint">🛰️ Intelligence Géospatiale (GEOINT)</a></li>
-                    <li><a href="#privacy-opsec">🔐 Privacy & OPSEC</a></li>
-                </ul>
-            </li>
-            <li><a href="#osint-communaute"><span class="emoji">🕵️‍♂️</span> OSINT Communauté</a>
-                <ul>
-                    <li><a href="#communautes-fr">🇫🇷  Communautés FR</a></li>
-                    <li><a href="#communautes-en">🌍 Communautés EN</a></li>
-                </ul>
-            </li>
-            <li><a href="#osint-formations"><span class="emoji">🕵️‍♂️</span> OSINT Formations</a>
-                <ul>
-                    <li><a href="#formations-gratuites">🎓 Formations gratuites</a></li>
-                    <li><a href="#formations--certifications-payantes">💼 Formations / certifications payantes</a></li>
-                    <li><a href="#challenges-fr">🕹️ Challenges FR</a></li>
-                    <li><a href="#challenges-en">🕹️ Challenges EN</a></li>
-                    <li><a href="#plateformes">🧩 Plateformes</a></li>
-                </ul>
-            </li>
-            <li><a href="#osint-jobs"><span class="emoji">🕵️‍♂️</span> OSINT Jobs</a>
-                <ul>
-                    <li><a href="#entreprises-francaises-specialisees-en-osint">🇫🇷 Entreprises françaises spécialisées en OSINT</a></li>
-                    <li><a href="#entreprises-internationales-specialisees-en-osint">🌍 Entreprises internationales spécialisées en OSINT</a></li>
-                    <li><a href="#recherche-emploi">🏢 Recherche Emploi</a></li>
-                    <li><a href="#bonus">🎖️ Bonus</a></li>
-                </ul>
-            </li>
-        </ul>
+    <div class="stats">
+      <div class="stat reveal"><b data-count="193">0</b><span>Ressources</span></div>
+      <div class="stat reveal"><b data-count="42">0</b><span>Outils</span></div>
+      <div class="stat reveal"><b data-count="16">0</b><span>Communautés</span></div>
+      <div class="stat reveal"><b data-count="30">0</b><span>Formations</span></div>
+    </div>
+  </div>
 
-        <br>
+  <!-- PARCOURS -->
+  <section id="parcours">
+    <div class="sec-head reveal">
+      <div class="kicker">// Parcours débutant</div>
+      <h2>🚀 De zéro à analyste OSINT</h2>
+      <p>Suivez le cycle du renseignement : planifier, collecter, vérifier, analyser, rapporter — puis recommencer.</p>
+    </div>
+    <div class="timeline">
+      <div class="step reveal"><h4>01 — Comprendre le cadre légal</h4><p>RGPD, Code pénal, éthique : une information « publique » n'est pas « libre de tout usage ».</p></div>
+      <div class="step reveal"><h4>02 — Maîtriser la méthode</h4><p>Le cycle du renseignement : objectif + périmètre légal avant toute collecte.</p></div>
+      <div class="step reveal"><h4>03 — Explorer les outils</h4><p>Moteurs, réseaux, géolocalisation, énumération : la boîte à outils de l'analyste.</p></div>
+      <div class="step reveal"><h4>04 — Pratiquer</h4><p>Challenges et CTF OSINT pour entraîner vos réflexes en environnement contrôlé.</p></div>
+      <div class="step reveal"><h4>05 — Se certifier</h4><p>Formations gratuites puis certifications reconnues (SANS, MOSSE, CSI Linux…).</p></div>
+      <div class="step reveal"><h4>06 — Exercer le métier</h4><p>Analyste OSINT : entreprises françaises et internationales qui recrutent.</p></div>
+    </div>
+  </section>
 
-        <a id="osint-ressources"></a>
-        <h1 class="emoji">🧠 OSINT Ressources</h1>
-        <br>
+  <!-- RESSOURCES -->
+  <section id="ressources">
+    <div class="sec-head reveal">
+      <div class="kicker">// Base de connaissances</div>
+      <h2>🧠 Ressources</h2>
+      <p>Articles, méthodes, livres, cheat-sheets et vidéos — recherche plein texte et filtres par catégorie.</p>
+    </div>
+    <div class="searchbox reveal">
+      <span class="icon">⌕</span>
+      <input type="search" id="search" placeholder="Rechercher une ressource… (ex: geoint, maltego, rgpd)" aria-label="Rechercher une ressource" autocomplete="off" spellcheck="false">
+      <div id="searchInfo"></div>
+    </div>
+    <div class="filters reveal" id="filters" role="group" aria-label="Filtres par catégorie"></div>
+    <div class="grid" id="resourceGrid"></div>
+  </section>
 
-        <a id="articles"></a>
-        <h2>✍️ Articles</h2>
-        <ul>
-            <li><a href="https://guardia.school/metiers/osint-analyst.html" target="_blank">Fiche métier FR</a> - <span style="color: #b0b0b0;">Description et débouchés OSINT en France</span></li>
-            <li><a href="https://www.wgu.edu/career-guide/information-technology/osint-career.html" target="_blank">Fiche métier EN</a> - <span style="color: #b0b0b0;">Guide carrière OSINT anglophone</span></li>
-            <li><a href="https://preciousvincentct.medium.com/the-ultimate-guide-to-launching-a-career-in-open-source-intelligence-osint-from-beginner-to-0b3dd09ec88f" target="_blank">The ultimate OSINT Career guide</a> - <span style="color: #b0b0b0;">Parcours complet débuter en OSINT</span></li>
-            <li><a href="https://osintteam.blog/the-six-pillars-of-osint-documentation-59883c8f5927" target="_blank">The Six Pillars of OSINT</a> - <span style="color: #b0b0b0;">Fondamentaux OSINT structurés</span></li>
-            <li><a href="https://github.com/bormaxi8080/osint-timeline/tree/main" target="_blank">Bormaxi8080</a> - <span style="color: #b0b0b0;">Timeline historique OSINT et ressources archivées</span></li>
-            <li><a href="https://www.dutchosintguy.com/post/beyond-dashboards-osint-s-next-two-decades" target="_blank">Dutchosintguy</a> - <span style="color: #b0b0b0;">Vision prospective OSINT moderne</span></li>
-            <li><a href="https://manufacture-osint.fr/tutoriel-comment-geolocaliser-une-image-avec-losint/" target="_blank">Géolocaliser une image</a> - <span style="color: #b0b0b0;">Tutorial complet géolocalisation images</span></li>
-            <li><a href="https://gijn.org/fr/histoires/comment-acceder-a-des-informations-publiques-en-france/" target="_blank">Acceder au information publique FR</a> - <span style="color: #b0b0b0;">Guide accès données publiques France</span></li>
-            <li><a href="https://verisources.fr/guides/trouver-informations-publiques-quelquun" target="_blank">Trouver des informations sur une personne (FR)</a> - <span style="color: #b0b0b0;">Guide légal recherche infos publiques sur une personne</span></li>
-            <li><a href="https://verisources.fr/guides/verifier-fiabilite-entreprise-gratuitement" target="_blank">Vérifier la fiabilité d'une entreprise (FR)</a> - <span style="color: #b0b0b0;">Méthode gratuite via Infogreffe, Sirene et registres officiels</span></li>            
-            <li><a href="https://www.dutchosintguy.com/post/beyond-dashboards-osint-s-next-two-decades" target="_blank">Dutchosintguy</a> - <span style="color: #b0b0b0;">Vision prospective OSINT moderne</span></li>
-            <li><a href="https://verisources.fr/guides/outils-osint-gratuits-debutants" target="_blank">Outils OSINT gratuits pour débutants (FR)</a> - <span style="color: #b0b0b0;">Sélection d'outils OSINT gratuits et méthode pas à pas</span></li>
-            <li><a href="https://wiki.nothing2hide.org/doku.php?id=start&do=index" target="_blank">Nothing2hide/osint</a> - <span style="color: #b0b0b0;">Wiki OSINT complet et encyclopédique</span></li>
-            <li><a href="https://wondersmithrae.medium.com/a-beginners-guide-to-osint-investigation-with-maltego-6b195f7245cc" target="_blank">Maltego tuto</a> - <span style="color: #b0b0b0;">Guide débutant Maltego</span></li>
-            <li><a href="https://osint.tools/" target="_blank">Osint tool</a> - <span style="color: #b0b0b0;">Moteur de recherche outils OSINT</span></li>
-            <li><a href="https://medium.com/ax1al/the-unconventional-guide-to-conducting-osint-on-linkedin-c9631b27935d" target="_blank">Osint Linkedin</a> - <span style="color: #b0b0b0;">Techniques recherche LinkedIn</span></li>
-            <li><a href="https://manufacture-osint.fr/posts/" target="_blank">Manufacture OSINT - Blog</a> - <span style="color: #b0b0b0;">Guides pratiques, tutoriels géolocalisation</span></li>
-            <li><a href="https://www.bellingcat.com/" target="_blank">Bellingcat Blog</a> - <span style="color: #b0b0b0;">Cas d'études GEOINT analyse satellite</span></li>
-            <li><a href="https://webbreacher.com/" target="_blank">WebBreacher - Tips & Tricks</a> - <span style="color: #b0b0b0;">Astuces OSINT pratiques, analyses cas</span></li>
-            <li><a href="https://www.osintcurio.us/" target="_blank">OSINT Curious - Articles</a> - <span style="color: #b0b0b0;">Ressources archivées, guides techniques</span></li>
-            <li><a href="https://gijn.org/fr/" target="_blank">GIJN (Français)</a> - <span style="color: #b0b0b0;">Journalisme investigatif OSINT</span></li>
-        </ul>
-        <hr>
-        <br>
+  <!-- OUTILS -->
+  <section id="outils">
+    <div class="sec-head reveal">
+      <div class="kicker">// Arsenal</div>
+      <h2>🔧 Outils open source performants</h2>
+      <p>Sélection d'outils à double usage : n'utilisez que sur vos propres actifs ou un périmètre autorisé par écrit.</p>
+    </div>
+    <div class="callout reveal">
+      <b>⚠ Avertissement double usage</b>
+      <p>Ces outils doivent être utilisés dans un cadre légal et autorisé. Voir la section <a href="#ethique" style="color:var(--acc)">Éthique &amp; RGPD</a>.</p>
+    </div>
+    <div class="tablewrap reveal">
+      <table>
+        <thead><tr><th>Outil</th><th>Description</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/megadose/holehe" target="_blank" rel="noopener noreferrer">Holehe</a></td><td>Vérifie si un email est associé à des plateformes web</td><td><span class="badge blue">Email</span></td></tr>
+          <tr><td><a href="https://github.com/lanmaster53/recon-ng" target="_blank" rel="noopener noreferrer">Recon-ng</a></td><td>Framework de reconnaissance complet</td><td><span class="badge acc">Framework</span></td></tr>
+          <tr><td><a href="https://github.com/laramies/theHarvester" target="_blank" rel="noopener noreferrer">theHarvester</a></td><td>Emails, sous-domaines, IP publiques</td><td><span class="badge blue">Recon</span></td></tr>
+          <tr><td><a href="https://github.com/blacklanternsecurity/bbot" target="_blank" rel="noopener noreferrer">BBOT</a></td><td>Reconnaissance massive : domaines, emails, IP</td><td><span class="badge acc">Framework</span></td></tr>
+          <tr><td><a href="https://github.com/Te-k/harpoon" target="_blank" rel="noopener noreferrer">Harpoon</a></td><td>CLI de threat intelligence et OSINT</td><td><span class="badge blue">CLI</span></td></tr>
+          <tr><td><a href="https://github.com/obheda12/GitDorker" target="_blank" rel="noopener noreferrer">GitDorker</a></td><td>Détection de fuites sensibles sur GitHub</td><td><span class="badge warn">Fuites</span></td></tr>
+          <tr><td><a href="https://github.com/projectdiscovery/subfinder" target="_blank" rel="noopener noreferrer">Subfinder</a></td><td>Énumération massive de sous-domaines</td><td><span class="badge blue">DNS</span></td></tr>
+          <tr><td><a href="https://github.com/guelfoweb/knock" target="_blank" rel="noopener noreferrer">Knockpy</a></td><td>Énumération DNS de sous-domaines</td><td><span class="badge blue">DNS</span></td></tr>
+          <tr><td><a href="https://github.com/sherlock-project/sherlock" target="_blank" rel="noopener noreferrer">Sherlock</a></td><td>Recherche de comptes par pseudo</td><td><span class="badge warn">Comptes</span></td></tr>
+          <tr><td><a href="https://github.com/Lissy93/web-check" target="_blank" rel="noopener noreferrer">Web Check</a></td><td>Analyse complète de domaines</td><td><span class="badge blue">Domaine</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-        <a id="methodes"></a>
-        <h2>🧭 Méthodes</h2>
-        <ul>
-            <li><a href="https://www.village-justice.com/articles/quel-est-cadre-legal-osint,49186.html" target="_blank">Quel est le cadre légal de l’OSINT en France ?</a> - <span style="color: #b0b0b0;">Aspects légaux et réglementaires OSINT France</span></li>
-            <li><a href="https://www.lexing.law/wp-content/uploads/2025/09/OSINT-cadre-normatif-resistance-changement-Raphael-Liotier-2025.pdf" target="_blank">OSINT : CADRE NORMATIF ET RESISTANCE AU CHANGEMENT</a> - <span style="color: #b0b0b0;">Aspects légaux et réglementaires OSINT France</span></li>
-            <li><a href="https://thomascw.fr/wp-content/uploads/2023/07/Livre_Blanc_OSINT-1.pdf" target="_blank">Résumé ludique de l'OSINT</a> - <span style="color: #b0b0b0;">Aspects légaux et réglementaires OSINT France</span></li>
-            <li><a href="https://maynier.eu/blog/2019/01/05/2019-osint-guide/" target="_blank">Guide OSINT (2019)</a> - <span style="color: #b0b0b0;">Méthodologie complète OSINT structurée</span></li>
-            <li><a href="https://ozint.eu/fiche-pedagogique/methodologie/" target="_blank">Méthodologie OSINT</a> - <span style="color: #b0b0b0;">Processus étapes enquête OSINT</span></li>
-            <li><a href="https://www.oteria.fr/blog-oteria/osint-atout-renseignement-cybermenaces" target="_blank">Comprendre l'OSINT</a> - <span style="color: #b0b0b0;">Introduction aux menaces cybersécurité</span></li>
-            <li><a href="https://webbreacher.com/2018/07/12/osint-map/" target="_blank">Mind map OSINT</a> - <span style="color: #b0b0b0;">Cartographie visuelle domaines OSINT</span></li>
-            <li><a href="https://static.maltego.com/cdn/Infographics/12-OSINT-Steps-to-Gather-Online-Evidence.pdf" target="_blank">Strategy Maltego</a> - <span style="color: #b0b0b0;">12 étapes collecte preuve numérique</span></li>
-        </ul>
-        <hr>
-        <br>
+  <!-- DORKS LAB -->
+  <section id="dorks">
+    <div class="sec-head reveal">
+      <div class="kicker">// Dorks Lab — multi-moteurs</div>
+      <h2>🎯 Dorks : builder, presets &amp; historique</h2>
+      <p>Requêtes Google/Bing classiques + presets spécialisés Shodan &amp; Censys. Historique local uniquement.</p>
+    </div>
 
-        <a id="livres-en"></a>
-        <h2>📚 Livres (EN)</h2>
-        <ul>
-            <li><a href="https://i-intelligence.eu/uploads/public-documents/OSINT_Handbook_2020.pdf" target="_blank">OSINT Handbook (2020)</a> - <span style="color: #b0b0b0;">Manuel complet référence OSINT</span></li>
-            <li><a href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB436/docs/EBB-005.pdf" target="_blank">NSA OSINT Handbook (2002)</a> - <span style="color: #b0b0b0;">Document historique gouvernemental NSA</span></li>
-            <li><a href="https://archive.org/details/NATOOSINTHandbookV1.2/mode/2up" target="_blank">NATO OSINT Handbook v1.2 (2001)</a> - <span style="color: #b0b0b0;">Standards OTAN renseignement</span></li>
-            <li><a href="https://www.researchgate.net/publication/371580573_The_long_history_of_OSINT" target="_blank">The Long History of OSINT (2023)</a> - <span style="color: #b0b0b0;">Évolution historique OSINT</span></li>
-            <li><a href="https://buymeacoffee.com/notescatalog/e/258542" target="_blank">OSINT Handbook (13$)</a> - <span style="color: #b0b0b0;">Ressource pratique à l'achat</span></li>
-        </ul>
-        <hr>
-        <br>
+    <div class="callout reveal">
+      <b>⚠ Cadre légal</b>
+      <p>Cibler des systèmes sans autorisation constitue un délit (Code pénal art. 323-1 : 2 ans et 30 000 €). Auditez <b>vos</b> expositions ou un périmètre de bug bounty autorisé. L'historique reste stocké localement dans votre navigateur.</p>
+    </div>
 
-        <a id="slides-pdf-fr"></a>
-        <h2>🖼️ Slides / PDF (FR)</h2>
-        <ul>
-            <li><a href="https://repo.tzku.at/presentation/OSINT-tzkuat.pdf" target="_blank">Présentation OSINT - Tzkuat</a> - <span style="color: #b0b0b0;">Diaporama introduction OSINT</span></li>
-            <li><a href="https://www.enssib.fr/bibliotheque-numerique/documents/72482-diaporama-osint-s-ouvrir-aux-sources-de-l-investigation.pdf" target="_blank">Diaporama OSINT - ENSIB</a> - <span style="color: #b0b0b0;">Ressources ouvertes investigation</span></li>
-            <li><a href="https://go.recordedfuture.com/hubfs/ebooks/security-intelligence-handbook-third-edition-fr.pdf" target="_blank">Security Intelligence Handbook (Fr)</a> - <span style="color: #b0b0b0;">Intelligence sécurité version française</span></li>
-            <li><a href="https://repo.tzku.at/documentation/osint/Formation%20OSINT.pdf" target="_blank">Formation OSINT - Tzkuat</a> - <span style="color: #b0b0b0;">Cours formation structure</span></li>
-            <li><a href="https://www.aege.fr/global/gene/link.php?news_link=2022093332_mag-osint-10-aege.pdf&fg=1" target="_blank">OSINT - AEGE</a> - <span style="color: #b0b0b0;">Magazine OSINT francophone</span></li>
-        </ul>
-        <hr>
-        <br>
+    <div class="dork-lab">
+      <div class="dork-builder reveal">
+        <label for="dorkBase">Terme / cible (mot-clé, domaine, IP, ASN…)</label>
+        <input type="text" id="dorkBase" placeholder="ex: monsite.fr · 192.168.1.0/24 · AS15169" maxlength="120" autocomplete="off" spellcheck="false">
 
-        <a id="slides-pdf-en"></a>
-        <h2>📄 Slides / PDF (EN)</h2>
-        <ul>
-            <li><a href="https://ceur-ws.org/Vol-3654/short3.pdf" target="_blank">OSINT Paper (EN)</a> - <span style="color: #b0b0b0;">Article recherche OSINT académique</span></li>
-            <li><a href="https://repo.tzku.at/documentation/osint/Dangerours%20Google%20Hacking%20Database%20and%20Attacks.pdf" target="_blank">Dangerous Google Hacking Database</a> - <span style="color: #b0b0b0;">Google Dorks techniques avancées</span></li>
-            <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5281845" target="_blank">OSINT Research Paper</a> - <span style="color: #b0b0b0;">Papier recherche scientifique OSINT</span></li>
-        </ul>
-        <hr>
-        <br>
+        <label for="dorkOp">Opérateur principal</label>
+        <select id="dorkOp">
+          <option value="">— Aucun —</option>
+          <option value="site:">site: — limiter à un domaine</option>
+          <option value="intitle:">intitle: — dans le titre</option>
+          <option value="inurl:">inurl: — dans l'URL</option>
+          <option value="intext:">intext: — dans le texte</option>
+          <option value="filetype:">filetype: — type de fichier</option>
+          <option value="cache:">cache: — version en cache</option>
+          <option value="related:">related: — sites similaires</option>
+        </select>
 
-        <a id="videos"></a>
-        <h2>🎥 Vidéos & Podcast</h2>
-        <ul>
-            <li><a href="https://www.osintcurio.us/osintvideosandpodcasts/index.htm" target="_blank">Osintcurio</a> - <span style="color: #b0b0b0;">Index podcasts vidéos OSINT recommandés</span></li>
-            <li><a href="https://www.youtube.com/watch?v=gZXZmHRxDWk" target="_blank">OSINT ANALYST : missions, salaire, compétences et formations</a> - <span style="color: #b0b0b0;">Présentation métier OSINT</span></li>
-            <li><a href="https://www.youtube.com/watch?v=GameXsraN8Y" target="_blank">Introduction à l'OSINT : maîtrisez l'art de l'investigation en ligne</a> - <span style="color: #b0b0b0;">Tutorial vidéo débutants</span></li>
-            <li><a href="https://www.youtube.com/watch?v=jP47EQGpOY8" target="_blank">OSINT : dans la peau d'un hacker</a> - <span style="color: #b0b0b0;">Cas réels d'enquêtes OSINT</span></li>
-            <li><a href="https://www.youtube.com/watch?v=qz5lSFS4BYY" target="_blank">Top 10 des Outils OSINT GRATUITS Pour 2025 (Effrayant)</a> - <span style="color: #b0b0b0;">Sélection outils gratuites 2025</span></li>
-        </ul>
-        <hr>
-        <br>
+        <label for="dorkValue">Valeur de l'opérateur</label>
+        <input type="text" id="dorkValue" placeholder="ex: pdf, admin, login…" maxlength="120" autocomplete="off" spellcheck="false">
 
-        <a id="bible"></a>
-        <h2>🙏 Bible</h2>
-        <ul>
-            <li><a href="https://github.com/Jieyab89/OSINT-Cheat-sheet" target="_blank">OSINT-Cheat-sheet</a> - <span style="color: #b0b0b0;">Référence rapide outils techniques</span></li>
-            <li><a href="https://jieyab89-osint.gitbook.io/jieyab89-osint-cheat-sheet-wiki-tips" target="_blank">Osint-cheat-sheet-wiki-tips</a> - <span style="color: #b0b0b0;">Wiki pratique astuces OSINT</span></li>
-        </ul>
-        <hr>
-        <br>
+        <label for="dorkExtra">Filtres supplémentaires</label>
+        <input type="text" id="dorkExtra" placeholder="ex: filetype:pdf · -inurl:html · &quot;mot exact&quot;" maxlength="200" autocomplete="off" spellcheck="false">
 
-        <a id="tools"></a>
-        <h2>🔧 Tools</h2>
-        <ul>
-            <li><a href="https://osintfr.com/outils/" target="_blank">Outils OSINT FR</a> - <span style="color: #b0b0b0;">Répertoire outils OSINT francophone</span></li>
-            <li><a href="https://docs.google.com/spreadsheets/d/1HB53MTsJsl_hKkd2eJYIkQ1v-BsaSKU6h25YE5zP-6k/edit?gid=0#gid=0" target="_blank">OSINT Tools matrix</a> - <span style="color: #b0b0b0;">Matrice comparative outils OSINT</span></li>
-            <li><a href="https://github.com/topics/osint-tools" target="_blank">Osint tool</a> - <span style="color: #b0b0b0;">Agrégateur repos GitHub outils OSINT</span></li>
-            <li><a href="https://www.osintcombine.com/tools" target="_blank">Osint combine</a> - <span style="color: #b0b0b0;">Répertoire outils OSINT avec descriptions</span></li>
-            <li><a href="https://cryptrz.org/wordpress/2025/03/02/quelques-outils-gratuits-pour-de-losint/" target="_blank">Outils gratuits OSINT</a> - <span style="color: #b0b0b0;">Sélection outils gratuits 2025</span></li>
-            <li><a href="https://id.occrp.org/databases/" target="_blank">OCCRP/Database</a> - <span style="color: #b0b0b0;">Bases données investigations mafias</span></li>
-            <li><a href="https://github.com/jivoi/awesome-osint" target="_blank">Awesome OSINT - GitHub</a> - <span style="color: #b0b0b0;">Ressources OSINT compilées</span></li>
-            <li><a href="https://osintframework.com/" target="_blank">OSINT Framework</a> - <span style="color: #b0b0b0;">Diagramme interactif outils OSINT</span></li>
-            <li><a href="https://maynier.eu/blog/2018/02/23/harpoon-an-osint-/-threat-intelligence-tool/" target="_blank">Osint / Threat intelligence tool/</a> - <span style="color: #b0b0b0;">Harpoon CLI tool</span></li>
-            <li><a href="https://osint.sh/" target="_blank">OSINT SH</a> - <span style="color: #b0b0b0;">One-liner OSINT utiles</span></li>
-            <li><a href="https://github.com/smicallef/spiderfoot" target="_blank">Spiderfoot</a> - <span style="color: #b0b0b0;">Framework reconnaissance automatisée</span></li>
-            <li><a href="https://docs.google.com/spreadsheets/d/1LOc6SOJGWymaN4P1hc8ln3Zp-aGob_eKSr9B6MJ6ReE/edit?gid=519861083#gid=519861083" target="_blank">Digital protection guides comparison</a> - <span style="color: #b0b0b0;">Comparatif outils protection</span></li>
-            <li><a href="https://app.theneo.io/offensive-osint/oss/open-source-surveillance-api" target="_blank">Open Source Surveillance API</a> - <span style="color: #b0b0b0;">API surveillance open-source</span></li>
-            <li><a href="https://inteltechniques.com/tools/index.html" target="_blank">Intel Techniques Tools</a> - <span style="color: #b0b0b0;">Collection 600+ outils web</span></li>
-            <li><a href="https://github.com/sherlock-project/sherlock" target="_blank">Sherlock OSINT Tool - GitHub</a> - <span style="color: #b0b0b0;">Retrouver comptes réseaux sociaux</span></li>
-            <li><a href="https://github.com/Lissy93/web-check" target="_blank">Web Check Tool - GitHub</a> - <span style="color: #b0b0b0;">Analyse complète domaines</span></li>
-            <li><a href="https://www.factscopeai.com/" target="_blank">Factscope AI</a> - <span style="color: #b0b0b0;">Vérification sources IA</span></li>
-            <li><a href="https://www.maltego.com/" target="_blank">Maltego</a> - <span style="color: #b0b0b0;">Plateforme OSINT leader marché</span></li>
-            <li><a href="https://bf.based.re/" target="_blank">Based Re</a> - <span style="color: #b0b0b0;">Ressource base de recherche</span></li>
-            <li><a href="https://preservetube.com/" target="_blank">Archive youtube</a> - <span style="color: #b0b0b0;">Archive vidéos YouTube</span></li>
-            <li><a href="https://knowlesys.com/en/articles/focus/geospatial_intelligence/geospatial_open_source_intelligence_investigation_tools.html" target="_blank">Spatial</a> - <span style="color: #b0b0b0;">Guide GEOINT ressources</span></li>
-            <li><a href="https://kit.exposingtheinvisible.org/fr/thekit.html" target="_blank">Le kit</a> - <span style="color: #b0b0b0;">Kit complet investigations numériques</span></li>
-            <li><a href="https://www.zoomeye.ai/" target="_blank">Zoomeye</a> - <span style="color: #b0b0b0;">Moteur recherche équipements réseaux</span></li>
-            <li><a href="https://start.me/p/0Pqbdg/osint-500-tools?locale=fr" target="_blank">500 Outils OSINT - Start.me</a> - <span style="color: #b0b0b0;">Portail 500 outils français</span></li>
-            <li><a href="https://dehashed.com/data-wells" target="_blank">Dehashed</a> - <span style="color: #b0b0b0;">Moteur recherche données fuites</span></li>
-            <li><a href="https://chromewebstore.google.com/detail/clean-tabs/aghbkaaajenibjoinlhcpcobnboebhme" target="_blank">Chromewebstore</a> - <span style="color: #b0b0b0;">Extension Chrome OSINT</span></li>
-            <li><a href="https://liveuamap.com/" target="_blank">liveuamap</a> - <span style="color: #b0b0b0;">Cartographie événements temps réel</span></li>
-            <li><a href="https://manhole.co.il/coversMap.asp?sr=all%3D1" target="_blank">Manhole</a> - <span style="color: #b0b0b0;">Cartographie infrastructure souterraine</span></li>
-            <li><a href="https://www.tineye.com/" target="_blank">TinEye API</a> - <span style="color: #b0b0b0;">API recherche inversée d'images</span></li>
-            <li><a href="https://dnsai.com/dns-tools/" target="_blank">DNSai</a> - <span style="color: #b0b0b0;">Outils API pour DNS, WHOIS, SPF/DKIM/DMARC</span></li>
-        </ul>
-        <h3>🔓 Outils Open-Source (Performants & Peu Connus)</h3>
-        <ul>
-            <li><a href="https://github.com/megadose/holehe" target="_blank">Holehe</a> - <span style="color: #b0b0b0;">Vérifie si un email est associé à différentes plateformes web</span></li>
-            <li><a href="https://github.com/lanmaster53/recon-ng" target="_blank">Recon-ng</a> - <span style="color: #b0b0b0;">Framework complet reconnaissance open-source</span></li>
-            <li><a href="https://github.com/laramies/theHarvester" target="_blank">TheHarvester</a> - <span style="color: #b0b0b0;">Collecte emails, subdomains, IPs publiques</span></li>
-            <li><a href="https://github.com/blacklanternsecurity/bbot" target="_blank">Bbot</a> - <span style="color: #b0b0b0;">Reconnaissance massive domaines, emails, IPs</span></li>
-            <li><a href="https://github.com/Te-k/harpoon" target="_blank">Harpoon</a> - <span style="color: #b0b0b0;">CLI tool threat intelligence & OSINT</span></li>
-            <li><a href="https://github.com/obheda12/GitDorker" target="_blank">Gitdorker</a> - <span style="color: #b0b0b0;">Détecte fuites sensibles sur GitHub</span></li>
-            <li><a href="https://github.com/projectdiscovery/subfinder" target="_blank">Subfinder</a> - <span style="color: #b0b0b0;">Énumération sous-domaines massif</span></li>
-            <li><a href="https://github.com/guelfoweb/knock" target="_blank">Knockpy</a> - <span style="color: #b0b0b0;">Énumération DNS sous-domaines</span></li>
-        </ul>
-        <hr>
-        <br>
+        <div class="dork-output" id="dorkOutput" aria-live="polite">
+          <span class="prompt">dork&gt;</span><span id="dorkQuery">—</span>
+        </div>
 
-        <a id="boards"></a>
-        <h2>🧰 Boards</h2>
-        <ul>
-            <li><a href="https://start.me/p/L1rEYQ/osint4all" target="_blank">Osint4all - Start.me</a> - <span style="color: #b0b0b0;">Tableau de bord agrégé outils OSINT</span></li>
-            <li><a href="https://start.me/p/7krOpx/toolbox" target="_blank">Toolbox - Start.me</a> - <span style="color: #b0b0b0;">Boîte à outils investigations numériques</span></li>
-            <li><a href="https://start.me/p/19k4MD/darkint" target="_blank">Darkint - Start.me</a> - <span style="color: #b0b0b0;">Ressources darkweb et menaces</span></li>
-            <li><a href="https://start.me/p/nRz81L/osintech-links-board" target="_blank">Bormaxi8080 - Start.me</a> - <span style="color: #b0b0b0;">Portail complet outils OSINT</span></li>
-        </ul>
-        <hr>
-        <br>
+        <div class="engines">
+          <h5>// Moteur de recherche</h5>
+          <div class="engine-grid" id="engineGrid" role="group" aria-label="Choix du moteur"></div>
+        </div>
 
-        <a id="plateformes"></a>
-        <h2>🧩 Plateformes</h2>
-        <ul>
-            <li><a href="https://www.osint.industries/" target="_blank">OSINT Industries</a> - <span style="color: #b0b0b0;">Plateforme renseignement temps réel gouvernement-privé</span></li>
-            <li><a href="https://intelowlproject.github.io/" target="_blank">Itnelowlprojet</a> - <span style="color: #b0b0b0;">Platform automatisation modérée OSINT</span></li>
-            <li><a href="https://www.tracelabs.org/initiatives/osint-vm" target="_blank">TraceLab VM</a> - <span style="color: #b0b0b0;">Machine virtuelle OSINT pré-configurée</span></li>
-            <li><a href="https://github.com/tracelabs/tlosint-vm" target="_blank">TraceLab VM installation</a> - <span style="color: #b0b0b0;">Déploiement VM TraCeLab</span></li>
-        </ul>
-        <hr>
-        <br>
+        <div class="dork-actions">
+          <button class="btn btn-search" id="dorkRun" type="button">▶ Lancer</button>
+          <button class="btn btn-copy" id="dorkCopy" type="button">⧉ Copier</button>
+          <button class="btn btn-copy" id="dorkReset" type="button">↺ Reset</button>
+        </div>
+      </div>
 
-        <a id="autre-sources"></a>
-        <h2>🔍 Autres Sources</h2>
-        <ul>
-            <li><a href="https://github.com/OffcierCia/non-typical-OSINT-guide" target="_blank">OSINT - Non Typical OSINT guide</a> - <span style="color: #b0b0b0;">Techniques OSINT non-conventionnelles</span></li>
-            <li><a href="https://drive.google.com/drive/folders/1CBcemFdorkAqJ-Sthsh67OVHgH4FQF05" target="_blank">OSINT - Google Drive</a> - <span style="color: #b0b0b0;">Archive ressources OSINT partagée</span></li>
-            <li><a href="https://github.com/OffcierCia/Crypto-OpSec-SelfGuard-RoadMap" target="_blank">OPSEC</a> - <span style="color: #b0b0b0;">Guide opérsecurité crypto-monnai</span></li>
-        </ul>
-        <hr>
-        <br>
-        <a id="bases-donnees"></a>
-        <h2>🗄️ Bases de Données Publiques</h2>
+      <div class="history reveal">
+        <div class="history-head">
+          <h3>🕓 Historique</h3>
+          <span class="count" id="historyCount">0 requête(s)</span>
+          <button id="historyClear" type="button">🗑 Tout effacer</button>
+        </div>
+        <ul id="historyList"></ul>
+        <div class="history-empty" id="historyEmpty">// Aucune requête — lancez une recherche pour alimenter l'historique.</div>
+      </div>
 
-        <h3>🇫🇷 France</h3>
-        <ul>
-            <li><a href="https://www.cadastre.gouv.fr/" target="_blank">Cadastre.gouv.fr</a> - <span style="color: #b0b0b0;">Données cadastrales officielles, parcelles et propriétaires</span></li>
-            <li><a href="https://www.geofisc.finances.gouv.fr/" target="_blank">Geofisc</a> - <span style="color: #b0b0b0;">Visualisation cadastrale, impôts fonciers</span></li>
-            <li><a href="https://www.infogreffe.fr/" target="_blank">Infogreffe</a> - <span style="color: #b0b0b0;">Registre commerce & sociétés France</span></li>
-            <li><a href="https://www.sirene.fr/" target="_blank">Sirene.fr</a> - <span style="color: #b0b0b0;">Base données INSEE entreprises (données officielles)</span></li>
-            <li><a href="https://www.societe.com/" target="_blank">Societe.com</a> - <span style="color: #b0b0b0;">Répertoire français entreprises (données libres)</span></li>
-            <li><a href="https://www2.assemblee-nationale.fr/deputes/recherche" target="_blank">Représentants.gouv.fr</a> - <span style="color: #b0b0b0;">Liste députés français, CV, travaux</span></li>
-            <li><a href="https://www.data.gouv.fr/" target="_blank">Data.gouv.fr</a> - <span style="color: #b0b0b0;">Portail données publiques France</span></li>
-        </ul>
+      <h3 class="reveal" style="color:var(--txt-bright);margin:34px 0 16px;font-size:1.1rem">📚 Presets Web (Google, Bing, DDG…)</h3>
+      <div class="dork-presets reveal" id="dorkPresets"></div>
 
-        <h3>🌍 International</h3>
-        <ul>
-            <li><a href="https://opencorporates.com/" target="_blank">OpenCorporates</a> - <span style="color: #b0b0b0;">Base mondiale entreprises (données ouvertes)</span></li>
-            <li><a href="https://www.gov.uk/government/organisations/companies-house" target="_blank">Companies House</a> - <span style="color: #b0b0b0;">Registre britannique sociétés</span></li>
-            <li><a href="https://www.openstreetmap.org/" target="_blank">OpenStreetMap</a> - <span style="color: #b0b0b0;">Cartographie ouverte collaborative</span></li>
-            <li><a href="https://wikimapia.org/" target="_blank">Wikimapia</a> - <span style="color: #b0b0b0;">Wiki cartographique annotations communautaires</span></li>
-            <li><a href="https://www.geonames.org/" target="_blank">GeoNames</a> - <span style="color: #b0b0b0;">Base mondiale noms géographiques</span></li>
-            <li><a href="https://earthexplorer.usgs.gov/" target="_blank">USGS Earth Explorer</a> - <span style="color: #b0b0b0;">Données satellite archive USGS</span></li>
-        </ul>
-        <hr>
-        <br>
+      <h3 class="reveal" style="color:var(--txt-bright);margin:40px 0 8px;font-size:1.1rem">🛰️ Presets Shodan</h3>
+      <p class="reveal" style="color:var(--txt-dim);font-size:.85rem;margin-bottom:16px">Moteur d'équipements connectés : serveurs, caméras, SCADA… Cliquez pour charger dans le builder (moteur Shodan auto-sélectionné).</p>
+      <div class="dork-presets reveal" id="shodanPresets"></div>
 
-        <a id="geoint"></a>
-        <h2>🛰️ Intelligence Géospatiale (GEOINT)</h2>
+      <h3 class="reveal" style="color:var(--txt-bright);margin:40px 0 8px;font-size:1.1rem">📡 Presets Censys</h3>
+      <p class="reveal" style="color:var(--txt-dim);font-size:.85rem;margin-bottom:16px">Cartographie des hôtes et certificats : cliquez pour charger (moteur Censys auto-sélectionné).</p>
+      <div class="dork-presets reveal" id="censysPresets"></div>
+    </div>
+  </section>
 
-        <h3>Imagerie Satellite & Cartographie</h3>
-        <ul>
-            <li><a href="https://www.google.com/earth/" target="_blank">Google Earth Pro</a> - <span style="color: #b0b0b0;">Imagerie satellite historique, vue 3D</span></li>
-            <li><a href="https://www.sentinel-hub.com/" target="_blank">Sentinel Hub</a> - <span style="color: #b0b0b0;">Imagerie satellite Copernicus libre accès</span></li>
-            <li><a href="https://maxar.com/open-data/" target="_blank">Maxar OPEN DATA</a> - <span style="color: #b0b0b0;">Imagerie satellite gratuite haute résolution</span></li>
-            <li><a href="https://zoom.earth/" target="_blank">Zoom Earth</a> - <span style="color: #b0b0b0;">Imagerie satellite temps réel & historique</span></li>
-            <li><a href="https://scihub.copernicus.eu/" target="_blank">Copernicus Open Data Hub</a> - <span style="color: #b0b0b0;">Données satellite Sentinel libre accès</span></li>
-            <li><a href="https://www.planet.com/" target="_blank">Planet Labs Free Tier</a> - <span style="color: #b0b0b0;">Imagerie satellite quotidienne</span></li>
-            <li><a href="https://copernicus.eu/" target="_blank">European Commission Copernicus</a> - <span style="color: #b0b0b0;">Programme satellite européen données libres</span></li>
-        </ul>
+  <!-- ARCHIVES -->
+  <section id="archives">
+    <div class="sec-head reveal">
+      <div class="kicker">// Mémoire du web &amp; documentation</div>
+      <h2>🗄️ Archives &amp; moteurs techniques</h2>
+      <p>Interrogez directement les grandes archives du web et les moteurs de documentation technique.</p>
+    </div>
+    <div class="archive-grid reveal">
+      <div class="archive-card"><h4>🏛️ <a href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">Wayback Machine</a></h4><p>Historique des versions archivées d'un site depuis 1996.</p><div class="a-input"><input type="text" placeholder="domaine.fr" data-engine="wayback" autocomplete="off" spellcheck="false"><button type="button">↗</button></div></div>
+      <div class="archive-card"><h4>📚 <a href="https://archive.org/" target="_blank" rel="noopener noreferrer">Internet Archive</a></h4><p>Bibliothèque numérique : livres, vidéos, logiciels, documents.</p><div class="a-input"><input type="text" placeholder="mot-clé" data-engine="archiveorg" autocomplete="off" spellcheck="false"><button type="button">↗</button></div></div>
+      <div class="archive-card"><h4>📰 <a href="https://archive.ph/" target="_blank" rel="noopener noreferrer">Archive.today</a></h4><p>Captures instantanées de pages web.</p><div class="a-input"><input type="text" placeholder="https://…" data-engine="archiveph" autocomplete="off" spellcheck="false"><button type="button">↗</button></div></div>
+      <div class="archive-card"><h4>🎓 <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar</a></h4><p>Articles scientifiques, thèses et papiers de recherche.</p><div class="a-input"><input type="text" placeholder="mot-clé" data-engine="scholar" autocomplete="off" spellcheck="false"><button type="button">↗</button></div></div>
+      <div class="archive-card"><h4>💻 <a href="https://grep.app/" target="_blank" rel="noopener noreferrer">grep.app</a></h4><p>Recherche de code dans des millions de dépôts publics.</p><div class="a-input"><input type="text" placeholder="fonction ou regex" data-engine="grepapp" autocomplete="off" spellcheck="false"><button type="button">↗</button></div></div>
+      <div class="archive-card"><h4>🐙 <a href="https://github.com/search" target="_blank" rel="noopener noreferrer">GitHub Search</a></h4><p>Code, dépôts et fuites potentielles sur GitHub.</p><div class="a-input"><input type="text" placeholder="mot-clé ou dork" data-engine="github" autocomplete="off" spellcheck="false"><button type="button">↗</button></div></div>
+      <div class="archive-card"><h4>🦆 <a href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer">DuckDuckGo !Bang</a></h4><p>Recherche via bangs DDG (ex: !w Wikipedia, !gh GitHub).</p><div class="a-input"><input type="text" placeholder="!bang mot-clé" data-engine="ddg" autocomplete="off" spellcheck="false"><button type="button">↗</button></div></div>
+      <div class="archive-card"><h4>📄 <a href="https://www.documentcloud.org/" target="_blank" rel="noopener noreferrer">DocumentCloud</a></h4><p>Documents d'investigation annotés et partageables.</p><div class="a-input"><input type="text" placeholder="mot-clé" data-engine="doccloud" autocomplete="off" spellcheck="false"><button type="button">↗</button></div></div>
+    </div>
+  </section>
 
-        <h3>Ressources Géographiques</h3>
-        <ul>
-            <li><a href="https://www.ign.fr/geoservices" target="_blank">IGN (Institut Géographique National)</a> - <span style="color: #b0b0b0;">Données cartographiques France officiel</span></li>
-            <li><a href="https://www.geofabrik.de/" target="_blank">Geofabrik</a> - <span style="color: #b0b0b0;">Extraits OSM pour analyse géospatiale</span></li>
-            <li><a href="https://cloud.sdsc.edu/v1/AUTH_opentopography/Raster/SRTM_GL30/SRTM_GL30_Ellip/SRTM_GL30_Ellip_srtm.zip" target="_blank">OpenTopo</a> - <span style="color: #b0b0b0;">MNT haute résolution gratuit</span></li>
-            <li><a href="https://www.bellingcat.com/resources/2022/01/24/a-beginners-guide-to-finding-satellite-imagery/" target="_blank">Bellingcat Satellite Imagery Guide</a> - <span style="color: #b0b0b0;">Guide spécialisé imagerie satellite</span></li>
-        </ul>
-        <hr>
-        <br>
+  <!-- COMMUNAUTES -->
+  <section id="communautes">
+    <div class="sec-head reveal">
+      <div class="kicker">// Réseau</div>
+      <h2>👥 Communautés</h2>
+      <p>Rejoignez les communautés francophones et internationales — vérifiez toujours les règles et ne partagez jamais de données personnelles.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal"><h3>🟢 <a href="https://osintfr.com/" target="_blank" rel="noopener noreferrer">OSINTFR</a></h3><p>Principale communauté francophone, 16 000+ membres Discord : échanges, formations, défis, veille.</p><div class="meta"><span class="badge acc">FR</span><span class="badge">Discord</span><span class="badge">16k+</span></div></div>
+      <div class="card reveal"><h3>🟢 <a href="https://ozint.eu/" target="_blank" rel="noopener noreferrer">OSINTOPIA / OZINT</a></h3><p>Plateforme francophone : articles, challenges, espaces collaboratifs.</p><div class="meta"><span class="badge acc">FR</span><span class="badge">Challenges</span></div></div>
+      <div class="card reveal"><h3>🟢 <a href="https://www.reddit.com/r/OSINT/" target="_blank" rel="noopener noreferrer">Reddit r/OSINT</a></h3><p>Géolocalisation, recherche d'identités, vérification d'images — 100k+ membres.</p><div class="meta"><span class="badge blue">EN</span><span class="badge">100k+</span></div></div>
+      <div class="card reveal"><h3>🟢 <a href="https://www.osintfoundation.com/osint/Standards.asp" target="_blank" rel="noopener noreferrer">OSINT Foundation</a></h3><p>Professionnalisation du domaine : ressources et standards.</p><div class="meta"><span class="badge blue">EN</span><span class="badge">Standards</span></div></div>
+      <div class="card reveal"><h3>🟢 <a href="https://discord.gg/bDueEj4Dt9" target="_blank" rel="noopener noreferrer">DEXY | Community</a></h3><p>OSINT et cybersécurité : entraide, outils, méthodologies, retours d'expérience.</p><div class="meta"><span class="badge acc">FR</span><span class="badge">Discord</span></div></div>
+      <div class="card reveal"><h3>🟢 <a href="https://www.tracelabs.org/initiatives/search-party" target="_blank" rel="noopener noreferrer">Trace Labs CTF</a></h3><p>CTF sur des cas réels de personnes disparues : « OSINT for good ».</p><div class="meta"><span class="badge blue">EN</span><span class="badge">CTF</span></div></div>
+    </div>
+  </section>
 
-        <a id="privacy-opsec"></a>
-        <h2>🔐 Privacy & OPSEC</h2>
-        <ul>
-            <li><a href="https://www.privacyguides.org/" target="_blank">Privacy Guides</a> - <span style="color: #b0b0b0;">Guide complet privacy, outils & services</span></li>
-            <li><a href="https://ssd.eff.org/" target="_blank">EFF - Surveillance Self-Defense</a> - <span style="color: #b0b0b0;">Guide contre-surveillance gratuit</span></li>
-            <li><a href="https://www.torproject.org/fr/" target="_blank">TOR Project - Français</a> - <span style="color: #b0b0b0;">Documentation Tor</span></li>
-            <li><a href="https://tails.net/" target="_blank">Tails Linux</a> - <span style="color: #b0b0b0;">Live OS pour anonymat & sécurité</span></li>
-            <li><a href="https://www.whonix.org/" target="_blank">Whonix</a> - <span style="color: #b0b0b0;">Système exploitation pour anonymat</span></li>
-            <li><a href="https://www.anssi.gouv.fr/" target="_blank">ANSSI - Recommandations</a> - <span style="color: #b0b0b0;">Agence Sécurité Informatique France</span></li>
-            <li><a href="https://www.nist.gov/cyberframework" target="_blank">NIST Cybersecurity Framework</a> - <span style="color: #b0b0b0;">Framework sécurité gouvernemental</span></li>
-        </ul>
-        <hr>
-        <br>
-        <a id="osint-communaute"></a>
-        <h1 class="emoji">🕵️‍♂️ OSINT Communauté</h1>
-        <br><br>
+  <!-- FORMATIONS -->
+  <section id="formations">
+    <div class="sec-head reveal">
+      <div class="kicker">// Apprentissage</div>
+      <h2>🎓 Formations &amp; Challenges</h2>
+      <p>Commencez gratuit, certifiez-vous ensuite. Challenges FR et EN pour pratiquer.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal"><h3>🆓 <a href="https://www.osint4fun.eu/challenges/" target="_blank" rel="noopener noreferrer">Osint4fun</a></h3><p>Défis OSINT progressifs gratuits, séries « Advent Calendar ».</p><div class="meta"><span class="badge acc">Gratuit</span><span class="badge">Challenges</span></div></div>
+      <div class="card reveal"><h3>🆓 <a href="https://alison.com/course/fundamentals-of-open-source-intelligence-osint" target="_blank" rel="noopener noreferrer">Fundamentals of OSINT — Alison</a></h3><p>Cours académique gratuit pour débutants.</p><div class="meta"><span class="badge acc">Gratuit</span><span class="badge blue">EN</span></div></div>
+      <div class="card reveal"><h3>🆓 <a href="https://www.securityblue.team/courses/introduction-to-osint" target="_blank" rel="noopener noreferrer">Intro to OSINT — Security Blue Team</a></h3><p>Formation d'introduction gratuite.</p><div class="meta"><span class="badge acc">Gratuit</span><span class="badge blue">EN</span></div></div>
+      <div class="card reveal"><h3>🟢 <a href="https://ctf.challenge-osint.fr/" target="_blank" rel="noopener noreferrer">CTF Challenge OSINT</a></h3><p>CTF francophone 100 % OSINT, classement public.</p><div class="meta"><span class="badge acc">FR</span><span class="badge">CTF</span></div></div>
+      <div class="card reveal"><h3>🟢 <a href="https://isfred.fr/" target="_blank" rel="noopener noreferrer">ISFRED</a></h3><p>Formation et challenges OSINT : parcours pédagogiques, énigmes progressives.</p><div class="meta"><span class="badge acc">FR</span><span class="badge">Challenges</span></div></div>
+      <div class="card reveal"><h3>💶 <a href="https://www.sans.org/cyber-security-courses/practical-open-source-intelligence" target="_blank" rel="noopener noreferrer">SANS — Practical OSINT</a></h3><p>Cours réputé SANS, référence du secteur.</p><div class="meta"><span class="badge warn">Payant</span><span class="badge blue">Certif</span></div></div>
+    </div>
+  </section>
 
-        <a id="communautes-fr"></a>
-        <h2>🇫🇷 Communautés FR</h2>
+  <!-- JOBS -->
+  <section id="jobs">
+    <div class="sec-head reveal">
+      <div class="kicker">// Carrière</div>
+      <h2>💼 Métiers &amp; emploi</h2>
+      <p>Entreprises françaises spécialisées en OSINT qui recrutent.</p>
+    </div>
+    <div class="tablewrap reveal">
+      <table>
+        <thead><tr><th>Entreprise</th><th>Spécialité</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.redintel.fr" target="_blank" rel="noopener noreferrer">Redintel</a></td><td>Analyse OSINT &amp; darkweb, détection de menaces</td></tr>
+          <tr><td><a href="https://www.epieos.com" target="_blank" rel="noopener noreferrer">Epieos</a></td><td>Outils OSINT : emails, métadonnées</td></tr>
+          <tr><td><a href="https://manufacture-osint.fr/" target="_blank" rel="noopener noreferrer">Manufacture Française d'OSINT</a></td><td>Due diligence, veille, formation</td></tr>
+          <tr><td><a href="https://www.xmco.fr" target="_blank" rel="noopener noreferrer">XMCO</a></td><td>Cybersécurité &amp; OSINT, analyste cybercriminalité</td></tr>
+          <tr><td><a href="https://www.aleph-networks.com" target="_blank" rel="noopener noreferrer">Aleph-Networks</a></td><td>Deeptech : SaaS OSINT, zones grises du web</td></tr>
+          <tr><td><a href="https://www.osint-jobs.com/" target="_blank" rel="noopener noreferrer">OSINT-Jobs</a></td><td>Job board spécialisé OSINT</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-        <ul>
-            <li><strong><a href="https://osintfr.com/" target="_blank">OSINTFR</a></strong> 🟢 <strong>Actif</strong><br>
-                La principale communauté francophone OSINT.<br>
-                Avec plus de <strong>16 000 membres</strong> sur Discord.<br>
-                Ce serveur est très actif et structuré autour des échanges, des formations, des défis collaboratifs, et de la veille.<br>
-                <ul>
-                    <li>🔗 <a href="https://discord.com/invite/dWY9sWFKYD" target="_blank">Rejoindre le Discord OSINTFR</a></li>
-                    <li>▶️ <a href="https://www.youtube.com/@osintfr/videos" target="_blank">Chaîne YouTube OSINTFR</a></li>
-                </ul>
-            </li>
-            <li><strong><a href="https://discord.gg/bDueEj4Dt9" target="_blank">DEXY | Community</a></strong> 🟢 <strong>Actif</strong><br>
-                Communauté francophone centrée sur l’OSINT et la cybersécurité.<br>
-                Entraide entre amateurs et professionnels, partage d’outils, méthodologies et retours d’expérience.
-            </li>
-            <li><strong><a href="https://discord.gg/daFvd4h6" target="_blank">Greysky (Discord)</a></strong> 🟢 <strong>Actif</strong><br>
-                Serveur francophone dédié à l’OSINT, à la cyberdéfense et à la veille technique.<br>
-                Tutos, bots, discussions éthiques sont parmi les usages fréquemment cités.
-            </li>
-            <li><strong><a href="https://disboard.org/fr/server/1371773770741583872" target="_blank">LeakWeb (Discord)</a></strong> 🟠 <strong>Peu actif</strong><br>
-                Communauté axée sur le partage de leaks, l’exposition de données publiques et l’OSINT technique.<br>
-                Intéressant pour les analystes cherchant des ressources “dures” et des techniques avancées.
-            </li>
-            <li><strong><a href="https://discord.gg/h3uwNRbCvQ" target="_blank">OSINT PROTECT FR (Discord)</a></strong> 🔴 <strong>À vérifier</strong><br>
-                Communauté orientée “protection mutuelle par l’OSINT”.<br>
-                Le serveur offre des canaux de discussion sur l’OSINT, le signalement d’incidents et la résilience numérique.<br>
-                Activité incertaine ces derniers mois.
-            </li>
-            <li><strong><a href="https://discord.com/invite/GrEFhBCbVV" target="_blank">Club OSINT & Veille – AEGE (Discord)</a></strong> 🟠 <strong>Peu actif</strong><br>
-                Initiative d’une association d’étudiants/ingénieurs (AEGE).<br>
-                Objectif : créer un espace francophone d’OSINT / veille, de challenges internes et de partage d’actualités.<br>
-                À vérifier, activité variable selon les périodes académiques.
-            </li>
-            <li><strong><a href="https://ozint.eu/" target="_blank">OSINTOPIA / OZINT (Plateforme + communauté)</a></strong> 🟢 <strong>Actif</strong><br>
-                Plateforme francophone d’OSINT, proposant des articles, challenges et espaces collaboratifs.<br>
-                Souvent citée comme référence communautaire.<br>
-                Vérifie s’ils ont un Discord ou des groupes de discussion associés.
-            </li>
-        </ul>
-        <hr>
-        <br>
+  <!-- ETHIQUE -->
+  <section id="ethique">
+    <div class="sec-head reveal">
+      <div class="kicker">// Cadre légal</div>
+      <h2>⚖️ Éthique, légalité et RGPD</h2>
+      <p>Information pédagogique — pas un conseil juridique. En cas de doute, consultez un juriste ou le DPO de votre structure.</p>
+    </div>
+    <div class="callout reveal">
+      <b>⛔ Usage éducatif et légal uniquement</b>
+      <p>Une information « publique » n'est pas « libre de tout usage » : les données personnelles restent soumises au RGPD même lorsqu'elles sont accessibles en ligne. Ne ciblez que vos propres actifs, un périmètre autorisé par écrit, ou des sources ouvertes pour une finalité légitime.</p>
+    </div>
+    <div class="tablewrap reveal">
+      <table>
+        <thead><tr><th>Principe</th><th>En pratique</th></tr></thead>
+        <tbody>
+          <tr><td><b>Finalité</b></td><td>Définir un objectif précis, légitime et documenté avant toute collecte</td></tr>
+          <tr><td><b>Minimisation</b></td><td>Ne collecter que ce qui est strictement nécessaire</td></tr>
+          <tr><td><b>Loyauté</b></td><td>Pas d'usurpation d'identité, de ruse ni de contournement d'accès</td></tr>
+          <tr><td><b>Traçabilité</b></td><td>Consigner sources, dates, méthodes et outils</td></tr>
+          <tr><td><b>Vérification</b></td><td>Recouper au moins deux sources indépendantes</td></tr>
+          <tr><td><b>Sécurité</b></td><td>Isoler son environnement, chiffrer, limiter la durée de conservation</td></tr>
+          <tr><td><b>Non-nuisance</b></td><td>Ne pas exposer, harceler, ni diffuser d'informations privées (doxxing)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout tip reveal">
+      <b>⚖️ Textes clés (France / UE)</b>
+      <p><a href="https://www.cnil.fr/fr/reglement-europeen-protection-donnees" target="_blank" rel="noopener noreferrer" style="color:var(--acc)">RGPD</a> — base légale obligatoire · <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000030939438/2015-12-19" target="_blank" rel="noopener noreferrer" style="color:var(--acc)">Code pénal art. 323-1</a> — accès frauduleux : 2 ans et 30 000 € · <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006417968/2015-07-01" target="_blank" rel="noopener noreferrer" style="color:var(--acc)">art. 226-18</a> — collecte déloyale : 5 ans et 300 000 €.</p>
+    </div>
+  </section>
 
-        <a id="communautes-en"></a>
-        <h2>🌍 Communautés EN</h2>
+</main>
 
-        <ul>
-            <li><strong><a href="https://www.osintfoundation.com/osint/Standards.asp" target="_blank">OSINT Foundation</a></strong> 🟢 <strong>Actif</strong><br>
-                Organisation internationale dédiée à la professionnalisation du domaine OSINT.<br>
-                Propose des ressources, standards et initiatives pour renforcer la reconnaissance du renseignement open source.
-            </li>
-            <li><strong><a href="https://discord.com/invite/projectowl" target="_blank">Project Owl (Discord)</a></strong> 🟢 <strong>Actif</strong><br>
-                Communauté anglophone très active dédiée à la surveillance d’événements mondiaux via l’OSINT.<br>
-                Idéale pour apprendre le monitoring et la vérification d’informations sur les réseaux sociaux.
-            </li>
-            <li><strong><a href="https://discord.com/invite/faytuks" target="_blank">Faytuks News (Discord)</a></strong> 🟢 <strong>Actif</strong><br>
-                Espace de veille communautaire centré sur les conflits, la géopolitique et l’actualité internationale.<br>
-                Les membres y partagent des analyses et vérifications visuelles issues de sources ouvertes.
-            </li>
-            <li><strong><a href="https://discord.gg/KRxZkejyWS" target="_blank">Overt Operator (Discord)</a></strong> 🟢 <strong>Actif</strong><br>
-                Communauté orientée sur les techniques OSINT, HUMINT et cyber threat intelligence.<br>
-                Discussions techniques, partage de bases de données et exercices pratiques.
-            </li>
-            <li><strong><a href="https://osintia.com/" target="_blank">OSINTIA (Forum)</a></strong> 🟠 <strong>Peu actif</strong><br>
-                Forum anglophone indépendant pour analystes OSINT.<br>
-                Espace d’échanges sur les outils et la cartographie d’informations, mais peu d’activité récente.
-            </li>
-            <li><strong><a href="https://forum.osintambition.org/" target="_blank">OSINT Ambition Forum</a></strong> 🔴 <strong>À vérifier</strong><br>
-                Communauté internationale pour chercheurs et passionnés OSINT.<br>
-                L’activité du forum semble limitée ces derniers temps.
-            </li>
-            <li><strong><a href="https://forum.hackersploit.org/c/ostin/32" target="_blank">HackerSploit Forum – Section OSINT</a></strong> 🟠 <strong>Peu actif</strong><br>
-                Forum éducatif créé par l’équipe HackerSploit.<br>
-                Contient une section OSINT utile, mais les discussions sont sporadiques.
-            </li>
-            <li><strong><a href="https://www.reddit.com/r/OSINT/" target="_blank">Reddit /r/OSINT</a></strong> 🟢 <strong>Actif</strong><br>
-                L’un des espaces anglophones les plus actifs sur l’OSINT (100k+ membres).<br>
-                Discussions variées sur la géolocalisation, la recherche d’identités et la vérification d’images.
-            </li>
-            <li><strong><a href="https://www.meetup.com/topics/osint/us/" target="_blank">Meetup – Open Source Intelligence (USA)</a></strong> 🟢 <strong>Actif</strong><br>
-                Regroupe plusieurs communautés locales OSINT à travers les États-Unis.<br>
-                Permet de participer à des ateliers, conférences et rencontres OSINT locales.
-            </li>
-        </ul>
-        <hr>
+<footer>
+  <p><strong>OsintFR</strong> — Support informatif à visée exclusivement éducative. Chaque utilisateur est seul responsable de ses actes et de leurs conséquences juridiques.</p>
+  <p style="margin-top:8px">Publié sous licence <a href="https://github.com/Anadema/OSINT-HUB-FR/blob/main/LICENCE" target="_blank" rel="noopener noreferrer">Apache-2.0</a> · Auteur : TheMadDoG.tmdg</p>
+  <p class="mono">// STAY ETHICAL. STAY LEGAL. STAY CURIOUS.</p>
+</footer>
 
-        <a id="osint-formations"></a>
-        <h1 class="emoji">🕵️‍♂️ OSINT Formations</h1>
-        <br>
+<button id="toTop" aria-label="Retour en haut">▲</button>
+<div id="toast" role="status"></div>
 
-        <a id="formations-gratuites"></a>
-        <h2>🎓 Formations gratuites</h2>
-        <ul>
-            <li><a href="https://www.osint4fun.eu/challenges/" target="_blank">Osint4fun</a> - <span style="color: #b0b0b0;">Défis OSINT progressifs gratuits</span></li>
-            <li><a href="https://alison.com/course/fundamentals-of-open-source-intelligence-osint" target="_blank">Fundamentals of OSINT - Alison</a> - <span style="color: #b0b0b0;">Cours académique gratuit débutants</span></li>
-            <li><a href="https://www.securityblue.team/courses/introduction-to-osint" target="_blank">Introduction to OSINT</a> - <span style="color: #b0b0b0;">Formation d'introduction OSINT</span></li>
-            <li><a href="https://www.cybrary.it/course/osint-fundamentals" target="_blank">Open Source Intelligence - Cybrary</a> - <span style="color: #b0b0b0;">Cours Cybrary gratuit</span></li>
-            <li><a href="https://courses.thecyberinst.org/courses/osintmini" target="_blank">OSINT Mini</a> - <span style="color: #b0b0b0;">Mini-formation intensive OSINT</span></li>
-            <li><a href="https://courses.thecyberinst.org/courses/casefile" target="_blank">CaseFile</a> - <span style="color: #b0b0b0;">Etudes de cas pratiques</span></li>
-            <li><a href="https://learn.totem-project.org/courses/course-v1:Totem+TP_SMR_EN+001/about" target="_blank">Social Media Research</a> - <span style="color: #b0b0b0;">Recherche réseaux sociaux</span></li>
-            <li><a href="https://www.darkwebacademy.com/courses/dark-web-foundations" target="_blank">Dark Web Foundations</a> - <span style="color: #b0b0b0;">Fondamentaux darkweb</span></li>
-            <li><a href="https://training.kapsuungroup.com/courses/osint-beginners-course" target="_blank">OSINT Beginners Course</a> - <span style="color: #b0b0b0;">Cours débutants complet</span></li>
-        </ul>
-        <hr>
-        <br>
+<script>
+"use strict";
+/* ================================================================
+   OSINTFR — JS optimisé v4
+   IIFE scoping · délégation d'événements · rAF throttle ·
+   stockage sécurisé · détection d'appareil · zéro dépendance
+   ================================================================ */
+(() => {
 
-        <a id="formations--certifications-payantes"></a>
-        <h2>💼 Formations payantes</h2>
-        <ul>
-            <li><a href="https://zsecurity.org/cosintp/" target="_blank">Zsecurity</a> - <span style="color: #b0b0b0;">Certification OSINT professionnelle</span></li>
-            <li><a href="https://greydynamics.com/intelligence-school/" target="_blank">Greydynamics</a> - <span style="color: #b0b0b0;">Ecole intelligence stratégique</span></li>
-            <li><a href="https://openfacto.fr/" target="_blank">Openfacto</a> - <span style="color: #b0b0b0;">Formation OSINT française spécialisée</span></li>
-            <li><a href="https://shop.csilinux.com/shop/uncategorized/csi-linux-certified-osint-analyst/" target="_blank">CSI</a> - <span style="color: #b0b0b0;">Certificat analyste OSINT CSI</span></li>
-            <li><a href="https://www.mosse-institute.com/certifications/mois-certified-osint-expert.html" target="_blank">Mosse</a> - <span style="color: #b0b0b0;">Certification expert OSINT Mosse</span></li>
-            <li><a href="https://www.tactical-osint-academy.com/analyste-osint-niveau-1" target="_blank">Analyste OSINT 1</a> - <span style="color: #b0b0b0;">Certificat analyste niveau 1</span></li>
-            <li><a href="https://www.oteria.fr/bac-5-expert-en-cybersecurite/renseignement-et-cybermenaces" target="_blank">Oteria - Bac+5 Expert en Cybersécurité</a> - <span style="color: #b0b0b0;">Master cybersécurité France</span></li>
-            <li><a href="https://www.psbedu.paris/fr/actus/open-source-intelligence-technique-renseignement-service-intelligence-economique" target="_blank">PSB Edu - Open Source Intelligence</a> - <span style="color: #b0b0b0;">Programme école PSB</span></li>
-            <li><a href="https://osmosisinstitute.org/osc/" target="_blank">OSMOSIS Institute</a> - <span style="color: #b0b0b0;">Certificat international OSMOSIS</span></li>
-            <li><a href="https://www.sans.org/cyber-security-courses/practical-open-source-intelligence" target="_blank">SANS - Practical OSINT</a> - <span style="color: #b0b0b0;">Cours réputé SANS</span></li>
-        </ul>
-        <hr>
-        <br>
+/* ---------- Sécurité : échappement + stockage encapsulé ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+const $ = id => document.getElementById(id);
 
-        <a id="challenges-fr"></a>
-        <h2>🕹️ Challenges FR</h2>
+/* ---------- Détection d'appareil & modes ---------- */
+const ua = navigator.userAgent;
+function detectDevice(){
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const maxTouch = navigator.maxTouchPoints > 1;
+  if (/iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && maxTouch)) return 'ios';
+  if (/Android/.test(ua)) return 'android';
+  if (/iPad/.test(ua) || (touch && matchMedia('(min-width: 600px)').matches && maxTouch)) return 'tablet';
+  if (/CrOS/.test(ua)) return 'laptop';
+  if (/Macintosh|Mac OS X/.test(ua)) return 'mac';
+  if (/Windows/.test(ua) && matchMedia('(max-width: 1600px)').matches) return 'laptop';
+  if (/Windows|X11|Linux/.test(ua)) return 'desktop';
+  return 'desktop';
+}
+let device = detectDevice();
+/* Mode serveur / lecteur texte : pas de rendu graphique lourd */
+const isTextBrowser = !window.requestAnimationFrame || matchMedia('(prefers-reduced-motion: reduce) and (update: slow)').matches;
+if (isTextBrowser) device = 'server';
+/* Mode kiosque : forçable via ?mode=kiosk (PC public) */
+try {
+  const modeParam = new URLSearchParams(location.search).get('mode');
+  if (modeParam && ['kiosk','server','laptop','tablet','android','ios','mac','desktop'].includes(modeParam)) device = modeParam;
+} catch(e){}
+document.documentElement.dataset.device = device;
+const DEVICE_LABELS = {
+  ios:'📱 iOS', android:'🤖 Android', tablet:'📲 Tablette', laptop:'💻 Portable',
+  desktop:'🖥️ PC fixe', mac:'🍎 macOS', kiosk:'🏛️ PC public', server:'🖧 Serveur'
+};
+const badge = $('deviceBadge');
+if (badge) { badge.textContent = DEVICE_LABELS[device] || device; badge.title = 'Mode optimisé : ' + device + ' — forçable via ?mode='; }
 
-        <ul>
-            <li><strong><a href="https://isfred.fr/" target="_blank">ISFRED</a></strong> 🟢 <strong>Actif</strong><br>
-                Plateforme française de formation et de challenges OSINT.<br>
-                Propose des parcours pédagogiques et des énigmes progressives autour de la recherche d’informations ouvertes.
-            </li>
-            <li><strong><a href="https://ozint.eu/" target="_blank">Osintopia / OZINT</a></strong> 🟢 <strong>Actif</strong><br>
-                Plateforme communautaire francophone dédiée à l’OSINT, regroupant des articles, formations et challenges pratiques à résoudre seul ou en équipe.
-            </li>
-            <li><strong><a href="https://the-osint-project.fr/" target="_blank">The OSINT Project</a></strong> 🟠 <strong>Peu actif</strong><br>
-                Projet français proposant des défis OSINT, des ressources méthodologiques et des études de cas collaboratives.<br>
-                Les challenges sont parfois ponctuels (vérifier la section “Événements”).
-            </li>
-            <li><strong><a href="https://ctf.challenge-osint.fr/" target="_blank">CTF Challenge OSINT</a></strong> 🟢 <strong>Actif</strong><br>
-                Instance CTF francophone dédiée exclusivement à l’OSINT.<br>
-                Organisée par la communauté OSINT-FR, elle propose des scénarios réguliers et un classement public.
-            </li>
-            <li><strong><a href="https://ctf.predictalab.fr/" target="_blank">PredictaLab CTF</a></strong> 🔴 <strong>À vérifier</strong><br>
-                Plateforme française qui a hébergé des CTF et exercices OSINT à vocation pédagogique.<br>
-                Le site reste en ligne, mais l’activité semble irrégulière ces derniers mois.
-            </li>
-            <li><strong><a href="https://osint.oscarzulu.org" target="_blank">Oscar Zulu</a></strong> 🟢 <strong>Actif</strong><br>
-                Plateforme d’OSINT proposant des challenges / enquêtes numériques (CTF) pour exercer ses compétences en recherche d’informations ouvertes.<br>
-                Permet à la fois de s’inscrire, de s’authentifier, de progresser dans un scoreboard, et de participer à des investigations très variées, dans différents langues.
-            </li>
-        </ul>
-        <hr>
-        <br>
+/* ---------- Thème ---------- */
+(() => {
+  const root = document.documentElement, btn = $('themeToggle');
+  const apply = t => {
+    root.dataset.theme = t;
+    btn.textContent = t === 'dark' ? '🌙' : '☀️';
+    btn.setAttribute('aria-label', t === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre');
+    store.set('osintfr-theme', t);
+  };
+  apply(store.get('osintfr-theme', null) || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  btn.addEventListener('click', () => apply(root.dataset.theme === 'dark' ? 'light' : 'dark'), {passive:true});
+})();
 
-        <a id="challenges-en"></a>
-        <h2>🕹️ Challenges EN</h2>
+/* ---------- Matrix rain : rAF + pause hors écran ---------- */
+(() => {
+  if (device === 'server' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('matrix'), ctx = cv.getContext('2d', {alpha:true});
+  let cols, drops, running = true, last = 0;
+  const chars = 'アイウエオカキクケコサシスセソ01OSINTFR<>{}[]#$%&*';
+  const resize = () => {
+    cv.width = innerWidth; cv.height = innerHeight;
+    cols = Math.floor(cv.width / 16);
+    drops = Array(cols).fill(0).map(() => Math.random() * cv.height / 16);
+  };
+  resize();
+  addEventListener('resize', resize, {passive:true});
+  /* Pause quand l'onglet est masqué : économie CPU/batterie */
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(draw); }, {passive:true});
+  function draw(t){
+    if (!running) return;
+    if (t - last > 66) {
+      last = t;
+      const dark = document.documentElement.dataset.theme === 'dark';
+      ctx.fillStyle = dark ? 'rgba(5,7,10,.08)' : 'rgba(242,245,249,.10)';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = dark ? '#00ff9c' : '#00a868';
+      ctx.font = '13px monospace';
+      for (let i = 0; i < cols; i++) {
+        ctx.fillText(chars[(Math.random() * chars.length) | 0], i * 16, drops[i] * 16);
+        drops[i] = drops[i] * 16 > cv.height && Math.random() > .975 ? 0 : drops[i] + 1;
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
 
-        <ul>
-            <li><strong><a href="https://www.tracelabs.org/initiatives/search-party" target="_blank">Trace Labs — Search Party CTF</a></strong> 🟢 <strong>Actif</strong><br>
-                Organisation OSINT internationale à but non lucratif.<br>
-                Organise régulièrement des CTF basés sur des enquêtes réelles de personnes disparues — “OSINT for good”.
-            </li>
-            <li><strong><a href="https://osintforall.in/ctf/" target="_blank">OSINT For All — The Unsolvable CTF</a></strong> 🟠 <strong>Peu actif</strong><br>
-                Projet communautaire proposant des énigmes et investigations OSINT.<br>
-                Moins de mises à jour récentes mais toujours en ligne avec des ressources intéressantes.
-            </li>
-            <li><strong><a href="https://en.osint4fun.eu/" target="_blank">OSINT4Fun — Exercises & Advent Challenges</a></strong> 🟢 <strong>Actif</strong><br>
-                Site de défis OSINT en ligne (énigmes, images, coordonnées, etc.)<br>
-                Publie régulièrement de nouveaux challenges (séries “Advent Calendar”).
-            </li>
-            <li><strong><a href="https://gralhix.com/list-of-osint-exercises/" target="_blank">List of OSINT Exercises — Gralhix</a></strong> 🟢 <strong>Actif</strong><br>
-                Agrégateur de plateformes et CTF OSINT mondiaux (liens directs vers des défis actifs).<br>
-                Bon point de départ pour trouver d’autres challenges anglophones.
-            </li>
-            <li><strong><a href="https://infosecwriteups.com/maveris-osint-ctf-2024-writeup-1a18fcd66cb3" target="_blank">Maveris / OSINT CTFs & Write-ups</a></strong> 🟠 <strong>Peu actif</strong><br>
-                Challenges ponctuels organisés par Maveris, NahamCon, etc.<br>
-                Activité non régulière mais write-ups très utiles pour s’entraîner sur des cas réels.
-            </li>
-        </ul>
-        <hr>
-        <br>
+/* ---------- Horloge UTC ---------- */
+(() => {
+  const el = $('clock');
+  if (!el) return;
+  const tick = () => { el.textContent = new Date().toISOString().slice(11,19) + ' UTC'; };
+  tick(); setInterval(tick, 1000);
+})();
 
-        <a id="osint-jobs"></a>
-        <h1 class="emoji">🕵️‍♂️ OSINT Jobs</h1>
-        <br>
+/* ---------- Données ressources ---------- */
+const RESOURCES = [
+  {cat:'Article', title:'Fiche métier OSINT Analyst', desc:'Description et débouchés OSINT en France', lang:'FR', url:'https://guardia.school/metiers/osint-analyst.html'},
+  {cat:'Article', title:'The Six Pillars of OSINT', desc:'Fondamentaux OSINT structurés', lang:'EN', url:'https://osintteam.blog/the-six-pillars-of-osint-documentation-59883c8f5927'},
+  {cat:'Article', title:'Géolocaliser une image', desc:'Tutoriel complet de géolocalisation d\'images', lang:'FR', url:'https://manufacture-osint.fr/tutoriel-comment-geolocaliser-une-image-avec-losint/'},
+  {cat:'Article', title:'Accéder aux informations publiques (GIJN)', desc:'Accès aux données publiques en France', lang:'FR', url:'https://gijn.org/fr/histoires/comment-acceder-a-des-informations-publiques-en-france/'},
+  {cat:'Article', title:'OSINT sur LinkedIn', desc:'Techniques de recherche LinkedIn', lang:'EN', url:'https://medium.com/ax1al/the-unconventional-guide-to-conducting-osint-on-linkedin-c9631b27935d'},
+  {cat:'Article', title:'Bellingcat', desc:'Études de cas GEOINT, analyse satellite', lang:'EN', url:'https://www.bellingcat.com/'},
+  {cat:'Méthode', title:'Quel est le cadre légal de l\'OSINT ?', desc:'Aspects légaux et réglementaires en France', lang:'FR', url:'https://www.village-justice.com/articles/quel-est-cadre-legal-osint,49186.html'},
+  {cat:'Méthode', title:'Livre blanc OSINT', desc:'Synthèse pédagogique de l\'OSINT (PDF)', lang:'FR', url:'https://thomascw.fr/wp-content/uploads/2023/07/Livre_Blanc_OSINT-1.pdf'},
+  {cat:'Méthode', title:'Méthodologie OZINT', desc:'Étapes d\'une enquête OSINT', lang:'FR', url:'https://ozint.eu/fiche-pedagogique/methodologie/'},
+  {cat:'Méthode', title:'Maltego — 12 étapes', desc:'Collecte de preuves numériques (PDF)', lang:'EN', url:'https://static.maltego.com/cdn/Infographics/12-OSINT-Steps-to-Gather-Online-Evidence.pdf'},
+  {cat:'Livre', title:'OSINT Handbook (2020)', desc:'Manuel de référence (PDF, gratuit)', lang:'EN', url:'https://i-intelligence.eu/uploads/public-documents/OSINT_Handbook_2020.pdf'},
+  {cat:'Livre', title:'NATO OSINT Handbook v1.2', desc:'Standards OTAN du renseignement (2001)', lang:'EN', url:'https://archive.org/details/NATOOSINTHandbookV1.2/mode/2up'},
+  {cat:'Cheat-sheet', title:'OSINT-Cheat-sheet', desc:'Référence rapide d\'outils techniques', lang:'EN', url:'https://github.com/Jieyab89/OSINT-Cheat-sheet/'},
+  {cat:'Vidéo', title:'OSINT : dans la peau d\'un hacker', desc:'Cas réels d\'enquêtes', lang:'FR', url:'https://www.youtube.com/watch?v=jP47EQGpOY8'},
+  {cat:'Vidéo', title:'Top 10 des outils OSINT gratuits', desc:'Sélection d\'outils gratuits (vidéo 2025)', lang:'FR', url:'https://www.youtube.com/watch?v=qz5lSFS4BYY'},
+  {cat:'Outil', title:'OSINT Framework', desc:'Diagramme interactif d\'outils', lang:'EN', url:'https://osintframework.com/'},
+  {cat:'Outil', title:'SpiderFoot', desc:'Reconnaissance automatisée', lang:'EN', url:'https://github.com/smicallef/spiderfoot'},
+  {cat:'Outil', title:'Maltego', desc:'Plateforme OSINT de référence (graphes)', lang:'EN', url:'https://www.maltego.com/'},
+  {cat:'Outil', title:'TinEye', desc:'Recherche inversée d\'images', lang:'EN', url:'https://www.tineye.com/'},
+  {cat:'Outil', title:'ExifTool Online', desc:'Lecteur EXIF d\'images', lang:'EN', url:'https://exiftool.pixelpeeper.org/'},
+  {cat:'Outil', title:'Web Check', desc:'Analyse complète de domaines', lang:'EN', url:'https://github.com/Lissy93/web-check'},
+  {cat:'Base', title:'Data.gouv.fr', desc:'Portail des données publiques françaises', lang:'FR', url:'https://www.data.gouv.fr/'},
+  {cat:'Base', title:'Sirene (INSEE)', desc:'Base officielle des entreprises', lang:'FR', url:'https://www.sirene.fr/'},
+  {cat:'Base', title:'Infogreffe', desc:'Registre du commerce et des sociétés', lang:'FR', url:'https://www.infogreffe.fr/'},
+  {cat:'Base', title:'OpenCorporates', desc:'Base mondiale d\'entreprises (open data)', lang:'EN', url:'https://opencorporates.com/'},
+  {cat:'GEOINT', title:'Google Earth', desc:'Imagerie satellite historique, vue 3D', lang:'EN', url:'https://www.google.com/earth/'},
+  {cat:'GEOINT', title:'Sentinel Hub', desc:'Imagerie Copernicus en accès libre', lang:'EN', url:'https://www.sentinel-hub.com/'},
+  {cat:'GEOINT', title:'Zoom Earth', desc:'Imagerie temps réel et historique', lang:'EN', url:'https://zoom.earth/'},
+  {cat:'GEOINT', title:'IGN Géoservices', desc:'Données cartographiques officielles France', lang:'FR', url:'https://www.ign.fr/geoservices'},
+  {cat:'Board', title:'Osint4all', desc:'Tableau de bord agrégé d\'outils', lang:'FR', url:'https://start.me/p/L1rEYQ/osint4all'},
+  {cat:'Board', title:'Darkint', desc:'Darkweb et menaces', lang:'FR', url:'https://start.me/p/19k4MD/darkint'},
+  {cat:'Plateforme', title:'IntelOwl', desc:'Plateforme d\'automatisation d\'analyses', lang:'EN', url:'https://intelowlproject.github.io/'},
+  {cat:'Plateforme', title:'Trace Labs OSINT VM', desc:'Machine virtuelle OSINT préconfigurée', lang:'EN', url:'https://www.tracelabs.org/initiatives/osint-vm'},
+  {cat:'OPSEC', title:'Privacy Guides', desc:'Guide complet : outils et services', lang:'EN', url:'https://www.privacyguides.org/'},
+  {cat:'OPSEC', title:'EFF — Surveillance Self-Defense', desc:'Guide gratuit de protection contre la surveillance', lang:'EN', url:'https://ssd.eff.org/'},
+  {cat:'OPSEC', title:'Tails', desc:'OS live pour anonymat et sécurité', lang:'EN', url:'https://tails.net/'},
+  {cat:'OPSEC', title:'ANSSI', desc:'Agence nationale de la sécurité des systèmes d\'information', lang:'FR', url:'https://www.anssi.gouv.fr/'}
+];
 
-        <a id="entreprises-francaises-specialisees-en-osint"></a>
-        <h2>🇫🇷 Entreprises françaises spécialisées en OSINT</h2>
-        <p>Voici une liste d’entreprises françaises dont l’OSINT est le cœur d’activité ou un service majeur.</p>
+/* ---------- Rendu ressources + filtres + recherche ---------- */
+const grid = $('resourceGrid'), searchInput = $('search'), searchInfo = $('searchInfo'), filtersEl = $('filters');
+let activeCat = 'Tous';
 
-        <ul>
-            <li><strong>Affinis Conseil</strong> – Renseignement d’affaires, OSINT & HUMINT, veille stratégique. <a href="https://www.affinis-conseil.com" target="_blank">Site officiel</a></li>
-            <li><strong>Redintel</strong> – Plateforme d’analyse OSINT & Darkweb, détection de menaces. <a href="https://www.redintel.fr" target="_blank">Site officiel</a></li>
-            <li><strong>Basileak (par Adacis)</strong> – Solution souveraine d’investigation et d’analyse OSINT. <a href="https://www.adacis.net/solutions/basileak/" target="_blank">Site officiel</a></li>
-            <li><strong>Bearops</strong> – Sécurité offensive, investigations OSINT, audit d’exposition numérique. <a href="https://fr.wikipedia.org/wiki/Bearops" target="_blank">Présentation Wikipédia</a></li>
-            <li><strong>Hacker Privé</strong> – Enquêtes OSINT, réputation numérique, due diligence digitale. <a href="https://www.hackerprive.com" target="_blank">Site officiel</a></li>
-            <li><strong>XMCO (Paris)</strong> – Cybersécurité & OSINT. Analyste Cybercriminalité/Darkweb (CDI). <a href="https://www.xmco.fr" target="_blank">Site officiel</a></li>
-            <li><strong>Ariane Group (Île-de-France)</strong> – Intelligence économique et cybersécurité. <a href="https://www.ariane.group" target="_blank">Site officiel</a></li>
-            <li><strong>Epieos (Paris)</strong> – Leader français en outils OSINT (analyse d’e-mails, métadonnées, etc.). <a href="https://www.epieos.com" target="_blank">Site officiel</a></li>
-            <li><strong>Elephantastic (Île-de-France)</strong> – Enquêtes corporate & anti-fraude, renseignement open source. <a href="https://elephantastic.io/" target="_blank">Site officiel</a></li>
-            <li><strong>Aleph-Networks (Paris)</strong> – Deeptech française, SaaS OSINT & veille sur les zones grises du web. <a href="https://www.aleph-networks.com" target="_blank">Site officiel</a></li>
-            <li><strong>Manufacture Française d'OSINT</strong> – Due diligence, veille stratégique, formation OSINT. <a href="https://manufacture-osint.fr/" target="_blank">Site officiel</a></li>
-            <li><strong>Sopra Steria (France)</strong> – Cybersécurité, analyse de menace & renseignement. <a href="https://www.soprasteria.com" target="_blank">Site officiel</a></li>
-            <li><strong>Vélite (Paris)</strong> – Intelligence économique, investigations corporate, OSINT. <a href="https://www.cabinet-velite.com/cabinet/" target="_blank">Site officiel</a></li>
-            <li><strong>Sahar (Paris)</strong> – Cabinet d’analyse, veille stratégique et OSINT institutionnel. <a href="https://www.sahar.fr" target="_blank">Site officiel</a></li>
-        </ul>
-        <hr>
-        <br>
+const catCounts = {};
+for (const r of RESOURCES) catCounts[r.cat] = (catCounts[r.cat] || 0) + 1;
+const cats = ['Tous', ...Object.keys(catCounts).sort()];
 
-        <a id="entreprises-internationales-specialisees-en-osint"></a>
-        <h2>🌍 Entreprises internationales spécialisées en OSINT</h2>
-        <p>Voici une sélection d’entreprises reconnues à l’international pour leurs services, outils et formations en OSINT.</p>
+filtersEl.innerHTML = cats.map(c =>
+  `<button class="filter-btn${c === 'Tous' ? ' active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}<span class="n">${c === 'Tous' ? RESOURCES.length : catCounts[c]}</span></button>`
+).join('');
 
-        <ul>
-            <li><strong>Greydynamics</strong> – Renseignement stratégique, analyse géopolitique, OSINT & cyber threat intelligence. <a href="https://greydynamics.com/work-with-us/" target="_blank">Site officiel</a></li>
-            <li><strong>SocialLinks</strong> – Suite d’outils OSINT professionnels intégrés à Maltego et i2 Analyst’s Notebook. <a href="https://sociallinks.io/products/sl-professional/i2" target="_blank">Site officiel</a></li>
-            <li><strong>PredictaLab</strong> – Investigations, analyses OSINT et renseignement d’affaires à l’échelle internationale. <a href="https://predictalab.fr/services#investigations" target="_blank">Site officiel</a></li>
-            <li><strong>Molfar OSINT Agency</strong> – Enquêtes, renseignement privé, vérification militaire, formation OSINT (Ukraine / international). <a href="https://molfar.com/en/" target="_blank">Site officiel</a></li>
-            <li><strong>Semantic Visions</strong> – Analyse média, détection de tendances, veille géopolitique & conformité (République tchèque). <a href="https://www.semantic-visions.com/" target="_blank">Site officiel</a></li>
-            <li><strong>OSINT Combine (NexusXplore)</strong> – Logiciels et formations OSINT destinés aux gouvernements et entreprises. <a href="https://www.osintcombine.com/company" target="_blank">Site officiel</a></li>
-            <li><strong>Golden Owl</strong> – Intelligence open source pour due diligence, réputation et analyse de risque. <a href="https://www.golden-owl.eu/" target="_blank">Site officiel</a></li>
-            <li><strong>Global OSINT</strong> – Services globaux : veille concurrentielle, analyse de risques, formation OSINT. <a href="https://globalosint.com/en/our-services-en/" target="_blank">Site officiel</a></li>
-            <li><strong>OSINT Industries (UK)</strong> – Plateforme de renseignement en temps réel pour les secteurs gouvernementaux et privés. <a href="https://www.internationalsecurityexpo.com/exhibitors/osint-industries" target="_blank">Site officiel</a></li>
-            <li><strong>Farallon, LLC (USA)</strong> – Investigations et analyse OSINT multi-sources, due diligence, monitoring réputationnel. <a href="https://farallon.io/" target="_blank">Site officiel</a></li>
-            <li><strong>TextOre</strong> – Analyse stratégique et géopolitique, opérations d’influence, veille multilingue. <a href="https://www.textore.net/about/" target="_blank">Site officiel</a></li>
-            <li><strong>OSINT SA</strong> – Expertise en renseignement stratégique, analyse OSINT, cybersécurité et veille informationnelle. <a href="https://www.osint.sa/" target="_blank">Site officiel</a></li>
-        </ul>
-        <hr>
-        <br>
+/* Fragment : un seul reflow au lieu de N */
+function render(list){
+  const frag = document.createDocumentFragment();
+  const tmp = document.createElement('div');
+  tmp.innerHTML = list.map(r =>
+    `<article class="card reveal visible"><h3><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a></h3><p>${esc(r.desc)}</p><div class="meta"><span class="badge acc">${esc(r.cat)}</span><span class="badge ${r.lang==='FR'?'acc':'blue'}">${r.lang==='FR'?'🇫🇷 FR':'🇬🇧 EN'}</span></div></article>`
+  ).join('');
+  while (tmp.firstChild) frag.appendChild(tmp.firstChild);
+  grid.replaceChildren(frag);
+  searchInfo.textContent = list.length ? `${list.length} ressource(s) affichée(s)` : '⚠ Aucun résultat — essayez un autre mot-clé ou filtre.';
+}
 
-        <a id="recherche-emploi"></a>
-        <h2>🏢 Recherche Emploi</h2>
-        <ul>
-            <li><strong>Osint-Jobs</strong> <a href="https://www.osint-jobs.com/" target="_blank">Site officiel</a></li>
-            <li><strong>Osintinvestigations</strong> <a href="https://www.osintinvestigations.fr/emplois/" target="_blank">Site officiel</a></li>
-            <li><strong>Indeed</strong> <a href="https://fr.indeed.com/q-osint-emplois.html?vjk=2d0ae8b1a6b89c36" target="_blank">Site officiel</a></li>
-            <li><strong>Glassdoor</strong> <a href="https://www.glassdoor.fr/Emploi/osint-emplois-SRCH_KO0,5.htm" target="_blank">Site officiel</a></li>
-        </ul>
-        <hr>
+const currentList = () => {
+  const q = searchInput.value.trim().toLowerCase();
+  let list = activeCat === 'Tous' ? RESOURCES : RESOURCES.filter(r => r.cat === activeCat);
+  return q ? list.filter(r => (r.title + ' ' + r.desc + ' ' + r.cat).toLowerCase().includes(q)) : list;
+};
 
-        <br><br>
-        <a id="bonus"></a>
-        <h1>🎖️ Bonus</h1>
+filtersEl.addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  activeCat = btn.dataset.cat;
+  for (const b of filtersEl.querySelectorAll('.filter-btn')) b.classList.toggle('active', b === btn);
+  render(currentList());
+}, {passive:true});
 
-        <h2>OSINT MAP</h2>
-        
-        <img src="picture/osint_picture.jpg" alt="OSINT Image" class="center-img">
-        Source : <a href="https://github.com/SocialLinks-IO/assets/blob/main/Email%20MindMap.jpg" target="_blank">https://github.com/SocialLinks-IO/assets/blob/main/Email%20MindMap.jpg</a>
-        <hr>
+let searchTimer;
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => render(currentList()), 180);
+}, {passive:true});
 
-        <br><br>
+render(RESOURCES);
 
-        <h2>Licence</h2>
+/* ---------- Moteurs de recherche ---------- */
+const ENGINES = [
+  {id:'google',   name:'Google',      icon:'🔍', url:q => 'https://www.google.com/search?q=' + encodeURIComponent(q)},
+  {id:'bing',     name:'Bing',        icon:'🅱️', url:q => 'https://www.bing.com/search?q=' + encodeURIComponent(q)},
+  {id:'ddg',      name:'DuckDuckGo',  icon:'🦆', url:q => 'https://duckduckgo.com/?q=' + encodeURIComponent(q)},
+  {id:'yandex',   name:'Yandex',      icon:'🇷🇺', url:q => 'https://yandex.com/search/?text=' + encodeURIComponent(q)},
+  {id:'brave',    name:'Brave',       icon:'🦁', url:q => 'https://search.brave.com/search?q=' + encodeURIComponent(q)},
+  {id:'startpage',name:'Startpage',   icon:'🔒', url:q => 'https://www.startpage.com/sp/search?query=' + encodeURIComponent(q)},
+  {id:'mojeek',   name:'Mojeek',      icon:'🌐', url:q => 'https://www.mojeek.com/search?q=' + encodeURIComponent(q)},
+  {id:'baidu',    name:'Baidu',       icon:'🇨🇳', url:q => 'https://www.baidu.com/s?wd=' + encodeURIComponent(q)},
+  {id:'shodan',   name:'Shodan',      icon:'🛰️', url:q => 'https://www.shodan.io/search?query=' + encodeURIComponent(q)},
+  {id:'censys',   name:'Censys',      icon:'📡', url:q => 'https://search.censys.io/search?resource=hosts&q=' + encodeURIComponent(q)},
+  {id:'wayback',  name:'Wayback',     icon:'🏛️', url:q => 'https://web.archive.org/web/*/' + encodeURIComponent(q)},
+  {id:'archiveorg',name:'Archive.org',icon:'📚', url:q => 'https://archive.org/search?query=' + encodeURIComponent(q)}
+];
+let activeEngine = store.get('osintfr-engine', 'google');
+const engineGrid = $('engineGrid');
+engineGrid.innerHTML = ENGINES.map(e =>
+  `<button class="engine-btn${e.id === activeEngine ? ' active' : ''}" data-eng="${e.id}" type="button" title="Rechercher sur ${esc(e.name)}"><span class="dot"></span>${e.icon} ${esc(e.name)}</button>`
+).join('');
+engineGrid.addEventListener('click', e => {
+  const btn = e.target.closest('.engine-btn');
+  if (!btn) return;
+  activeEngine = btn.dataset.eng;
+  store.set('osintfr-engine', activeEngine);
+  for (const b of engineGrid.querySelectorAll('.engine-btn')) b.classList.toggle('active', b === btn);
+  showToast('Moteur actif : ' + ENGINES.find(x => x.id === activeEngine).name);
+}, {passive:true});
 
-        OSINT-HUB-FR est publié sous <a href="https://github.com/Anadema/OSINT-HUB-FR/blob/main/LICENCE" target="_blank" style="color: red;"> Apache-2.0</a> :<br>
-        Vous pouvez l'utiliser à des fins de recherche et de formation.<br>
-        <br>
+/* ---------- Presets : Web / Shodan / Censys ---------- */
+const WEB_PRESETS = [
+  {icon:'📄', name:'Documents exposés', code:'site:{d} filetype:pdf', desc:'PDF indexés sur un domaine (rapports, notes internes…).', lvl:'basic'},
+  {icon:'📁', name:'Répertoires ouverts', code:'site:{d} intitle:"index of"', desc:'Annuaires de fichiers publics mal protégés.', lvl:'mid'},
+  {icon:'🔑', name:'Pages de connexion', code:'site:{d} inurl:login OR inurl:admin', desc:'Portails d\'authentification exposés.', lvl:'basic'},
+  {icon:'📧', name:'Adresses email', code:'site:{d} intext:"@{d}"', desc:'Emails publiés sur le domaine cible.', lvl:'basic'},
+  {icon:'🗄️', name:'Fichiers de config', code:'site:{d} ext:env | ext:xml | ext:ini', desc:'Fichiers de configuration indexés (audit de vos actifs).', lvl:'adv'},
+  {icon:'📷', name:'Caméras publiques', code:'intitle:"webcam" OR intitle:"live view"', desc:'Interfaces de caméras IP publiques (ne pas interagir).', lvl:'adv'},
+  {icon:'☁️', name:'Buckets cloud', code:'site:s3.amazonaws.com "{d}"', desc:'Stockages S3 référencés publiquement.', lvl:'mid'},
+  {icon:'📊', name:'Tableurs exposés', code:'site:{d} ext:xls | ext:xlsx | ext:csv', desc:'Feuilles de calcul indexées.', lvl:'mid'},
+  {icon:'🌐', name:'Sous-domaines', code:'site:*.{d} -www', desc:'Énumération passive des sous-domaines indexés.', lvl:'mid'},
+  {icon:'🔐', name:'Sauvegardes oubliées', code:'site:{d} ext:bak | ext:old | ext:conf', desc:'Fichiers .bak/.old/.conf — audit de votre périmètre.', lvl:'adv'},
+  {icon:'👥', name:'Profils LinkedIn', code:'site:linkedin.com "{d}"', desc:'Employés et profils liés à une organisation.', lvl:'basic'}
+];
 
-        <strong>⚠️ Disclaimer / Avertissement légal</strong><br><br>
+/* Presets Shodan : syntaxe Shodan native */
+const SHODAN_PRESETS = [
+  {icon:'📷', name:'Caméras exposées', code:'webcam has_screenshot:true country:FR', desc:'Caméras IP avec captures d\'écran publiques (France) — observation passive uniquement.', lvl:'adv'},
+  {icon:'🖥️', name:'RDP ouvert', code:'port:3389 product:"Microsoft Windows" country:FR', desc:'Serveurs RDP accessibles — vérifiez vos propres actifs.', lvl:'adv'},
+  {icon:'🔌', name:'SSH exposé', code:'port:22 product:"OpenSSH" country:FR', desc:'Services SSH indexés : bannière, version, clés.', lvl:'mid'},
+  {icon:'🗄️', name:'Bases de données', code:'product:"MongoDB" port:27017 -auth', desc:'Instances MongoDB sans authentification (vulnérabilité connue).', lvl:'adv'},
+  {icon:'⚙️', name:'SCADA / ICS', code:'product:"Siemens S7" country:FR', desc:'Équipements industriels exposés — ne jamais interagir.', lvl:'adv'},
+  {icon:'🌐', name:'Serveurs web par domaine', code:'hostname:{d}', desc:'Tous les hôtes Shodan rattachés à un domaine.', lvl:'basic'},
+  {icon:'🔒', name:'Certificats expirés', code:'ssl.cert.expired:true hostname:{d}', desc:'Certificats TLS expirés sur un domaine.', lvl:'mid'},
+  {icon:'💻', name:'Bannières serveur', code:'http.html:"server" port:80,443 hostname:{d}', desc:'Technologies et versions révélées par les bannières HTTP.', lvl:'mid'},
+  {icon:'📡', name:'IoT par défaut', code:'default password country:FR', desc:'Équipements avec identifiants par défaut signalés.', lvl:'adv'},
+  {icon:'🧭', name:'Par ASN', code:'asn:AS{asn}', desc:'Tous les hôtes d\'un système autonome (ex: AS15169 = Google).', lvl:'mid'}
+];
 
-        <em>🇫🇷 FR —</em> OSINT-HUB-FR est un support informatif créé à titre éducatif et pédagogique uniquement. Les méthodes, outils et ressources partagés ici doivent être utilisés dans le strict respect des lois en vigueur, notamment le RGPD (Règlement Général sur la Protection des Données). Les auteurs d'OSINT-HUB-FR ne sauraient être tenus responsables de tout usage détourné, abusif ou malveillant des informations mises à disposition. Chaque utilisateur est seul responsable de ses actes et des conséquences juridiques qui en découlent.<br><br>
-   
-        <em>🇬🇧 EN —</em> OSINT-HUB-FR is an informational resource created solely for educational and training purposes. The methods, tools and resources shared here must be used in strict compliance with applicable laws, including the GDPR (General Data Protection Regulation). The authors of OSINT-HUB-FR cannot be held responsible for any misuse of the information provided. Each user is solely responsible for their own actions and the legal consequences thereof.<br><br>
+/* Presets Censys : syntaxe Censys Search 2.0 */
+const CENSYS_PRESETS = [
+  {icon:'🔐', name:'Certificats d\'un domaine', code:'names: {d}', desc:'Tous les certificats TLS émis pour un domaine (historique complet).', lvl:'basic'},
+  {icon:'🖥️', name:'Hôtes par IP', code:'ip: {ip}', desc:'Fiche complète d\'un hôte : services, bannières, géoloc.', lvl:'basic'},
+  {icon:'🌐', name:'Sous-domaines via certs', code:'names: {d} and names: *.{d}', desc:'Sous-domaines découverts par analyse de certificats.', lvl:'mid'},
+  {icon:'⚙️', name:'Services par version', code:'services.software.product: "nginx" and services.port: 443', desc:'Serveurs nginx en HTTPS indexés par Censys.', lvl:'mid'},
+  {icon:'🛡️', name:'Protocoles inhabituels', code:'services.service_name: telnet', desc:'Services Telnet encore actifs (protocole obsolète).', lvl:'adv'},
+  {icon:'📍', name:'Hôtes par géoloc', code:'location.country: France and services.port: 22', desc:'Hôtes SSH géolocalisés en France.', lvl:'mid'},
+  {icon:'🏢', name:'Par ASN', code:'autonomous_system.asn: {asn}', desc:'Tous les hôtes d\'un ASN (ex: 15169 = Google).', lvl:'mid'},
+  {icon:'⏰', name:'Hôtes récemment vus', code:'services.banner: "login" and last_updated_at: D7', desc:'Hôtes avec bannière login vus dans les 7 derniers jours.', lvl:'adv'}
+];
 
- 
-        <h2>Authors</h2> 
+function presetCard(p, i, group){
+  return `<div class="dork-preset" data-i="${i}" data-group="${group}" role="button" tabindex="0" aria-label="Charger le preset ${esc(p.name)}">
+    <span class="lvl lvl-${p.lvl}">●</span>
+    <h4>${p.icon} ${esc(p.name)}</h4>
+    <span class="preset-cat">${group}</span>
+    <div class="code">${esc(p.code)}</div>
+    <p>${esc(p.desc)}</p>
+  </div>`;
+}
+const allPresets = {web:WEB_PRESETS, shodan:SHODAN_PRESETS, censys:CENSYS_PRESETS};
+$('dorkPresets').innerHTML = WEB_PRESETS.map((p,i) => presetCard(p,i,'web')).join('');
+$('shodanPresets').innerHTML = SHODAN_PRESETS.map((p,i) => presetCard(p,i,'shodan')).join('');
+$('censysPresets').innerHTML = CENSYS_PRESETS.map((p,i) => presetCard(p,i,'censys')).join('');
 
-          Anadema,<br>
-          Alexandre D,<br> 
-          thomasblc<br><br>
-          <em>Contributions bienvenues via Pull Request.</em>
-        
-        </blockquote>
+/* ---------- Builder ---------- */
+const dorkBase = $('dorkBase'), dorkOp = $('dorkOp'), dorkValue = $('dorkValue'), dorkExtra = $('dorkExtra'), dorkQuery = $('dorkQuery');
+const buildDork = () => {
+  const parts = [];
+  const op = dorkOp.value, val = dorkValue.value.trim();
+  if (op && val) parts.push(op + val);
+  const base = dorkBase.value.trim();
+  if (base) parts.push(base);
+  const extra = dorkExtra.value.trim();
+  if (extra) parts.push(extra);
+  return parts.join(' ');
+};
+const updateDork = () => { dorkQuery.textContent = buildDork() || '—'; };
+[dorkBase, dorkValue, dorkExtra].forEach(el => el.addEventListener('input', updateDork, {passive:true}));
+dorkOp.addEventListener('change', updateDork, {passive:true});
+updateDork();
 
-    </div> <!-- Fin du conteneur -->
+/* Chargement preset : remplit le builder + bascule sur le bon moteur */
+function loadPreset(i, group){
+  const p = allPresets[group][i];
+  if (!p) return;
+  dorkOp.value = ''; dorkValue.value = ''; dorkBase.value = ''; dorkExtra.value = '';
+  let code = p.code;
+  /* Détecte le premier opérateur web connu */
+  const m = code.match(/^(site:[^\s]*|intitle:[^\s]*|inurl:[^\s]*|intext:[^\s]*|filetype:[^\s]*)/);
+  if (m && group === 'web') {
+    const tok = m[1], ci = tok.indexOf(':'), opName = tok.slice(0, ci + 1);
+    if ([...dorkOp.options].some(o => o.value === opName)) {
+      dorkOp.value = opName;
+      dorkValue.value = tok.slice(ci + 1).replace(/["{}d]/g, '') || 'domaine.fr';
+      code = code.replace(tok, '').trim();
+    }
+  }
+  dorkBase.value = code || (code.includes('{d}') ? 'domaine.fr' : '');
+  if (dorkBase.value.includes('{d}')) dorkBase.value = dorkBase.value.replace(/\{d\}/g, 'domaine.fr').trim() || 'domaine.fr';
+  /* Bascule moteur selon le groupe */
+  const targetEngine = group === 'shodan' ? 'shodan' : group === 'censys' ? 'censys' : activeEngine;
+  if (targetEngine !== activeEngine) {
+    activeEngine = targetEngine;
+    store.set('osintfr-engine', activeEngine);
+    for (const b of engineGrid.querySelectorAll('.engine-btn')) b.classList.toggle('active', b.dataset.eng === activeEngine);
+  }
+  updateDork();
+  showToast(`Preset ${group.toUpperCase()} chargé : ${p.name} → ${ENGINES.find(x=>x.id===activeEngine).name}`);
+}
+
+/* Délégation unique pour les 3 grilles de presets */
+document.querySelector('.dork-lab').addEventListener('click', e => {
+  const card = e.target.closest('.dork-preset');
+  if (card) loadPreset(+card.dataset.i, card.dataset.group);
+}, {passive:true});
+document.querySelector('.dork-lab').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('.dork-preset');
+  if (card) { e.preventDefault(); loadPreset(+card.dataset.i, card.dataset.group); }
+}, {passive:true});
+
+/* ---------- Historique ---------- */
+const HISTORY_KEY = 'osintfr-dork-history', MAX_HISTORY = 50;
+let history = store.get(HISTORY_KEY, []);
+const historyList = $('historyList'), historyEmpty = $('historyEmpty'), historyCount = $('historyCount');
+const fmtTime = ts => { const d = new Date(ts), p = n => String(n).padStart(2,'0'); return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+function renderHistory(){
+  const frag = document.createDocumentFragment(), tmp = document.createElement('div');
+  tmp.innerHTML = history.map((h, i) =>
+    `<li><button class="h-q" data-i="${i}" title="Recharger cette requête">${esc(h.q)}</button><span class="h-eng">${esc(h.eng)}</span><span class="h-time">${fmtTime(h.ts)}</span><button class="h-del" data-i="${i}" title="Supprimer" aria-label="Supprimer">✕</button></li>`
+  ).join('');
+  while (tmp.firstChild) frag.appendChild(tmp.firstChild);
+  historyList.replaceChildren(frag);
+  historyEmpty.style.display = history.length ? 'none' : 'block';
+  historyCount.textContent = history.length + ' requête(s)';
+}
+function addHistory(q, engName){
+  history = history.filter(h => !(h.q === q && h.eng === engName));
+  history.unshift({q, eng:engName, ts:Date.now()});
+  if (history.length > MAX_HISTORY) history = history.slice(0, MAX_HISTORY);
+  store.set(HISTORY_KEY, history);
+  renderHistory();
+}
+historyList.addEventListener('click', e => {
+  const del = e.target.closest('.h-del');
+  if (del) { history.splice(+del.dataset.i, 1); store.set(HISTORY_KEY, history); renderHistory(); showToast('Entrée supprimée'); return; }
+  const qBtn = e.target.closest('.h-q');
+  if (qBtn) {
+    const h = history[+qBtn.dataset.i];
+    if (!h) return;
+    dorkOp.value = ''; dorkValue.value = ''; dorkBase.value = ''; dorkExtra.value = h.q;
+    updateDork();
+    $('dorks').scrollIntoView({behavior:'smooth'});
+    showToast('↩ Requête rechargée');
+  }
+}, {passive:true});
+$('historyClear').addEventListener('click', () => {
+  if (!history.length) { showToast('Historique déjà vide'); return; }
+  history = []; store.del(HISTORY_KEY); renderHistory(); showToast('🗑 Historique effacé');
+}, {passive:true});
+renderHistory();
+
+/* ---------- Actions dorks ---------- */
+$('dorkRun').addEventListener('click', () => {
+  const q = buildDork();
+  if (!q) { showToast('⚠ Composez d\'abord une requête'); return; }
+  const eng = ENGINES.find(x => x.id === activeEngine) || ENGINES[0];
+  addHistory(q, eng.name);
+  window.open(eng.url(q), '_blank', 'noopener,noreferrer');
+  showToast('▶ ' + eng.name);
+}, {passive:true});
+$('dorkCopy').addEventListener('click', async () => {
+  const q = buildDork();
+  if (!q) { showToast('⚠ Rien à copier'); return; }
+  try { await navigator.clipboard.writeText(q); showToast('✓ Copié'); }
+  catch(e) {
+    const ta = document.createElement('textarea');
+    ta.value = q; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('✓ Copié'); } catch(err){ showToast('⚠ Copie impossible'); }
+    ta.remove();
+  }
+}, {passive:true});
+$('dorkReset').addEventListener('click', () => {
+  dorkBase.value = ''; dorkOp.value = ''; dorkValue.value = ''; dorkExtra.value = '';
+  updateDork(); showToast('↺ Reset');
+}, {passive:true});
+[dorkBase, dorkValue, dorkExtra].forEach(el => el.addEventListener('keydown', e => {
+  if (e.key === 'Enter') $('dorkRun').click();
+}, {passive:true}));
+
+/* ---------- Archives ---------- */
+const ARCHIVE_ENGINES = {
+  wayback:   {name:'Wayback Machine', build:q => 'https://web.archive.org/web/*/' + encodeURIComponent(q)},
+  archiveorg:{name:'Internet Archive', build:q => 'https://archive.org/search?query=' + encodeURIComponent(q)},
+  archiveph: {name:'Archive.today',   build:q => 'https://archive.ph/' + encodeURIComponent(q.replace(/^https?:\/\//, ''))},
+  scholar:   {name:'Google Scholar',  build:q => 'https://scholar.google.com/scholar?q=' + encodeURIComponent(q)},
+  grepapp:   {name:'grep.app',        build:q => 'https://grep.app/search?q=' + encodeURIComponent(q)},
+  github:    {name:'GitHub Search',   build:q => 'https://github.com/search?type=code&q=' + encodeURIComponent(q)},
+  ddg:       {name:'DuckDuckGo',      build:q => 'https://duckduckgo.com/?q=' + encodeURIComponent(q)},
+  doccloud:  {name:'DocumentCloud',   build:q => 'https://www.documentcloud.org/documents/?q=' + encodeURIComponent(q)}
+};
+document.querySelectorAll('.archive-card').forEach(card => {
+  const input = card.querySelector('input[data-engine]'), btn = card.querySelector('button');
+  const go = () => {
+    const q = input.value.trim();
+    if (!q) { showToast('⚠ Entrez un domaine, une URL ou un mot-clé'); input.focus(); return; }
+    const eng = ARCHIVE_ENGINES[input.dataset.engine];
+    if (!eng) return;
+    addHistory(q, eng.name);
+    window.open(eng.build(q), '_blank', 'noopener,noreferrer');
+    showToast('▶ ' + eng.name);
+  };
+  btn.addEventListener('click', go, {passive:true});
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }, {passive:true});
+});
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function showToast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------- Compteurs animés ---------- */
+const cObs = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    const el = e.target, target = +el.dataset.count;
+    let cur = 0;
+    const inc = Math.max(1, Math.ceil(target / 60));
+    const iv = setInterval(() => {
+      cur += inc;
+      if (cur >= target) { cur = target; clearInterval(iv); }
+      el.textContent = cur;
+    }, 25);
+    cObs.unobserve(el);
+  }
+}, {threshold:.5});
+document.querySelectorAll('[data-count]').forEach(c => cObs.observe(c));
+
+/* ---------- Reveal au scroll ---------- */
+const rObs = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (e.isIntersecting) { e.target.classList.add('visible'); rObs.unobserve(e.target); }
+  }
+}, {threshold:.1, rootMargin:'0px 0px 40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => rObs.observe(el));
+
+/* ---------- Glow souris : rAF-throttlé, désactivé tactile/serveur ---------- */
+if (matchMedia('(pointer: fine)').matches && device !== 'server') {
+  let mx = 0, my = 0, raf = null, lastCard = null;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = null;
+      const card = e.target.closest ? e.target.closest('.card, .dork-preset, .archive-card') : null;
+      if (card !== lastCard && lastCard) lastCard = null;
+      if (!card) return;
+      lastCard = card;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (mx - rect.left) + 'px');
+      card.style.setProperty('--my', (my - rect.top) + 'px');
+    });
+  }, {passive:true});
+}
+
+/* ---------- Back to top ---------- */
+const toTop = $('toTop');
+addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 500), {passive:true});
+toTop.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}), {passive:true});
+
+})();
+</script>
 </body>
 </html>
