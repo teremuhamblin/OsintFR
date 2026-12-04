@@ -36,20 +36,22 @@
 <a id="presentation"></a>
 ## 📌 Présentation
 
-🇫🇷 **OSINT-HUB-FR** est une ressource pensée pour les **étudiants** et les **débutants** : outils, méthodes et guides pas à pas, en français et parfois en anglais, pour apprendre à collecter, analyser et vérifier des informations accessibles publiquement, de manière **éthique, progressive et pédagogique**.
+🇫🇷 **OsintFR** est une ressource pensée pour les **étudiants** et les **débutants** : outils, méthodes et guides pas à pas, en français et parfois en anglais, pour apprendre à collecter, analyser et vérifier des informations accessibles publiquement, de manière **éthique, progressive et pédagogique**.
 
-🇬🇧 **OSINT-HUB-FR** is a curated resource for **students** and **beginners**: tools, methods and step-by-step guides (mostly French, some English) to learn how to collect, analyze and verify publicly available information **ethically and progressively**.
+🇬🇧 **OsintFR** is a curated resource for **students** and **beginners**: tools, methods and step-by-step guides (mostly French, some English) to learn how to collect, analyze and verify publicly available information **ethically and progressively**.
 
 > [!CAUTION]
 > **Usage éducatif et légal uniquement.**
-> Une information « publique » n'est pas « libre de tout usage » : les données personnelles restent soumises au RGPD même lorsqu'elles sont accessibles en ligne. Les outils listés (fuites de données, énumération DNS, recherche de comptes) sont à **double usage** : ne ciblez que vos propres actifs, un périmètre autorisé par écrit, ou des sources ouvertes pour une finalité légitime. Voir [Éthique, légalité et RGPD](#ethique).
+> Une information « publique » n'est pas « libre de tout usage » : les données personnelles restent soumises au RGPD même lorsqu'elles sont accessibles en ligne. Les outils listés (fuites de données, énumération DNS, recherche de comptes) sont à **double usage** : ne ciblez que vos propres actifs, un périmètre autorisé par écrit, ou des sources ouvertes pour une finalité légitime.
+
+- Voir [Éthique, légalité et RGPD](#ethique).
 
 ### 🔑 Légende
 
 🟢 actif · 🟠 peu actif · 🔴 à vérifier · 🆓 gratuit · 💶 payant · 🇫🇷 français · 🇬🇧 anglais · 🌍 international · ⚠️ usage encadré
 
 > [!NOTE]
-> Les statuts et chiffres (membres, activité) sont indicatifs et peuvent évoluer. Signalez tout lien mort ou obsolète via une [issue](https://github.com/Anadema/OSINT-HUB-FR/issues).
+> Les statuts et chiffres (membres, activité) sont indicatifs et peuvent évoluer. Signalez tout lien mort ou obsolète via une [issue](https://github.com/teremuhamblin/OsintFR/issues).
 
 ---
 
@@ -612,7 +614,7 @@ Publié sous [Apache-2.0](https://github.com/Anadema/OSINT-HUB-FR/blob/main/LICE
 <a id="auteurs"></a>
 # 👤 Auteurs
 
-Anadema · Alexandre D · thomasblc · DNSai-app · botdoctor · twtdata · aroblase · sophymarine · kycl-ai-team
+TheMadDoG.tmdg 
 
 <div align="center">
 
