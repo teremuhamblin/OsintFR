@@ -9,7 +9,8 @@
 OsintFR/
 │
 ├── README.md              # Page principale : présentation, badges, démarrage rapide
-├── STRUCTURE.md           # Ce fichier : organisation du dépôt
+├── docs/
+│   ├── STRICTURE.md         # Ce fichier : organisation du dépôt
 ├── LICENCE                # Licence Apache 2.0
 │
 ├── outils/                # Catalogue d'outils OSINT par catégorie
