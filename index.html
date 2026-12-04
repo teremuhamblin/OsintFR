@@ -1,0 +1,656 @@
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT-HUB-FR</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #000000, #1a1a1a); /* Fond noir gradient */
+            color: #ffffff;
+            margin: 0;
+            padding: 0; /* Changé : on enlève le padding du body pour le déplacer dans le container */
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px; /* Largeur max pour centrer et éviter l'étalement sur grands écrans */
+            margin: 0 auto; /* Centre horizontalement */
+            padding: 20px; /* Récupère les marges internes que vous aviez */
+        }
+        h1, h2, h3 {
+            color: #ffffff;
+        }
+        a {
+            color: #60a5fa; /* Liens bleus visibles sur noir */
+            text-decoration: none;
+            target="_blank"; /* Correction : c'était mal placé dans votre code original */
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        ul {
+            color: #e0e0e0; /* Listes en gris clair */
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        strong {
+            color: #ffffff;
+        }
+        blockquote {
+            border-left: 4px solid #9400D3; /* Bordure violette pour citations */
+            padding-left: 10px;
+            margin: 10px 0;
+            color: #d1d5db;
+            font-style: italic;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #444;
+            margin: 20px 0;
+        }
+        .center-img {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .emoji {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container"> <!-- Nouveau : conteneur centré avec marges -->
+
+        <p class="center-img">
+            <img src="picture/OSINT-HUB-FR.jpg" width="754" style="background-color:black; padding:2px;">
+        </p>
+        <br><br>
+
+        <p>
+            🇫🇷 Le projet <strong>OSINT-HUB-FR</strong> est une <strong>ressource</strong> pensée pour les <strong>étudiants</strong> et les <strong>débutants</strong> : il rassemble des <strong>outils</strong>, des <strong>méthodes</strong> et des <strong>guides pas à pas</strong> en français et parfois en anglais pour apprendre à collecter, analyser et vérifier des informations accessibles publiquement, le tout de manière <strong>éthique, progressive et pédagogique</strong>.<br><br>
+            
+            🇬🇧 The OSINT-HUB-FR project is a resource designed for students and beginners: it brings together tools, methods, and step-by-step guides in French (and sometimes in English) to learn how to collect, analyze, and verify publicly accessible information, all in an ethical, progressive, and educational manner.<br><br>
+        </p>
+        <br><br>
+
+        <h2 class="emoji">📑 Table des matières</h2>
+
+        <ul>
+            <li><a href="#osint-ressources"><span class="emoji">🕵️‍♂️</span> OSINT Ressources</a>
+                <ul>
+                    <li><a href="#articles">✍️ Articles</a></li>
+                    <li><a href="#methodes">🧭 Méthodes</a></li>
+                    <li><a href="#livres-en">📚 Livres (EN)</a></li>
+                    <li><a href="#slides-pdf-fr">🖼️ Slides / PDF (FR)</a></li>
+                    <li><a href="#slides-pdf-en">📄 Slides / PDF (EN)</a></li>
+                    <li><a href="#videos">🎥 Vidéos</a></li>
+                    <li><a href="#bible" >🙏 Bible </a></li>
+                    <li><a href="#tools">🔧 Tools</a></li>
+                    <li><a href="#boards">🧰 Boards</a></li>
+                    <li><a href="#plateformes">🧩 Plateformes</a></li>
+                    <li><a href="#autre-sources">🔍 Autre Sources</a></li>
+                    <li><a href="#bases-donnees">🗄️ Bases de Données</a></li>
+                    <li><a href="#geoint">🛰️ Intelligence Géospatiale (GEOINT)</a></li>
+                    <li><a href="#privacy-opsec">🔐 Privacy & OPSEC</a></li>
+                </ul>
+            </li>
+            <li><a href="#osint-communaute"><span class="emoji">🕵️‍♂️</span> OSINT Communauté</a>
+                <ul>
+                    <li><a href="#communautes-fr">🇫🇷  Communautés FR</a></li>
+                    <li><a href="#communautes-en">🌍 Communautés EN</a></li>
+                </ul>
+            </li>
+            <li><a href="#osint-formations"><span class="emoji">🕵️‍♂️</span> OSINT Formations</a>
+                <ul>
+                    <li><a href="#formations-gratuites">🎓 Formations gratuites</a></li>
+                    <li><a href="#formations--certifications-payantes">💼 Formations / certifications payantes</a></li>
+                    <li><a href="#challenges-fr">🕹️ Challenges FR</a></li>
+                    <li><a href="#challenges-en">🕹️ Challenges EN</a></li>
+                    <li><a href="#plateformes">🧩 Plateformes</a></li>
+                </ul>
+            </li>
+            <li><a href="#osint-jobs"><span class="emoji">🕵️‍♂️</span> OSINT Jobs</a>
+                <ul>
+                    <li><a href="#entreprises-francaises-specialisees-en-osint">🇫🇷 Entreprises françaises spécialisées en OSINT</a></li>
+                    <li><a href="#entreprises-internationales-specialisees-en-osint">🌍 Entreprises internationales spécialisées en OSINT</a></li>
+                    <li><a href="#recherche-emploi">🏢 Recherche Emploi</a></li>
+                    <li><a href="#bonus">🎖️ Bonus</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <br>
+
+        <a id="osint-ressources"></a>
+        <h1 class="emoji">🧠 OSINT Ressources</h1>
+        <br>
+
+        <a id="articles"></a>
+        <h2>✍️ Articles</h2>
+        <ul>
+            <li><a href="https://guardia.school/metiers/osint-analyst.html" target="_blank">Fiche métier FR</a> - <span style="color: #b0b0b0;">Description et débouchés OSINT en France</span></li>
+            <li><a href="https://www.wgu.edu/career-guide/information-technology/osint-career.html" target="_blank">Fiche métier EN</a> - <span style="color: #b0b0b0;">Guide carrière OSINT anglophone</span></li>
+            <li><a href="https://preciousvincentct.medium.com/the-ultimate-guide-to-launching-a-career-in-open-source-intelligence-osint-from-beginner-to-0b3dd09ec88f" target="_blank">The ultimate OSINT Career guide</a> - <span style="color: #b0b0b0;">Parcours complet débuter en OSINT</span></li>
+            <li><a href="https://osintteam.blog/the-six-pillars-of-osint-documentation-59883c8f5927" target="_blank">The Six Pillars of OSINT</a> - <span style="color: #b0b0b0;">Fondamentaux OSINT structurés</span></li>
+            <li><a href="https://github.com/bormaxi8080/osint-timeline/tree/main" target="_blank">Bormaxi8080</a> - <span style="color: #b0b0b0;">Timeline historique OSINT et ressources archivées</span></li>
+            <li><a href="https://www.dutchosintguy.com/post/beyond-dashboards-osint-s-next-two-decades" target="_blank">Dutchosintguy</a> - <span style="color: #b0b0b0;">Vision prospective OSINT moderne</span></li>
+            <li><a href="https://manufacture-osint.fr/tutoriel-comment-geolocaliser-une-image-avec-losint/" target="_blank">Géolocaliser une image</a> - <span style="color: #b0b0b0;">Tutorial complet géolocalisation images</span></li>
+            <li><a href="https://gijn.org/fr/histoires/comment-acceder-a-des-informations-publiques-en-france/" target="_blank">Acceder au information publique FR</a> - <span style="color: #b0b0b0;">Guide accès données publiques France</span></li>
+            <li><a href="https://verisources.fr/guides/trouver-informations-publiques-quelquun" target="_blank">Trouver des informations sur une personne (FR)</a> - <span style="color: #b0b0b0;">Guide légal recherche infos publiques sur une personne</span></li>
+            <li><a href="https://verisources.fr/guides/verifier-fiabilite-entreprise-gratuitement" target="_blank">Vérifier la fiabilité d'une entreprise (FR)</a> - <span style="color: #b0b0b0;">Méthode gratuite via Infogreffe, Sirene et registres officiels</span></li>            
+            <li><a href="https://www.dutchosintguy.com/post/beyond-dashboards-osint-s-next-two-decades" target="_blank">Dutchosintguy</a> - <span style="color: #b0b0b0;">Vision prospective OSINT moderne</span></li>
+            <li><a href="https://verisources.fr/guides/outils-osint-gratuits-debutants" target="_blank">Outils OSINT gratuits pour débutants (FR)</a> - <span style="color: #b0b0b0;">Sélection d'outils OSINT gratuits et méthode pas à pas</span></li>
+            <li><a href="https://wiki.nothing2hide.org/doku.php?id=start&do=index" target="_blank">Nothing2hide/osint</a> - <span style="color: #b0b0b0;">Wiki OSINT complet et encyclopédique</span></li>
+            <li><a href="https://wondersmithrae.medium.com/a-beginners-guide-to-osint-investigation-with-maltego-6b195f7245cc" target="_blank">Maltego tuto</a> - <span style="color: #b0b0b0;">Guide débutant Maltego</span></li>
+            <li><a href="https://osint.tools/" target="_blank">Osint tool</a> - <span style="color: #b0b0b0;">Moteur de recherche outils OSINT</span></li>
+            <li><a href="https://medium.com/ax1al/the-unconventional-guide-to-conducting-osint-on-linkedin-c9631b27935d" target="_blank">Osint Linkedin</a> - <span style="color: #b0b0b0;">Techniques recherche LinkedIn</span></li>
+            <li><a href="https://manufacture-osint.fr/posts/" target="_blank">Manufacture OSINT - Blog</a> - <span style="color: #b0b0b0;">Guides pratiques, tutoriels géolocalisation</span></li>
+            <li><a href="https://www.bellingcat.com/" target="_blank">Bellingcat Blog</a> - <span style="color: #b0b0b0;">Cas d'études GEOINT analyse satellite</span></li>
+            <li><a href="https://webbreacher.com/" target="_blank">WebBreacher - Tips & Tricks</a> - <span style="color: #b0b0b0;">Astuces OSINT pratiques, analyses cas</span></li>
+            <li><a href="https://www.osintcurio.us/" target="_blank">OSINT Curious - Articles</a> - <span style="color: #b0b0b0;">Ressources archivées, guides techniques</span></li>
+            <li><a href="https://gijn.org/fr/" target="_blank">GIJN (Français)</a> - <span style="color: #b0b0b0;">Journalisme investigatif OSINT</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="methodes"></a>
+        <h2>🧭 Méthodes</h2>
+        <ul>
+            <li><a href="https://www.village-justice.com/articles/quel-est-cadre-legal-osint,49186.html" target="_blank">Quel est le cadre légal de l’OSINT en France ?</a> - <span style="color: #b0b0b0;">Aspects légaux et réglementaires OSINT France</span></li>
+            <li><a href="https://www.lexing.law/wp-content/uploads/2025/09/OSINT-cadre-normatif-resistance-changement-Raphael-Liotier-2025.pdf" target="_blank">OSINT : CADRE NORMATIF ET RESISTANCE AU CHANGEMENT</a> - <span style="color: #b0b0b0;">Aspects légaux et réglementaires OSINT France</span></li>
+            <li><a href="https://thomascw.fr/wp-content/uploads/2023/07/Livre_Blanc_OSINT-1.pdf" target="_blank">Résumé ludique de l'OSINT</a> - <span style="color: #b0b0b0;">Aspects légaux et réglementaires OSINT France</span></li>
+            <li><a href="https://maynier.eu/blog/2019/01/05/2019-osint-guide/" target="_blank">Guide OSINT (2019)</a> - <span style="color: #b0b0b0;">Méthodologie complète OSINT structurée</span></li>
+            <li><a href="https://ozint.eu/fiche-pedagogique/methodologie/" target="_blank">Méthodologie OSINT</a> - <span style="color: #b0b0b0;">Processus étapes enquête OSINT</span></li>
+            <li><a href="https://www.oteria.fr/blog-oteria/osint-atout-renseignement-cybermenaces" target="_blank">Comprendre l'OSINT</a> - <span style="color: #b0b0b0;">Introduction aux menaces cybersécurité</span></li>
+            <li><a href="https://webbreacher.com/2018/07/12/osint-map/" target="_blank">Mind map OSINT</a> - <span style="color: #b0b0b0;">Cartographie visuelle domaines OSINT</span></li>
+            <li><a href="https://static.maltego.com/cdn/Infographics/12-OSINT-Steps-to-Gather-Online-Evidence.pdf" target="_blank">Strategy Maltego</a> - <span style="color: #b0b0b0;">12 étapes collecte preuve numérique</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="livres-en"></a>
+        <h2>📚 Livres (EN)</h2>
+        <ul>
+            <li><a href="https://i-intelligence.eu/uploads/public-documents/OSINT_Handbook_2020.pdf" target="_blank">OSINT Handbook (2020)</a> - <span style="color: #b0b0b0;">Manuel complet référence OSINT</span></li>
+            <li><a href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB436/docs/EBB-005.pdf" target="_blank">NSA OSINT Handbook (2002)</a> - <span style="color: #b0b0b0;">Document historique gouvernemental NSA</span></li>
+            <li><a href="https://archive.org/details/NATOOSINTHandbookV1.2/mode/2up" target="_blank">NATO OSINT Handbook v1.2 (2001)</a> - <span style="color: #b0b0b0;">Standards OTAN renseignement</span></li>
+            <li><a href="https://www.researchgate.net/publication/371580573_The_long_history_of_OSINT" target="_blank">The Long History of OSINT (2023)</a> - <span style="color: #b0b0b0;">Évolution historique OSINT</span></li>
+            <li><a href="https://buymeacoffee.com/notescatalog/e/258542" target="_blank">OSINT Handbook (13$)</a> - <span style="color: #b0b0b0;">Ressource pratique à l'achat</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="slides-pdf-fr"></a>
+        <h2>🖼️ Slides / PDF (FR)</h2>
+        <ul>
+            <li><a href="https://repo.tzku.at/presentation/OSINT-tzkuat.pdf" target="_blank">Présentation OSINT - Tzkuat</a> - <span style="color: #b0b0b0;">Diaporama introduction OSINT</span></li>
+            <li><a href="https://www.enssib.fr/bibliotheque-numerique/documents/72482-diaporama-osint-s-ouvrir-aux-sources-de-l-investigation.pdf" target="_blank">Diaporama OSINT - ENSIB</a> - <span style="color: #b0b0b0;">Ressources ouvertes investigation</span></li>
+            <li><a href="https://go.recordedfuture.com/hubfs/ebooks/security-intelligence-handbook-third-edition-fr.pdf" target="_blank">Security Intelligence Handbook (Fr)</a> - <span style="color: #b0b0b0;">Intelligence sécurité version française</span></li>
+            <li><a href="https://repo.tzku.at/documentation/osint/Formation%20OSINT.pdf" target="_blank">Formation OSINT - Tzkuat</a> - <span style="color: #b0b0b0;">Cours formation structure</span></li>
+            <li><a href="https://www.aege.fr/global/gene/link.php?news_link=2022093332_mag-osint-10-aege.pdf&fg=1" target="_blank">OSINT - AEGE</a> - <span style="color: #b0b0b0;">Magazine OSINT francophone</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="slides-pdf-en"></a>
+        <h2>📄 Slides / PDF (EN)</h2>
+        <ul>
+            <li><a href="https://ceur-ws.org/Vol-3654/short3.pdf" target="_blank">OSINT Paper (EN)</a> - <span style="color: #b0b0b0;">Article recherche OSINT académique</span></li>
+            <li><a href="https://repo.tzku.at/documentation/osint/Dangerours%20Google%20Hacking%20Database%20and%20Attacks.pdf" target="_blank">Dangerous Google Hacking Database</a> - <span style="color: #b0b0b0;">Google Dorks techniques avancées</span></li>
+            <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5281845" target="_blank">OSINT Research Paper</a> - <span style="color: #b0b0b0;">Papier recherche scientifique OSINT</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="videos"></a>
+        <h2>🎥 Vidéos & Podcast</h2>
+        <ul>
+            <li><a href="https://www.osintcurio.us/osintvideosandpodcasts/index.htm" target="_blank">Osintcurio</a> - <span style="color: #b0b0b0;">Index podcasts vidéos OSINT recommandés</span></li>
+            <li><a href="https://www.youtube.com/watch?v=gZXZmHRxDWk" target="_blank">OSINT ANALYST : missions, salaire, compétences et formations</a> - <span style="color: #b0b0b0;">Présentation métier OSINT</span></li>
+            <li><a href="https://www.youtube.com/watch?v=GameXsraN8Y" target="_blank">Introduction à l'OSINT : maîtrisez l'art de l'investigation en ligne</a> - <span style="color: #b0b0b0;">Tutorial vidéo débutants</span></li>
+            <li><a href="https://www.youtube.com/watch?v=jP47EQGpOY8" target="_blank">OSINT : dans la peau d'un hacker</a> - <span style="color: #b0b0b0;">Cas réels d'enquêtes OSINT</span></li>
+            <li><a href="https://www.youtube.com/watch?v=qz5lSFS4BYY" target="_blank">Top 10 des Outils OSINT GRATUITS Pour 2025 (Effrayant)</a> - <span style="color: #b0b0b0;">Sélection outils gratuites 2025</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="bible"></a>
+        <h2>🙏 Bible</h2>
+        <ul>
+            <li><a href="https://github.com/Jieyab89/OSINT-Cheat-sheet" target="_blank">OSINT-Cheat-sheet</a> - <span style="color: #b0b0b0;">Référence rapide outils techniques</span></li>
+            <li><a href="https://jieyab89-osint.gitbook.io/jieyab89-osint-cheat-sheet-wiki-tips" target="_blank">Osint-cheat-sheet-wiki-tips</a> - <span style="color: #b0b0b0;">Wiki pratique astuces OSINT</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="tools"></a>
+        <h2>🔧 Tools</h2>
+        <ul>
+            <li><a href="https://osintfr.com/outils/" target="_blank">Outils OSINT FR</a> - <span style="color: #b0b0b0;">Répertoire outils OSINT francophone</span></li>
+            <li><a href="https://docs.google.com/spreadsheets/d/1HB53MTsJsl_hKkd2eJYIkQ1v-BsaSKU6h25YE5zP-6k/edit?gid=0#gid=0" target="_blank">OSINT Tools matrix</a> - <span style="color: #b0b0b0;">Matrice comparative outils OSINT</span></li>
+            <li><a href="https://github.com/topics/osint-tools" target="_blank">Osint tool</a> - <span style="color: #b0b0b0;">Agrégateur repos GitHub outils OSINT</span></li>
+            <li><a href="https://www.osintcombine.com/tools" target="_blank">Osint combine</a> - <span style="color: #b0b0b0;">Répertoire outils OSINT avec descriptions</span></li>
+            <li><a href="https://cryptrz.org/wordpress/2025/03/02/quelques-outils-gratuits-pour-de-losint/" target="_blank">Outils gratuits OSINT</a> - <span style="color: #b0b0b0;">Sélection outils gratuits 2025</span></li>
+            <li><a href="https://id.occrp.org/databases/" target="_blank">OCCRP/Database</a> - <span style="color: #b0b0b0;">Bases données investigations mafias</span></li>
+            <li><a href="https://github.com/jivoi/awesome-osint" target="_blank">Awesome OSINT - GitHub</a> - <span style="color: #b0b0b0;">Ressources OSINT compilées</span></li>
+            <li><a href="https://osintframework.com/" target="_blank">OSINT Framework</a> - <span style="color: #b0b0b0;">Diagramme interactif outils OSINT</span></li>
+            <li><a href="https://maynier.eu/blog/2018/02/23/harpoon-an-osint-/-threat-intelligence-tool/" target="_blank">Osint / Threat intelligence tool/</a> - <span style="color: #b0b0b0;">Harpoon CLI tool</span></li>
+            <li><a href="https://osint.sh/" target="_blank">OSINT SH</a> - <span style="color: #b0b0b0;">One-liner OSINT utiles</span></li>
+            <li><a href="https://github.com/smicallef/spiderfoot" target="_blank">Spiderfoot</a> - <span style="color: #b0b0b0;">Framework reconnaissance automatisée</span></li>
+            <li><a href="https://docs.google.com/spreadsheets/d/1LOc6SOJGWymaN4P1hc8ln3Zp-aGob_eKSr9B6MJ6ReE/edit?gid=519861083#gid=519861083" target="_blank">Digital protection guides comparison</a> - <span style="color: #b0b0b0;">Comparatif outils protection</span></li>
+            <li><a href="https://app.theneo.io/offensive-osint/oss/open-source-surveillance-api" target="_blank">Open Source Surveillance API</a> - <span style="color: #b0b0b0;">API surveillance open-source</span></li>
+            <li><a href="https://inteltechniques.com/tools/index.html" target="_blank">Intel Techniques Tools</a> - <span style="color: #b0b0b0;">Collection 600+ outils web</span></li>
+            <li><a href="https://github.com/sherlock-project/sherlock" target="_blank">Sherlock OSINT Tool - GitHub</a> - <span style="color: #b0b0b0;">Retrouver comptes réseaux sociaux</span></li>
+            <li><a href="https://github.com/Lissy93/web-check" target="_blank">Web Check Tool - GitHub</a> - <span style="color: #b0b0b0;">Analyse complète domaines</span></li>
+            <li><a href="https://www.factscopeai.com/" target="_blank">Factscope AI</a> - <span style="color: #b0b0b0;">Vérification sources IA</span></li>
+            <li><a href="https://www.maltego.com/" target="_blank">Maltego</a> - <span style="color: #b0b0b0;">Plateforme OSINT leader marché</span></li>
+            <li><a href="https://bf.based.re/" target="_blank">Based Re</a> - <span style="color: #b0b0b0;">Ressource base de recherche</span></li>
+            <li><a href="https://preservetube.com/" target="_blank">Archive youtube</a> - <span style="color: #b0b0b0;">Archive vidéos YouTube</span></li>
+            <li><a href="https://knowlesys.com/en/articles/focus/geospatial_intelligence/geospatial_open_source_intelligence_investigation_tools.html" target="_blank">Spatial</a> - <span style="color: #b0b0b0;">Guide GEOINT ressources</span></li>
+            <li><a href="https://kit.exposingtheinvisible.org/fr/thekit.html" target="_blank">Le kit</a> - <span style="color: #b0b0b0;">Kit complet investigations numériques</span></li>
+            <li><a href="https://www.zoomeye.ai/" target="_blank">Zoomeye</a> - <span style="color: #b0b0b0;">Moteur recherche équipements réseaux</span></li>
+            <li><a href="https://start.me/p/0Pqbdg/osint-500-tools?locale=fr" target="_blank">500 Outils OSINT - Start.me</a> - <span style="color: #b0b0b0;">Portail 500 outils français</span></li>
+            <li><a href="https://dehashed.com/data-wells" target="_blank">Dehashed</a> - <span style="color: #b0b0b0;">Moteur recherche données fuites</span></li>
+            <li><a href="https://chromewebstore.google.com/detail/clean-tabs/aghbkaaajenibjoinlhcpcobnboebhme" target="_blank">Chromewebstore</a> - <span style="color: #b0b0b0;">Extension Chrome OSINT</span></li>
+            <li><a href="https://liveuamap.com/" target="_blank">liveuamap</a> - <span style="color: #b0b0b0;">Cartographie événements temps réel</span></li>
+            <li><a href="https://manhole.co.il/coversMap.asp?sr=all%3D1" target="_blank">Manhole</a> - <span style="color: #b0b0b0;">Cartographie infrastructure souterraine</span></li>
+            <li><a href="https://www.tineye.com/" target="_blank">TinEye API</a> - <span style="color: #b0b0b0;">API recherche inversée d'images</span></li>
+            <li><a href="https://dnsai.com/dns-tools/" target="_blank">DNSai</a> - <span style="color: #b0b0b0;">Outils API pour DNS, WHOIS, SPF/DKIM/DMARC</span></li>
+        </ul>
+        <h3>🔓 Outils Open-Source (Performants & Peu Connus)</h3>
+        <ul>
+            <li><a href="https://github.com/megadose/holehe" target="_blank">Holehe</a> - <span style="color: #b0b0b0;">Vérifie si un email est associé à différentes plateformes web</span></li>
+            <li><a href="https://github.com/lanmaster53/recon-ng" target="_blank">Recon-ng</a> - <span style="color: #b0b0b0;">Framework complet reconnaissance open-source</span></li>
+            <li><a href="https://github.com/laramies/theHarvester" target="_blank">TheHarvester</a> - <span style="color: #b0b0b0;">Collecte emails, subdomains, IPs publiques</span></li>
+            <li><a href="https://github.com/blacklanternsecurity/bbot" target="_blank">Bbot</a> - <span style="color: #b0b0b0;">Reconnaissance massive domaines, emails, IPs</span></li>
+            <li><a href="https://github.com/Te-k/harpoon" target="_blank">Harpoon</a> - <span style="color: #b0b0b0;">CLI tool threat intelligence & OSINT</span></li>
+            <li><a href="https://github.com/obheda12/GitDorker" target="_blank">Gitdorker</a> - <span style="color: #b0b0b0;">Détecte fuites sensibles sur GitHub</span></li>
+            <li><a href="https://github.com/projectdiscovery/subfinder" target="_blank">Subfinder</a> - <span style="color: #b0b0b0;">Énumération sous-domaines massif</span></li>
+            <li><a href="https://github.com/guelfoweb/knock" target="_blank">Knockpy</a> - <span style="color: #b0b0b0;">Énumération DNS sous-domaines</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="boards"></a>
+        <h2>🧰 Boards</h2>
+        <ul>
+            <li><a href="https://start.me/p/L1rEYQ/osint4all" target="_blank">Osint4all - Start.me</a> - <span style="color: #b0b0b0;">Tableau de bord agrégé outils OSINT</span></li>
+            <li><a href="https://start.me/p/7krOpx/toolbox" target="_blank">Toolbox - Start.me</a> - <span style="color: #b0b0b0;">Boîte à outils investigations numériques</span></li>
+            <li><a href="https://start.me/p/19k4MD/darkint" target="_blank">Darkint - Start.me</a> - <span style="color: #b0b0b0;">Ressources darkweb et menaces</span></li>
+            <li><a href="https://start.me/p/nRz81L/osintech-links-board" target="_blank">Bormaxi8080 - Start.me</a> - <span style="color: #b0b0b0;">Portail complet outils OSINT</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="plateformes"></a>
+        <h2>🧩 Plateformes</h2>
+        <ul>
+            <li><a href="https://www.osint.industries/" target="_blank">OSINT Industries</a> - <span style="color: #b0b0b0;">Plateforme renseignement temps réel gouvernement-privé</span></li>
+            <li><a href="https://intelowlproject.github.io/" target="_blank">Itnelowlprojet</a> - <span style="color: #b0b0b0;">Platform automatisation modérée OSINT</span></li>
+            <li><a href="https://www.tracelabs.org/initiatives/osint-vm" target="_blank">TraceLab VM</a> - <span style="color: #b0b0b0;">Machine virtuelle OSINT pré-configurée</span></li>
+            <li><a href="https://github.com/tracelabs/tlosint-vm" target="_blank">TraceLab VM installation</a> - <span style="color: #b0b0b0;">Déploiement VM TraCeLab</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="autre-sources"></a>
+        <h2>🔍 Autres Sources</h2>
+        <ul>
+            <li><a href="https://github.com/OffcierCia/non-typical-OSINT-guide" target="_blank">OSINT - Non Typical OSINT guide</a> - <span style="color: #b0b0b0;">Techniques OSINT non-conventionnelles</span></li>
+            <li><a href="https://drive.google.com/drive/folders/1CBcemFdorkAqJ-Sthsh67OVHgH4FQF05" target="_blank">OSINT - Google Drive</a> - <span style="color: #b0b0b0;">Archive ressources OSINT partagée</span></li>
+            <li><a href="https://github.com/OffcierCia/Crypto-OpSec-SelfGuard-RoadMap" target="_blank">OPSEC</a> - <span style="color: #b0b0b0;">Guide opérsecurité crypto-monnai</span></li>
+        </ul>
+        <hr>
+        <br>
+        <a id="bases-donnees"></a>
+        <h2>🗄️ Bases de Données Publiques</h2>
+
+        <h3>🇫🇷 France</h3>
+        <ul>
+            <li><a href="https://www.cadastre.gouv.fr/" target="_blank">Cadastre.gouv.fr</a> - <span style="color: #b0b0b0;">Données cadastrales officielles, parcelles et propriétaires</span></li>
+            <li><a href="https://www.geofisc.finances.gouv.fr/" target="_blank">Geofisc</a> - <span style="color: #b0b0b0;">Visualisation cadastrale, impôts fonciers</span></li>
+            <li><a href="https://www.infogreffe.fr/" target="_blank">Infogreffe</a> - <span style="color: #b0b0b0;">Registre commerce & sociétés France</span></li>
+            <li><a href="https://www.sirene.fr/" target="_blank">Sirene.fr</a> - <span style="color: #b0b0b0;">Base données INSEE entreprises (données officielles)</span></li>
+            <li><a href="https://www.societe.com/" target="_blank">Societe.com</a> - <span style="color: #b0b0b0;">Répertoire français entreprises (données libres)</span></li>
+            <li><a href="https://www2.assemblee-nationale.fr/deputes/recherche" target="_blank">Représentants.gouv.fr</a> - <span style="color: #b0b0b0;">Liste députés français, CV, travaux</span></li>
+            <li><a href="https://www.data.gouv.fr/" target="_blank">Data.gouv.fr</a> - <span style="color: #b0b0b0;">Portail données publiques France</span></li>
+        </ul>
+
+        <h3>🌍 International</h3>
+        <ul>
+            <li><a href="https://opencorporates.com/" target="_blank">OpenCorporates</a> - <span style="color: #b0b0b0;">Base mondiale entreprises (données ouvertes)</span></li>
+            <li><a href="https://www.gov.uk/government/organisations/companies-house" target="_blank">Companies House</a> - <span style="color: #b0b0b0;">Registre britannique sociétés</span></li>
+            <li><a href="https://www.openstreetmap.org/" target="_blank">OpenStreetMap</a> - <span style="color: #b0b0b0;">Cartographie ouverte collaborative</span></li>
+            <li><a href="https://wikimapia.org/" target="_blank">Wikimapia</a> - <span style="color: #b0b0b0;">Wiki cartographique annotations communautaires</span></li>
+            <li><a href="https://www.geonames.org/" target="_blank">GeoNames</a> - <span style="color: #b0b0b0;">Base mondiale noms géographiques</span></li>
+            <li><a href="https://earthexplorer.usgs.gov/" target="_blank">USGS Earth Explorer</a> - <span style="color: #b0b0b0;">Données satellite archive USGS</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="geoint"></a>
+        <h2>🛰️ Intelligence Géospatiale (GEOINT)</h2>
+
+        <h3>Imagerie Satellite & Cartographie</h3>
+        <ul>
+            <li><a href="https://www.google.com/earth/" target="_blank">Google Earth Pro</a> - <span style="color: #b0b0b0;">Imagerie satellite historique, vue 3D</span></li>
+            <li><a href="https://www.sentinel-hub.com/" target="_blank">Sentinel Hub</a> - <span style="color: #b0b0b0;">Imagerie satellite Copernicus libre accès</span></li>
+            <li><a href="https://maxar.com/open-data/" target="_blank">Maxar OPEN DATA</a> - <span style="color: #b0b0b0;">Imagerie satellite gratuite haute résolution</span></li>
+            <li><a href="https://zoom.earth/" target="_blank">Zoom Earth</a> - <span style="color: #b0b0b0;">Imagerie satellite temps réel & historique</span></li>
+            <li><a href="https://scihub.copernicus.eu/" target="_blank">Copernicus Open Data Hub</a> - <span style="color: #b0b0b0;">Données satellite Sentinel libre accès</span></li>
+            <li><a href="https://www.planet.com/" target="_blank">Planet Labs Free Tier</a> - <span style="color: #b0b0b0;">Imagerie satellite quotidienne</span></li>
+            <li><a href="https://copernicus.eu/" target="_blank">European Commission Copernicus</a> - <span style="color: #b0b0b0;">Programme satellite européen données libres</span></li>
+        </ul>
+
+        <h3>Ressources Géographiques</h3>
+        <ul>
+            <li><a href="https://www.ign.fr/geoservices" target="_blank">IGN (Institut Géographique National)</a> - <span style="color: #b0b0b0;">Données cartographiques France officiel</span></li>
+            <li><a href="https://www.geofabrik.de/" target="_blank">Geofabrik</a> - <span style="color: #b0b0b0;">Extraits OSM pour analyse géospatiale</span></li>
+            <li><a href="https://cloud.sdsc.edu/v1/AUTH_opentopography/Raster/SRTM_GL30/SRTM_GL30_Ellip/SRTM_GL30_Ellip_srtm.zip" target="_blank">OpenTopo</a> - <span style="color: #b0b0b0;">MNT haute résolution gratuit</span></li>
+            <li><a href="https://www.bellingcat.com/resources/2022/01/24/a-beginners-guide-to-finding-satellite-imagery/" target="_blank">Bellingcat Satellite Imagery Guide</a> - <span style="color: #b0b0b0;">Guide spécialisé imagerie satellite</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="privacy-opsec"></a>
+        <h2>🔐 Privacy & OPSEC</h2>
+        <ul>
+            <li><a href="https://www.privacyguides.org/" target="_blank">Privacy Guides</a> - <span style="color: #b0b0b0;">Guide complet privacy, outils & services</span></li>
+            <li><a href="https://ssd.eff.org/" target="_blank">EFF - Surveillance Self-Defense</a> - <span style="color: #b0b0b0;">Guide contre-surveillance gratuit</span></li>
+            <li><a href="https://www.torproject.org/fr/" target="_blank">TOR Project - Français</a> - <span style="color: #b0b0b0;">Documentation Tor</span></li>
+            <li><a href="https://tails.net/" target="_blank">Tails Linux</a> - <span style="color: #b0b0b0;">Live OS pour anonymat & sécurité</span></li>
+            <li><a href="https://www.whonix.org/" target="_blank">Whonix</a> - <span style="color: #b0b0b0;">Système exploitation pour anonymat</span></li>
+            <li><a href="https://www.anssi.gouv.fr/" target="_blank">ANSSI - Recommandations</a> - <span style="color: #b0b0b0;">Agence Sécurité Informatique France</span></li>
+            <li><a href="https://www.nist.gov/cyberframework" target="_blank">NIST Cybersecurity Framework</a> - <span style="color: #b0b0b0;">Framework sécurité gouvernemental</span></li>
+        </ul>
+        <hr>
+        <br>
+        <a id="osint-communaute"></a>
+        <h1 class="emoji">🕵️‍♂️ OSINT Communauté</h1>
+        <br><br>
+
+        <a id="communautes-fr"></a>
+        <h2>🇫🇷 Communautés FR</h2>
+
+        <ul>
+            <li><strong><a href="https://osintfr.com/" target="_blank">OSINTFR</a></strong> 🟢 <strong>Actif</strong><br>
+                La principale communauté francophone OSINT.<br>
+                Avec plus de <strong>16 000 membres</strong> sur Discord.<br>
+                Ce serveur est très actif et structuré autour des échanges, des formations, des défis collaboratifs, et de la veille.<br>
+                <ul>
+                    <li>🔗 <a href="https://discord.com/invite/dWY9sWFKYD" target="_blank">Rejoindre le Discord OSINTFR</a></li>
+                    <li>▶️ <a href="https://www.youtube.com/@osintfr/videos" target="_blank">Chaîne YouTube OSINTFR</a></li>
+                </ul>
+            </li>
+            <li><strong><a href="https://discord.gg/bDueEj4Dt9" target="_blank">DEXY | Community</a></strong> 🟢 <strong>Actif</strong><br>
+                Communauté francophone centrée sur l’OSINT et la cybersécurité.<br>
+                Entraide entre amateurs et professionnels, partage d’outils, méthodologies et retours d’expérience.
+            </li>
+            <li><strong><a href="https://discord.gg/daFvd4h6" target="_blank">Greysky (Discord)</a></strong> 🟢 <strong>Actif</strong><br>
+                Serveur francophone dédié à l’OSINT, à la cyberdéfense et à la veille technique.<br>
+                Tutos, bots, discussions éthiques sont parmi les usages fréquemment cités.
+            </li>
+            <li><strong><a href="https://disboard.org/fr/server/1371773770741583872" target="_blank">LeakWeb (Discord)</a></strong> 🟠 <strong>Peu actif</strong><br>
+                Communauté axée sur le partage de leaks, l’exposition de données publiques et l’OSINT technique.<br>
+                Intéressant pour les analystes cherchant des ressources “dures” et des techniques avancées.
+            </li>
+            <li><strong><a href="https://discord.gg/h3uwNRbCvQ" target="_blank">OSINT PROTECT FR (Discord)</a></strong> 🔴 <strong>À vérifier</strong><br>
+                Communauté orientée “protection mutuelle par l’OSINT”.<br>
+                Le serveur offre des canaux de discussion sur l’OSINT, le signalement d’incidents et la résilience numérique.<br>
+                Activité incertaine ces derniers mois.
+            </li>
+            <li><strong><a href="https://discord.com/invite/GrEFhBCbVV" target="_blank">Club OSINT & Veille – AEGE (Discord)</a></strong> 🟠 <strong>Peu actif</strong><br>
+                Initiative d’une association d’étudiants/ingénieurs (AEGE).<br>
+                Objectif : créer un espace francophone d’OSINT / veille, de challenges internes et de partage d’actualités.<br>
+                À vérifier, activité variable selon les périodes académiques.
+            </li>
+            <li><strong><a href="https://ozint.eu/" target="_blank">OSINTOPIA / OZINT (Plateforme + communauté)</a></strong> 🟢 <strong>Actif</strong><br>
+                Plateforme francophone d’OSINT, proposant des articles, challenges et espaces collaboratifs.<br>
+                Souvent citée comme référence communautaire.<br>
+                Vérifie s’ils ont un Discord ou des groupes de discussion associés.
+            </li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="communautes-en"></a>
+        <h2>🌍 Communautés EN</h2>
+
+        <ul>
+            <li><strong><a href="https://www.osintfoundation.com/osint/Standards.asp" target="_blank">OSINT Foundation</a></strong> 🟢 <strong>Actif</strong><br>
+                Organisation internationale dédiée à la professionnalisation du domaine OSINT.<br>
+                Propose des ressources, standards et initiatives pour renforcer la reconnaissance du renseignement open source.
+            </li>
+            <li><strong><a href="https://discord.com/invite/projectowl" target="_blank">Project Owl (Discord)</a></strong> 🟢 <strong>Actif</strong><br>
+                Communauté anglophone très active dédiée à la surveillance d’événements mondiaux via l’OSINT.<br>
+                Idéale pour apprendre le monitoring et la vérification d’informations sur les réseaux sociaux.
+            </li>
+            <li><strong><a href="https://discord.com/invite/faytuks" target="_blank">Faytuks News (Discord)</a></strong> 🟢 <strong>Actif</strong><br>
+                Espace de veille communautaire centré sur les conflits, la géopolitique et l’actualité internationale.<br>
+                Les membres y partagent des analyses et vérifications visuelles issues de sources ouvertes.
+            </li>
+            <li><strong><a href="https://discord.gg/KRxZkejyWS" target="_blank">Overt Operator (Discord)</a></strong> 🟢 <strong>Actif</strong><br>
+                Communauté orientée sur les techniques OSINT, HUMINT et cyber threat intelligence.<br>
+                Discussions techniques, partage de bases de données et exercices pratiques.
+            </li>
+            <li><strong><a href="https://osintia.com/" target="_blank">OSINTIA (Forum)</a></strong> 🟠 <strong>Peu actif</strong><br>
+                Forum anglophone indépendant pour analystes OSINT.<br>
+                Espace d’échanges sur les outils et la cartographie d’informations, mais peu d’activité récente.
+            </li>
+            <li><strong><a href="https://forum.osintambition.org/" target="_blank">OSINT Ambition Forum</a></strong> 🔴 <strong>À vérifier</strong><br>
+                Communauté internationale pour chercheurs et passionnés OSINT.<br>
+                L’activité du forum semble limitée ces derniers temps.
+            </li>
+            <li><strong><a href="https://forum.hackersploit.org/c/ostin/32" target="_blank">HackerSploit Forum – Section OSINT</a></strong> 🟠 <strong>Peu actif</strong><br>
+                Forum éducatif créé par l’équipe HackerSploit.<br>
+                Contient une section OSINT utile, mais les discussions sont sporadiques.
+            </li>
+            <li><strong><a href="https://www.reddit.com/r/OSINT/" target="_blank">Reddit /r/OSINT</a></strong> 🟢 <strong>Actif</strong><br>
+                L’un des espaces anglophones les plus actifs sur l’OSINT (100k+ membres).<br>
+                Discussions variées sur la géolocalisation, la recherche d’identités et la vérification d’images.
+            </li>
+            <li><strong><a href="https://www.meetup.com/topics/osint/us/" target="_blank">Meetup – Open Source Intelligence (USA)</a></strong> 🟢 <strong>Actif</strong><br>
+                Regroupe plusieurs communautés locales OSINT à travers les États-Unis.<br>
+                Permet de participer à des ateliers, conférences et rencontres OSINT locales.
+            </li>
+        </ul>
+        <hr>
+
+        <a id="osint-formations"></a>
+        <h1 class="emoji">🕵️‍♂️ OSINT Formations</h1>
+        <br>
+
+        <a id="formations-gratuites"></a>
+        <h2>🎓 Formations gratuites</h2>
+        <ul>
+            <li><a href="https://www.osint4fun.eu/challenges/" target="_blank">Osint4fun</a> - <span style="color: #b0b0b0;">Défis OSINT progressifs gratuits</span></li>
+            <li><a href="https://alison.com/course/fundamentals-of-open-source-intelligence-osint" target="_blank">Fundamentals of OSINT - Alison</a> - <span style="color: #b0b0b0;">Cours académique gratuit débutants</span></li>
+            <li><a href="https://www.securityblue.team/courses/introduction-to-osint" target="_blank">Introduction to OSINT</a> - <span style="color: #b0b0b0;">Formation d'introduction OSINT</span></li>
+            <li><a href="https://www.cybrary.it/course/osint-fundamentals" target="_blank">Open Source Intelligence - Cybrary</a> - <span style="color: #b0b0b0;">Cours Cybrary gratuit</span></li>
+            <li><a href="https://courses.thecyberinst.org/courses/osintmini" target="_blank">OSINT Mini</a> - <span style="color: #b0b0b0;">Mini-formation intensive OSINT</span></li>
+            <li><a href="https://courses.thecyberinst.org/courses/casefile" target="_blank">CaseFile</a> - <span style="color: #b0b0b0;">Etudes de cas pratiques</span></li>
+            <li><a href="https://learn.totem-project.org/courses/course-v1:Totem+TP_SMR_EN+001/about" target="_blank">Social Media Research</a> - <span style="color: #b0b0b0;">Recherche réseaux sociaux</span></li>
+            <li><a href="https://www.darkwebacademy.com/courses/dark-web-foundations" target="_blank">Dark Web Foundations</a> - <span style="color: #b0b0b0;">Fondamentaux darkweb</span></li>
+            <li><a href="https://training.kapsuungroup.com/courses/osint-beginners-course" target="_blank">OSINT Beginners Course</a> - <span style="color: #b0b0b0;">Cours débutants complet</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="formations--certifications-payantes"></a>
+        <h2>💼 Formations payantes</h2>
+        <ul>
+            <li><a href="https://zsecurity.org/cosintp/" target="_blank">Zsecurity</a> - <span style="color: #b0b0b0;">Certification OSINT professionnelle</span></li>
+            <li><a href="https://greydynamics.com/intelligence-school/" target="_blank">Greydynamics</a> - <span style="color: #b0b0b0;">Ecole intelligence stratégique</span></li>
+            <li><a href="https://openfacto.fr/" target="_blank">Openfacto</a> - <span style="color: #b0b0b0;">Formation OSINT française spécialisée</span></li>
+            <li><a href="https://shop.csilinux.com/shop/uncategorized/csi-linux-certified-osint-analyst/" target="_blank">CSI</a> - <span style="color: #b0b0b0;">Certificat analyste OSINT CSI</span></li>
+            <li><a href="https://www.mosse-institute.com/certifications/mois-certified-osint-expert.html" target="_blank">Mosse</a> - <span style="color: #b0b0b0;">Certification expert OSINT Mosse</span></li>
+            <li><a href="https://www.tactical-osint-academy.com/analyste-osint-niveau-1" target="_blank">Analyste OSINT 1</a> - <span style="color: #b0b0b0;">Certificat analyste niveau 1</span></li>
+            <li><a href="https://www.oteria.fr/bac-5-expert-en-cybersecurite/renseignement-et-cybermenaces" target="_blank">Oteria - Bac+5 Expert en Cybersécurité</a> - <span style="color: #b0b0b0;">Master cybersécurité France</span></li>
+            <li><a href="https://www.psbedu.paris/fr/actus/open-source-intelligence-technique-renseignement-service-intelligence-economique" target="_blank">PSB Edu - Open Source Intelligence</a> - <span style="color: #b0b0b0;">Programme école PSB</span></li>
+            <li><a href="https://osmosisinstitute.org/osc/" target="_blank">OSMOSIS Institute</a> - <span style="color: #b0b0b0;">Certificat international OSMOSIS</span></li>
+            <li><a href="https://www.sans.org/cyber-security-courses/practical-open-source-intelligence" target="_blank">SANS - Practical OSINT</a> - <span style="color: #b0b0b0;">Cours réputé SANS</span></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="challenges-fr"></a>
+        <h2>🕹️ Challenges FR</h2>
+
+        <ul>
+            <li><strong><a href="https://isfred.fr/" target="_blank">ISFRED</a></strong> 🟢 <strong>Actif</strong><br>
+                Plateforme française de formation et de challenges OSINT.<br>
+                Propose des parcours pédagogiques et des énigmes progressives autour de la recherche d’informations ouvertes.
+            </li>
+            <li><strong><a href="https://ozint.eu/" target="_blank">Osintopia / OZINT</a></strong> 🟢 <strong>Actif</strong><br>
+                Plateforme communautaire francophone dédiée à l’OSINT, regroupant des articles, formations et challenges pratiques à résoudre seul ou en équipe.
+            </li>
+            <li><strong><a href="https://the-osint-project.fr/" target="_blank">The OSINT Project</a></strong> 🟠 <strong>Peu actif</strong><br>
+                Projet français proposant des défis OSINT, des ressources méthodologiques et des études de cas collaboratives.<br>
+                Les challenges sont parfois ponctuels (vérifier la section “Événements”).
+            </li>
+            <li><strong><a href="https://ctf.challenge-osint.fr/" target="_blank">CTF Challenge OSINT</a></strong> 🟢 <strong>Actif</strong><br>
+                Instance CTF francophone dédiée exclusivement à l’OSINT.<br>
+                Organisée par la communauté OSINT-FR, elle propose des scénarios réguliers et un classement public.
+            </li>
+            <li><strong><a href="https://ctf.predictalab.fr/" target="_blank">PredictaLab CTF</a></strong> 🔴 <strong>À vérifier</strong><br>
+                Plateforme française qui a hébergé des CTF et exercices OSINT à vocation pédagogique.<br>
+                Le site reste en ligne, mais l’activité semble irrégulière ces derniers mois.
+            </li>
+            <li><strong><a href="https://osint.oscarzulu.org" target="_blank">Oscar Zulu</a></strong> 🟢 <strong>Actif</strong><br>
+                Plateforme d’OSINT proposant des challenges / enquêtes numériques (CTF) pour exercer ses compétences en recherche d’informations ouvertes.<br>
+                Permet à la fois de s’inscrire, de s’authentifier, de progresser dans un scoreboard, et de participer à des investigations très variées, dans différents langues.
+            </li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="challenges-en"></a>
+        <h2>🕹️ Challenges EN</h2>
+
+        <ul>
+            <li><strong><a href="https://www.tracelabs.org/initiatives/search-party" target="_blank">Trace Labs — Search Party CTF</a></strong> 🟢 <strong>Actif</strong><br>
+                Organisation OSINT internationale à but non lucratif.<br>
+                Organise régulièrement des CTF basés sur des enquêtes réelles de personnes disparues — “OSINT for good”.
+            </li>
+            <li><strong><a href="https://osintforall.in/ctf/" target="_blank">OSINT For All — The Unsolvable CTF</a></strong> 🟠 <strong>Peu actif</strong><br>
+                Projet communautaire proposant des énigmes et investigations OSINT.<br>
+                Moins de mises à jour récentes mais toujours en ligne avec des ressources intéressantes.
+            </li>
+            <li><strong><a href="https://en.osint4fun.eu/" target="_blank">OSINT4Fun — Exercises & Advent Challenges</a></strong> 🟢 <strong>Actif</strong><br>
+                Site de défis OSINT en ligne (énigmes, images, coordonnées, etc.)<br>
+                Publie régulièrement de nouveaux challenges (séries “Advent Calendar”).
+            </li>
+            <li><strong><a href="https://gralhix.com/list-of-osint-exercises/" target="_blank">List of OSINT Exercises — Gralhix</a></strong> 🟢 <strong>Actif</strong><br>
+                Agrégateur de plateformes et CTF OSINT mondiaux (liens directs vers des défis actifs).<br>
+                Bon point de départ pour trouver d’autres challenges anglophones.
+            </li>
+            <li><strong><a href="https://infosecwriteups.com/maveris-osint-ctf-2024-writeup-1a18fcd66cb3" target="_blank">Maveris / OSINT CTFs & Write-ups</a></strong> 🟠 <strong>Peu actif</strong><br>
+                Challenges ponctuels organisés par Maveris, NahamCon, etc.<br>
+                Activité non régulière mais write-ups très utiles pour s’entraîner sur des cas réels.
+            </li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="osint-jobs"></a>
+        <h1 class="emoji">🕵️‍♂️ OSINT Jobs</h1>
+        <br>
+
+        <a id="entreprises-francaises-specialisees-en-osint"></a>
+        <h2>🇫🇷 Entreprises françaises spécialisées en OSINT</h2>
+        <p>Voici une liste d’entreprises françaises dont l’OSINT est le cœur d’activité ou un service majeur.</p>
+
+        <ul>
+            <li><strong>Affinis Conseil</strong> – Renseignement d’affaires, OSINT & HUMINT, veille stratégique. <a href="https://www.affinis-conseil.com" target="_blank">Site officiel</a></li>
+            <li><strong>Redintel</strong> – Plateforme d’analyse OSINT & Darkweb, détection de menaces. <a href="https://www.redintel.fr" target="_blank">Site officiel</a></li>
+            <li><strong>Basileak (par Adacis)</strong> – Solution souveraine d’investigation et d’analyse OSINT. <a href="https://www.adacis.net/solutions/basileak/" target="_blank">Site officiel</a></li>
+            <li><strong>Bearops</strong> – Sécurité offensive, investigations OSINT, audit d’exposition numérique. <a href="https://fr.wikipedia.org/wiki/Bearops" target="_blank">Présentation Wikipédia</a></li>
+            <li><strong>Hacker Privé</strong> – Enquêtes OSINT, réputation numérique, due diligence digitale. <a href="https://www.hackerprive.com" target="_blank">Site officiel</a></li>
+            <li><strong>XMCO (Paris)</strong> – Cybersécurité & OSINT. Analyste Cybercriminalité/Darkweb (CDI). <a href="https://www.xmco.fr" target="_blank">Site officiel</a></li>
+            <li><strong>Ariane Group (Île-de-France)</strong> – Intelligence économique et cybersécurité. <a href="https://www.ariane.group" target="_blank">Site officiel</a></li>
+            <li><strong>Epieos (Paris)</strong> – Leader français en outils OSINT (analyse d’e-mails, métadonnées, etc.). <a href="https://www.epieos.com" target="_blank">Site officiel</a></li>
+            <li><strong>Elephantastic (Île-de-France)</strong> – Enquêtes corporate & anti-fraude, renseignement open source. <a href="https://elephantastic.io/" target="_blank">Site officiel</a></li>
+            <li><strong>Aleph-Networks (Paris)</strong> – Deeptech française, SaaS OSINT & veille sur les zones grises du web. <a href="https://www.aleph-networks.com" target="_blank">Site officiel</a></li>
+            <li><strong>Manufacture Française d'OSINT</strong> – Due diligence, veille stratégique, formation OSINT. <a href="https://manufacture-osint.fr/" target="_blank">Site officiel</a></li>
+            <li><strong>Sopra Steria (France)</strong> – Cybersécurité, analyse de menace & renseignement. <a href="https://www.soprasteria.com" target="_blank">Site officiel</a></li>
+            <li><strong>Vélite (Paris)</strong> – Intelligence économique, investigations corporate, OSINT. <a href="https://www.cabinet-velite.com/cabinet/" target="_blank">Site officiel</a></li>
+            <li><strong>Sahar (Paris)</strong> – Cabinet d’analyse, veille stratégique et OSINT institutionnel. <a href="https://www.sahar.fr" target="_blank">Site officiel</a></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="entreprises-internationales-specialisees-en-osint"></a>
+        <h2>🌍 Entreprises internationales spécialisées en OSINT</h2>
+        <p>Voici une sélection d’entreprises reconnues à l’international pour leurs services, outils et formations en OSINT.</p>
+
+        <ul>
+            <li><strong>Greydynamics</strong> – Renseignement stratégique, analyse géopolitique, OSINT & cyber threat intelligence. <a href="https://greydynamics.com/work-with-us/" target="_blank">Site officiel</a></li>
+            <li><strong>SocialLinks</strong> – Suite d’outils OSINT professionnels intégrés à Maltego et i2 Analyst’s Notebook. <a href="https://sociallinks.io/products/sl-professional/i2" target="_blank">Site officiel</a></li>
+            <li><strong>PredictaLab</strong> – Investigations, analyses OSINT et renseignement d’affaires à l’échelle internationale. <a href="https://predictalab.fr/services#investigations" target="_blank">Site officiel</a></li>
+            <li><strong>Molfar OSINT Agency</strong> – Enquêtes, renseignement privé, vérification militaire, formation OSINT (Ukraine / international). <a href="https://molfar.com/en/" target="_blank">Site officiel</a></li>
+            <li><strong>Semantic Visions</strong> – Analyse média, détection de tendances, veille géopolitique & conformité (République tchèque). <a href="https://www.semantic-visions.com/" target="_blank">Site officiel</a></li>
+            <li><strong>OSINT Combine (NexusXplore)</strong> – Logiciels et formations OSINT destinés aux gouvernements et entreprises. <a href="https://www.osintcombine.com/company" target="_blank">Site officiel</a></li>
+            <li><strong>Golden Owl</strong> – Intelligence open source pour due diligence, réputation et analyse de risque. <a href="https://www.golden-owl.eu/" target="_blank">Site officiel</a></li>
+            <li><strong>Global OSINT</strong> – Services globaux : veille concurrentielle, analyse de risques, formation OSINT. <a href="https://globalosint.com/en/our-services-en/" target="_blank">Site officiel</a></li>
+            <li><strong>OSINT Industries (UK)</strong> – Plateforme de renseignement en temps réel pour les secteurs gouvernementaux et privés. <a href="https://www.internationalsecurityexpo.com/exhibitors/osint-industries" target="_blank">Site officiel</a></li>
+            <li><strong>Farallon, LLC (USA)</strong> – Investigations et analyse OSINT multi-sources, due diligence, monitoring réputationnel. <a href="https://farallon.io/" target="_blank">Site officiel</a></li>
+            <li><strong>TextOre</strong> – Analyse stratégique et géopolitique, opérations d’influence, veille multilingue. <a href="https://www.textore.net/about/" target="_blank">Site officiel</a></li>
+            <li><strong>OSINT SA</strong> – Expertise en renseignement stratégique, analyse OSINT, cybersécurité et veille informationnelle. <a href="https://www.osint.sa/" target="_blank">Site officiel</a></li>
+        </ul>
+        <hr>
+        <br>
+
+        <a id="recherche-emploi"></a>
+        <h2>🏢 Recherche Emploi</h2>
+        <ul>
+            <li><strong>Osint-Jobs</strong> <a href="https://www.osint-jobs.com/" target="_blank">Site officiel</a></li>
+            <li><strong>Osintinvestigations</strong> <a href="https://www.osintinvestigations.fr/emplois/" target="_blank">Site officiel</a></li>
+            <li><strong>Indeed</strong> <a href="https://fr.indeed.com/q-osint-emplois.html?vjk=2d0ae8b1a6b89c36" target="_blank">Site officiel</a></li>
+            <li><strong>Glassdoor</strong> <a href="https://www.glassdoor.fr/Emploi/osint-emplois-SRCH_KO0,5.htm" target="_blank">Site officiel</a></li>
+        </ul>
+        <hr>
+
+        <br><br>
+        <a id="bonus"></a>
+        <h1>🎖️ Bonus</h1>
+
+        <h2>OSINT MAP</h2>
+        
+        <img src="picture/osint_picture.jpg" alt="OSINT Image" class="center-img">
+        Source : <a href="https://github.com/SocialLinks-IO/assets/blob/main/Email%20MindMap.jpg" target="_blank">https://github.com/SocialLinks-IO/assets/blob/main/Email%20MindMap.jpg</a>
+        <hr>
+
+        <br><br>
+
+        <h2>Licence</h2>
+
+        OSINT-HUB-FR est publié sous <a href="https://github.com/Anadema/OSINT-HUB-FR/blob/main/LICENCE" target="_blank" style="color: red;"> Apache-2.0</a> :<br>
+        Vous pouvez l'utiliser à des fins de recherche et de formation.<br>
+        <br>
+
+        <strong>⚠️ Disclaimer / Avertissement légal</strong><br><br>
+
+        <em>🇫🇷 FR —</em> OSINT-HUB-FR est un support informatif créé à titre éducatif et pédagogique uniquement. Les méthodes, outils et ressources partagés ici doivent être utilisés dans le strict respect des lois en vigueur, notamment le RGPD (Règlement Général sur la Protection des Données). Les auteurs d'OSINT-HUB-FR ne sauraient être tenus responsables de tout usage détourné, abusif ou malveillant des informations mises à disposition. Chaque utilisateur est seul responsable de ses actes et des conséquences juridiques qui en découlent.<br><br>
+   
+        <em>🇬🇧 EN —</em> OSINT-HUB-FR is an informational resource created solely for educational and training purposes. The methods, tools and resources shared here must be used in strict compliance with applicable laws, including the GDPR (General Data Protection Regulation). The authors of OSINT-HUB-FR cannot be held responsible for any misuse of the information provided. Each user is solely responsible for their own actions and the legal consequences thereof.<br><br>
+
+ 
+        <h2>Authors</h2> 
+
+          Anadema,<br>
+          Alexandre D,<br> 
+          thomasblc<br><br>
+          <em>Contributions bienvenues via Pull Request.</em>
+        
+        </blockquote>
+
+    </div> <!-- Fin du conteneur -->
+</body>
+</html>
