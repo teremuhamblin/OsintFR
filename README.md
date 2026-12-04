@@ -3,17 +3,23 @@
 <div align="center">
 
 <picture>
-  <img src="picture/OSINT-HUB-FR.jpg" alt="Bannière OSINT-HUB-FR" width="754">
+  <img src="picture/OsintFR.jpg" alt="Bannière OsintFR" width="754">
 </picture>
 
-# 🕵️‍♂️ OSINT-HUB-FR
+# 🕵️‍♂️ OsintFR
 
-**Le hub francophone pour apprendre l'OSINT : outils, méthodes et guides, de façon éthique, progressive et pédagogique.**
+**Pour apprendre l'OSINT : outils, méthodes et guides.**
 
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-blue?style=for-the-badge)](LICENCE)
 [![Langues](https://img.shields.io/badge/langues-FR%20%7C%20EN-informational?style=for-the-badge)](#presentation)
+
+---
+
 [![Contributions](https://img.shields.io/badge/PR-bienvenues-brightgreen?style=for-the-badge)](#contribuer)
 [![Dernier commit](https://img.shields.io/github/last-commit/Anadema/OSINT-HUB-FR?style=for-the-badge)](https://github.com/Anadema/OSINT-HUB-FR/commits/main)
+
+---
+
 [![Étoiles](https://img.shields.io/github/stars/Anadema/OSINT-HUB-FR?style=for-the-badge)](https://github.com/Anadema/OSINT-HUB-FR/stargazers)
 [![Issues](https://img.shields.io/github/issues/Anadema/OSINT-HUB-FR?style=for-the-badge)](https://github.com/Anadema/OSINT-HUB-FR/issues)
 
