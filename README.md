@@ -186,4 +186,4 @@ Publié sous [Apache-2.0](https://github.com/teremuhamblin/OsintFR/blob/main/LIC
 
 **TheMadDoG.tmdg**
 
-<div align="center"><sub>⭐ ***Si ce dépôt vous aide, laissez une étoile***.</sub></div>
+<div align="center"><sub>⭐ Si ce dépôt vous aide, laissez une étoile.</sub></div>
