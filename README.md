@@ -8,20 +8,24 @@
 
 # 🕵️‍♂️ OsintFR
 
-**Pour apprendre l'OSINT : outils, méthodes et guides.**
+**Pour apprendre l'OSINT : outils et méthodes**.
 
-[![Licence](https://img.shields.io/badge/licence-Apache--2.0-blue?style=for-the-badge)](LICENCE)
-[![Langues](https://img.shields.io/badge/langues-FR%20%7C%20EN-informational?style=for-the-badge)](#presentation)
+---
+
+[![Licence](https://img.shields.io/badge/licence-Apache--2.0-brightgreen?style=for-the-badge)](LICENCE)
+[![Langues](https://img.shields.io/badge/langues-FR%20%7C%20EN-brightgreen?style=for-the-badge)](#presentation)
 
 ---
 
 [![Contributions](https://img.shields.io/badge/PR-bienvenues-brightgreen?style=for-the-badge)](#contribuer)
-[![Dernier commit](https://img.shields.io/github/last-commit/Anadema/OSINT-HUB-FR?style=for-the-badge)](https://github.com/Anadema/OSINT-HUB-FR/commits/main)
+[![Dernier commit](https://img.shields.io/github/last-commit/teremuhamblin/OsintFR/main?style=for-the-badge&color=brightgreen)](https://github.com/teremuhamblin/OsintFR/commits/main)
 
 ---
 
-[![Étoiles](https://img.shields.io/github/stars/Anadema/OSINT-HUB-FR?style=for-the-badge)](https://github.com/Anadema/OSINT-HUB-FR/stargazers)
-[![Issues](https://img.shields.io/github/issues/Anadema/OSINT-HUB-FR?style=for-the-badge)](https://github.com/Anadema/OSINT-HUB-FR/issues)
+[![Étoiles](https://img.shields.io/github/stars/teremuhamblin/OsintFR?style=for-the-badge&color=brightgreen)](https://github.com/teremuhamblin/OsintFR/stargazers)
+[![Issues](https://img.shields.io/github/issues/teremuhamblin/OsintFR?style=for-the-badge&color=brightgreen)](https://github.com/teremuhamblin/OsintFR/issues)
+
+---
 
 [🚀 Démarrer](#parcours) · [🧠 Ressources](#ressources) · [👥 Communautés](#communautes) · [🎓 Formations](#formations) · [💼 Métiers](#jobs) · [⚖️ Légal](#ethique)
 
