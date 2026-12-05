@@ -1,0 +1,21 @@
+name: Markdown lint
+on:
+  pull_request:
+    paths: ['**.md']
+  push:
+    branches: [main]
+    paths: ['**.md']
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: |
+            README.md
+            docs/**/*.md
+            public/**/*.md
+          config: '{"default":true,"MD013":false,"MD033":false,"MD041":false,"MD045":false,"MD051":false}'
