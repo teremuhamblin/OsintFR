@@ -1,0 +1,4 @@
+docs: ['docs/**']
+site: ['public/**']
+ci: ['.github/**']
+contenu: ['README.md']
