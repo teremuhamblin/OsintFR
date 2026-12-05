@@ -1,0 +1,11 @@
+name: Lien mort ou obsolète
+description: Signaler un lien cassé
+labels: [lien-mort]
+body:
+  - type: input
+    id: url
+    attributes: {label: URL concernée}
+    validations: {required: true}
+  - type: textarea
+    id: details
+    attributes: {label: Détails ou alternative}
