@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sécurité
+    url: https://github.com/teremuhamblin/OsintFR/security/advisories/new
+    about: Signalement privé
