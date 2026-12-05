@@ -1,0 +1,27 @@
+name: Nouvelle ressource
+description: Proposer un outil, article ou formation
+labels: [ressource]
+body:
+  - type: input
+    id: url
+    attributes: {label: URL}
+    validations: {required: true}
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options: [Articles, Méthodes, Outils, Bases publiques, GEOINT, Communautés, Formations, Challenges, Emploi, Privacy]
+    validations: {required: true}
+  - type: dropdown
+    id: langue
+    attributes: {label: Langue, options: [FR, EN, International]}
+  - type: textarea
+    id: desc
+    attributes: {label: Description et justification}
+    validations: {required: true}
+  - type: checkboxes
+    attributes:
+      label: Conformité
+      options:
+        - label: Usage légal et éducatif, sans fuite de données
+          required: true
