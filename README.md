@@ -4,10 +4,17 @@
 
 **Une ressource éducative pour découvrir, pratiquer et vérifier l'OSINT en toute autonomie.**
 
+---
+
 [![Licence Apache 2.0](https://img.shields.io/badge/licence-Apache--2.0-238636?style=for-the-badge)](LICENCE)
 [![Langues](https://img.shields.io/badge/langues-FR%20%7C%20EN-1f6feb?style=for-the-badge)](#langues)
+
+---
+
 [![Site web](https://img.shields.io/badge/GitHub_Pages-en_ligne-6f42c1?style=for-the-badge)](https://teremuhamblin.github.io/OsintFR/)
-[![Contributions](https://img.shields.io/badge/contributions-bienvenues-238636?style=for-the-badge)](.github/CONTRIBUTING.md)
+[![Contributions](https://img.shields.io/badge/contributions-bienvenues-6f42c1?style=for-the-badge)](.github/CONTRIBUTING.md)
+
+---
 
 [Parcours](#parcours) · [Ressources](#ressources) · [Communautés](#communautes) · [Formations](#formations) · [Cadre légal](#cadre-légal-et-éthique) · [Contribuer](#contribuer)
 
