@@ -1,26 +1,23 @@
-# 📚 Documentation – OsintFR
+# Documentation OsintFR
 
-Ce dossier regroupe la documentation du projet **OsintFR** : guides, notes techniques et références associées.
+Ce dossier rassemble la documentation maintenue du projet.
 
-## Contenu
+## Sommaire
 
-| Fichier | Description |
+| Document | Description |
 |---|---|
-| [`STRUCTURE.md`](STRUCTURE.md) | Organisation du dépôt et conventions |
-| [`LICENSE.docs`](LICENSE.docs) | Licence de la documentation (GNU GPL v3) |
+| [STRUCTURE.md](STRUCTURE.md) | Organisation actuelle du dépôt |
+| [../public/README.md](../public/README.md) | Documentation du site statique |
+| [Guide de contribution](../.github/CONTRIBUTING.md) | Règles de contribution |
+
+## Principes
+
+- rédiger en français clair, sauf ajout d'une traduction anglaise explicite ;
+- conserver les liens et exemples vérifiables ;
+- ne publier aucune donnée personnelle ;
+- distinguer information, interprétation et hypothèse ;
+- rester conforme aux principes RGPD et à l'éthique OSINT.
 
 ## Licence
 
-La documentation de ce dossier est publiée sous la licence
-[GNU General Public License v3.0](LICENSE.docs).
-Le reste du dépôt reste soumis à sa propre licence (voir la [`LICENCE`](../LICENCE) à la racine).
-
-## Contribuer
-
-1. Créez une branche `docs/nom-sujet`.
-2. Rédigez en Markdown, de façon claire et factuelle.
-3. Ouvrez une Pull Request avec un titre explicite (ex. `docs: ajout du guide X`).
-
----
-
-[⬆️ Retour au dépôt](../README.md)
+La documentation suit la licence [Apache-2.0](../LICENCE) du dépôt.

@@ -1,48 +1,40 @@
-# 🌐 Site web – OsintFR
+# Documentation du site OsintFR
 
-Ce dossier contient le site statique du projet **OsintFR** : page d'accueil `public/index.html`, pages HTML associées et ressources.
-
-## Structure
-
-```text
-public/
-├── index.html      # Page d'accueil
-├── pages/          # Pages HTML complémentaires
-├── css/            # Feuilles de style
-├── js/             # Scripts
-├── assets/         # Images, icônes, polices
-└── README.md
-```
+Le dossier `public/` contient le site statique publié par GitHub Pages.
 
 ## Utilisation locale
 
+Depuis la racine du dépôt :
+
 ```bash
-cd public
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory public
 ```
 
-Ouvrez ensuite <http://localhost:8000> dans votre navigateur.
+Puis ouvrir <http://localhost:8000>.
 
-## Conventions
+## Structure
 
-- HTML5 sémantique, encodage UTF-8.
-- Noms de fichiers en minuscules, sans espaces.
-- Aucune donnée personnelle ni clé d'API dans le code.
-- Liens externes vérifiés avant publication.
+- `index.html` : page principale, styles et scripts intégrés ;
+- `pages/` : pages HTML complémentaires à venir ;
+- `css/` : feuilles de style externes lorsque elles seront séparées ;
+- `js/` : scripts externes lorsque ils seront séparés ;
+- `assets/` : images, icônes et autres médias.
+
+## Compatibilité
+
+Le site est conçu comme une application statique sans dépendance de build. Toute fonctionnalité doit rester utilisable sans JavaScript pour le contenu essentiel. Les scripts optionnels ne doivent jamais transmettre de données personnelles à un service tiers.
 
 ## Déploiement
 
-Le dossier `public/` est la racine publiable du site. Il peut être servi tel quel par GitHub Pages, Netlify, Cloudflare Pages ou un serveur web statique.
+GitHub Pages doit publier la racine `public/` ou être configuré pour utiliser le dossier correspondant. Le site peut également être servi par Netlify, Cloudflare Pages ou tout serveur HTTP statique.
 
-## Évolutions prévues
+## Sécurité et confidentialité
 
-- Pages thématiques (ressources, outils, communautés).
-- Version anglaise du site.
+- aucune clé API ni secret ne doit être placé dans ce dossier ;
+- aucune donnée personnelle ne doit être ajoutée aux scripts ou à l'historique du navigateur ;
+- les liens externes doivent utiliser `noopener noreferrer` lorsqu'ils ouvrent un nouvel onglet ;
+- les mises à jour doivent maintenir les règles CSP existantes sans affaiblir inutilement la protection.
 
 ## Licence
 
-Voir la [`LICENCE`](../LICENCE) à la racine du dépôt.
-
----
-
-[⬆️ Retour au dépôt](../README.md)
+Le site suit la licence Apache-2.0 du dépôt.
