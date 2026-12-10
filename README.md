@@ -1,6 +1,6 @@
 <div align="center">
 
-# OsintFR
+# OsintFR - v1.3
 
 **Une ressource éducative pour découvrir, pratiquer et vérifier l'OSINT en toute autonomie.**
 
