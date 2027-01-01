@@ -19,7 +19,7 @@ jobs:
           fail: false
       - name: Issue si liens morts
         if: github.event_name == 'schedule' && env.lychee_exit_code != 0
-        uses: peter-evans/create-issue-from-file@v5
+        uses: peter-evans/create-issue-from-file@v6
         with:
           title: Rapport de liens morts
           content-filepath: ./lychee/out.md
