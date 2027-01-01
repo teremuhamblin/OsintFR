@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Archive
         run: zip -r OsintFR-${{ github.ref_name }}.zip README.md LICENCE docs public
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: OsintFR-${{ github.ref_name }}.zip
           generate_release_notes: true
